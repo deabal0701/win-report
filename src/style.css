@@ -3834,8 +3834,8 @@ code {
 }
 
 /* ⑳ 주민등록번호 — 원본의 점선 기재 상자(6칸)를 옅은 세로선으로 살립니다. */
-.doc-daily-submit table[data-variant='people'] tr:nth-child(n + 3) td:nth-child(5),
-.doc-daily-submit table[data-variant='people'] tr:nth-child(n + 3) td:nth-child(4) {
+.doc-daily-submit table[data-variant='people'] tr:nth-child(odd):nth-child(n + 3) td:nth-child(4),
+.doc-daily-submit table[data-variant='people'] tr:nth-child(even):nth-child(n + 3) td:nth-child(2) {
   background-image: repeating-linear-gradient(
     to right,
     transparent 0 11px,

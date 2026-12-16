@@ -464,6 +464,6 @@ for (let n = 4; n <= 10; n += 1) {
 export const DAILY_SUBMIT_OVERLAY = {
   showStamp: true,
   showWatermark: true,
-  stamps: [{ seal: 'corporate', name: '징수의무자 법인직인', x: 69, y: 81.9, size: 17, opacity: 0.9, rotation: -6 }],
+  stamps: [{ seal: 'corporate', name: '징수의무자 법인직인', x: 69, y: 80.4, size: 17, opacity: 0.9, rotation: -6 }],
   watermark: { text: '세무서 제출용', mode: 'tiled', size: 46, opacity: 0.06, rotation: -30, color: '#1e3a8a' },
 }
