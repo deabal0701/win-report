@@ -594,12 +594,12 @@ body {
 .doc-daily-submit table[data-variant='people'] .pf-sub { font-size: 5pt; }
 /* ⑳ 주민등록번호 — 원본의 점선 기재 상자(6칸)를 옅은 세로선으로 살립니다. */
 .doc-daily-submit table[data-variant='people'] tr:nth-child(n + 3) td:nth-child(5), .doc-daily-submit table[data-variant='people'] tr:nth-child(n + 3) td:nth-child(4) { background-image: repeating-linear-gradient( to right, transparent 0 11px, rgba(148, 163, 184, 0.55) 11px 12px ); }
-.doc-daily-submit table[data-variant='people'] .pf-control { height: 1.5em; border-bottom: none; background-color: transparent; font-size: 7.2pt; }
+.doc-daily-submit table[data-variant='people'] .pf-control { height: 1.5em; border-bottom: none; background-color: transparent; font-size: 6.6pt; letter-spacing: -0.03em; }
 .doc-daily-submit table[data-variant='people'] .pf-checkbox { font-size: 8.4pt; }
 /* 9) 제출문 · 작성일 · 서명 */
-.doc-daily-submit table[data-variant='footer'] tr:nth-child(1) { height: 30px; }
-.doc-daily-submit table[data-variant='footer'] tr:nth-child(2) { height: 44px; }
-.doc-daily-submit table[data-variant='footer'] tr:nth-child(3) { height: 42px; }
+.doc-daily-submit table[data-variant='footer'] tr:nth-child(1) { height: 36px; }
+.doc-daily-submit table[data-variant='footer'] tr:nth-child(2) { height: 52px; }
+.doc-daily-submit table[data-variant='footer'] tr:nth-child(3) { height: 62px; }
 .doc-daily-submit table[data-variant='footer'] td { border: none; padding: 0 2px; font-size: 8.4pt; }
 .doc-daily-submit table[data-variant='footer'] tr:nth-child(1) td { padding-left: 74px; font-size: 9pt; }
 .doc-daily-submit table[data-variant='footer'] tr:nth-child(2) td { padding-right: 40px; font-size: 8pt; }
@@ -607,9 +607,9 @@ body {
 .doc-daily-submit table[data-variant='footer'] tr:nth-child(3) td:nth-child(2) { text-align: center; font-size: 8.6pt; }
 .doc-daily-submit table[data-variant='footer'] tr:nth-child(3) td:last-child { text-align: center; color: #475569; font-size: 7.8pt; }
 /* 10) 안내 · 11) 용지 규격 */
-.doc-daily-submit table[data-variant='caution'] tr { height: 29px; }
+.doc-daily-submit table[data-variant='caution'] tr { height: 34px; }
 .doc-daily-submit table[data-variant='caution'] td { border-top: 3px solid #334155; border-bottom: 1px solid #94a3b8; padding: 5px 2px 3px; font-size: 7.6pt; }
-.doc-daily-submit table[data-variant='spec'] tr { height: 23px; }
+.doc-daily-submit table[data-variant='spec'] tr { height: 28px; }
 .doc-daily-submit table[data-variant='spec'] td { border: none; padding: 4px 2px 0; font-size: 6.2pt; color: #334155; }
 /* 값 칸의 입력 컴포넌트 — 서식지 위에서 바로 채울 수 있게 */
 .doc-daily-submit .pf-control { border: none; border-bottom: 1px solid #94a3b8; border-radius: 0; padding: 0 1px; height: 1.4em; background: rgba(241, 245, 249, 0.6); font-size: inherit; line-height: 1.2; color: #0f172a; vertical-align: middle; }

@@ -3847,7 +3847,8 @@ code {
   height: 1.5em;
   border-bottom: none;
   background-color: transparent;
-  font-size: 7.2pt;
+  font-size: 6.6pt;
+  letter-spacing: -0.03em;
 }
 
 .doc-daily-submit table[data-variant='people'] .pf-checkbox {
@@ -3855,9 +3856,9 @@ code {
 }
 
 /* 9) 제출문 · 작성일 · 서명 */
-.doc-daily-submit table[data-variant='footer'] tr:nth-child(1) { height: 30px; }
-.doc-daily-submit table[data-variant='footer'] tr:nth-child(2) { height: 44px; }
-.doc-daily-submit table[data-variant='footer'] tr:nth-child(3) { height: 42px; }
+.doc-daily-submit table[data-variant='footer'] tr:nth-child(1) { height: 36px; }
+.doc-daily-submit table[data-variant='footer'] tr:nth-child(2) { height: 52px; }
+.doc-daily-submit table[data-variant='footer'] tr:nth-child(3) { height: 62px; }
 
 .doc-daily-submit table[data-variant='footer'] td {
   border: none;
@@ -3893,7 +3894,7 @@ code {
 
 /* 10) 안내 · 11) 용지 규격 */
 .doc-daily-submit table[data-variant='caution'] tr {
-  height: 29px;
+  height: 34px;
 }
 
 .doc-daily-submit table[data-variant='caution'] td {
@@ -3904,7 +3905,7 @@ code {
 }
 
 .doc-daily-submit table[data-variant='spec'] tr {
-  height: 23px;
+  height: 28px;
 }
 
 .doc-daily-submit table[data-variant='spec'] td {
