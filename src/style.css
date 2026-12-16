@@ -1941,6 +1941,345 @@ code {
   display: none;
 }
 
+/* ============================================================
+   퇴직소득 원천징수영수증 (국세청 [별지 제24호서식(2)] <개정 2026. 5. 22.> 앞쪽)
+   원본 한글 파일의 표 격자(46행×35열)와 셀 폭·높이(HWPUNIT)를 그대로 옮겨
+   644px × 993px 로 맞췄습니다. 구역(표)마다 data-variant 로 이름을 붙였습니다.
+   ============================================================ */
+.doc-retirement {
+  font-size: 7pt;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #111827;
+}
+
+.doc-retirement p {
+  margin: 0;
+}
+
+.doc-retirement h1 {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 13pt;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.doc-retirement h3 {
+  margin: 0;
+  border: none;
+  font-size: 6.4pt;
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+
+.doc-retirement table {
+  width: auto;
+  margin: 0 auto;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.doc-retirement td {
+  border: 1px solid #1f2937;
+  padding: 0 2px;
+  font-size: inherit;
+  line-height: 1.2;
+  vertical-align: middle;
+  min-width: 0;
+}
+
+/* 빈 칸도 한 줄 높이를 유지해 서식 줄이 무너지지 않게 합니다. */
+.doc-retirement td p:empty::after {
+  content: '\00a0';
+}
+
+/* 1) 머리글 안내 줄 — 테두리 없이 */
+.doc-retirement table[data-variant='note'] td {
+  border: none;
+  padding: 0 0 1px;
+  font-size: 7pt;
+}
+
+/* 2) 표제부 */
+.doc-retirement table[data-variant='hdr'] td {
+  font-size: 6.5pt;
+}
+
+.doc-retirement table[data-variant='hdr'] td:nth-child(2) p {
+  font-size: 6.8pt;
+  margin-top: 2px;
+}
+
+/* 3) 징수의무자 · 소득자 */
+.doc-retirement table[data-variant='parties'] td {
+  font-size: 6.9pt;
+}
+
+/* 4) 퇴직급여현황 */
+.doc-retirement table[data-variant='pay'] td {
+  font-size: 6.9pt;
+}
+
+/* 5) 근속연수 */
+.doc-retirement table[data-variant='tenure'] td {
+  font-size: 5.9pt;
+  padding: 0 1px;
+}
+
+/* 6·7) 과세표준계산 · 세액계산 */
+.doc-retirement table[data-variant='base'] td,
+.doc-retirement table[data-variant='taxcal'] td {
+  font-size: 6.6pt;
+}
+
+/* 8) 이연퇴직소득세액계산 */
+.doc-retirement table[data-variant='defer'] td {
+  font-size: 6.1pt;
+  padding: 0 1px;
+}
+
+/* 9) 납부명세 */
+.doc-retirement table[data-variant='payment'] td {
+  font-size: 6.4pt;
+  padding: 0 1px;
+}
+
+/* 10) 영수 · 작성일 · 서명 — 칸 테두리는 지우고 표 자체의 테두리만 */
+.doc-retirement table[data-variant='footer'] {
+  border-left: 1.5px solid #1f2937;
+  border-right: 1.5px solid #1f2937;
+  border-bottom: 1.5px solid #1f2937;
+}
+
+.doc-retirement table[data-variant='footer'] td {
+  font-size: 8pt;
+}
+
+.doc-retirement table[data-variant='footer'] tr:nth-child(3) td,
+.doc-retirement table[data-variant='footer'] tr:nth-child(4) td {
+  font-size: 11pt;
+  font-weight: 700;
+}
+
+.doc-retirement table[data-variant='footer'] tr:nth-child(2) td {
+  font-size: 8pt;
+}
+
+.doc-retirement table[data-variant='footer'] tr:nth-child(3) td:last-child {
+  font-size: 7pt;
+  font-weight: 400;
+}
+
+.doc-retirement table[data-variant='footer'] tr:nth-child(4) td:last-child {
+  font-size: 9pt;
+  text-align: right;
+}
+
+.doc-retirement table[data-variant='footer'] tr:nth-child(5) td:last-child {
+  font-size: 5.6pt;
+  font-weight: 400;
+  vertical-align: bottom;
+}
+
+/* 값 칸의 입력 컴포넌트 — 서식지 위에서 바로 채울 수 있게 */
+.doc-retirement .pf-control {
+  border: none;
+  border-bottom: 1px solid #94a3b8;
+  border-radius: 0;
+  padding: 0 1px;
+  height: 1.35em;
+  background: rgba(241, 245, 249, 0.75);
+  font-size: inherit;
+  line-height: 1.2;
+  color: #0f172a;
+  vertical-align: middle;
+}
+
+.doc-retirement .pf-select {
+  padding: 0;
+  font-size: inherit;
+}
+
+.doc-retirement .pf-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin: 0 1px;
+  font-size: inherit;
+  vertical-align: middle;
+}
+
+.doc-retirement .pf-checkbox-input {
+  width: 7px;
+  height: 7px;
+  margin: 0;
+  accent-color: #111827;
+}
+
+/* 편집 모드의 컴포넌트 배지는 서식지를 가리지 않게 이름만 작게 */
+.doc-retirement .pf-chip {
+  max-width: calc(100% - 2px);
+  margin: 0;
+  padding: 0 1px;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: #1d4ed8;
+  font-size: 5.9pt;
+  line-height: 1.25;
+  vertical-align: middle;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.doc-retirement .pf-chip:hover {
+  background-color: #dbeafe;
+}
+
+.doc-retirement .pf-chip__icon,
+.doc-retirement .pf-chip__summary {
+  display: none;
+}
+
+.doc-retirement td .pf-chip__field {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doc-retirement td .pf-chip__remove {
+  width: 9px;
+  height: 9px;
+  font-size: 9px;
+  opacity: 0;
+}
+
+.doc-retirement td .pf-chip:hover .pf-chip__remove {
+  opacity: 1;
+}
+
+/* 줄 높이 — 원본 표의 행 높이(HWPUNIT)를 644px 폭에 맞춰 옮긴 값 */
+.doc-retirement table[data-variant='note'] tr {
+  height: 15px;
+}
+
+.doc-retirement table[data-variant='hdr'] tr:nth-child(1),
+.doc-retirement table[data-variant='hdr'] tr:nth-child(2),
+.doc-retirement table[data-variant='hdr'] tr:nth-child(3) {
+  height: 18px;
+}
+
+.doc-retirement table[data-variant='hdr'] tr:nth-child(4) {
+  height: 22px;
+}
+
+.doc-retirement table[data-variant='hdr'] tr:nth-child(5) {
+  height: 8px;
+}
+
+.doc-retirement table[data-variant='parties'] tr:nth-child(1),
+.doc-retirement table[data-variant='parties'] tr:nth-child(2) {
+  height: 22px;
+}
+
+.doc-retirement table[data-variant='parties'] tr:nth-child(3) {
+  height: 19px;
+}
+
+.doc-retirement table[data-variant='parties'] tr:nth-child(4) {
+  height: 18px;
+}
+
+.doc-retirement table[data-variant='parties'] tr:nth-child(5) {
+  height: 29px;
+}
+
+.doc-retirement table[data-variant='parties'] tr:nth-child(6) {
+  height: 26px;
+}
+
+.doc-retirement table[data-variant='pay'] tr:nth-child(1) {
+  height: 16px;
+}
+
+.doc-retirement table[data-variant='pay'] tr:nth-child(2),
+.doc-retirement table[data-variant='pay'] tr:nth-child(3),
+.doc-retirement table[data-variant='pay'] tr:nth-child(4),
+.doc-retirement table[data-variant='pay'] tr:nth-child(5),
+.doc-retirement table[data-variant='pay'] tr:nth-child(6) {
+  height: 18px;
+}
+
+.doc-retirement table[data-variant='pay'] tr:nth-child(7) {
+  height: 22px;
+}
+
+.doc-retirement table[data-variant='tenure'] tr {
+  height: 18px;
+}
+
+.doc-retirement table[data-variant='base'] tr:nth-child(1) {
+  height: 16px;
+}
+
+.doc-retirement table[data-variant='base'] tr:nth-child(2),
+.doc-retirement table[data-variant='base'] tr:nth-child(3) {
+  height: 19px;
+}
+
+.doc-retirement table[data-variant='base'] tr:nth-child(4),
+.doc-retirement table[data-variant='base'] tr:nth-child(5),
+.doc-retirement table[data-variant='base'] tr:nth-child(6) {
+  height: 22px;
+}
+
+.doc-retirement table[data-variant='taxcal'] tr:nth-child(1),
+.doc-retirement table[data-variant='taxcal'] tr:nth-child(2),
+.doc-retirement table[data-variant='taxcal'] tr:nth-child(3),
+.doc-retirement table[data-variant='taxcal'] tr:nth-child(4),
+.doc-retirement table[data-variant='taxcal'] tr:nth-child(5) {
+  height: 16px;
+}
+
+.doc-retirement table[data-variant='taxcal'] tr:nth-child(6) {
+  height: 18px;
+}
+
+.doc-retirement table[data-variant='defer'] tr {
+  height: 23px;
+}
+
+.doc-retirement table[data-variant='payment'] tr:nth-child(1),
+.doc-retirement table[data-variant='payment'] tr:nth-child(2),
+.doc-retirement table[data-variant='payment'] tr:nth-child(3),
+.doc-retirement table[data-variant='payment'] tr:nth-child(4) {
+  height: 23px;
+}
+
+.doc-retirement table[data-variant='payment'] tr:nth-child(5) {
+  height: 36px;
+}
+
+.doc-retirement table[data-variant='footer'] tr:nth-child(1),
+.doc-retirement table[data-variant='footer'] tr:nth-child(2),
+.doc-retirement table[data-variant='footer'] tr:nth-child(3) {
+  height: 19px;
+}
+
+.doc-retirement table[data-variant='footer'] tr:nth-child(4) {
+  height: 23px;
+}
+
+.doc-retirement table[data-variant='footer'] tr:nth-child(5) {
+  height: 10px;
+}
+
 @media print {
   @page {
     size: A4;
@@ -2014,6 +2353,24 @@ code {
 
   .doc-withholding th {
     background-color: #f1f5f9 !important;
+  }
+
+  .doc-retirement .pf-select {
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .doc-retirement .pf-control {
+    background: transparent !important;
+    border-bottom-color: #334155;
+  }
+
+  .doc-retirement .pf-date::-webkit-calendar-picker-indicator,
+  .doc-retirement .pf-number::-webkit-inner-spin-button,
+  .doc-retirement .pf-number::-webkit-outer-spin-button {
+    display: none !important;
+    -webkit-appearance: none;
+    margin: 0;
   }
 
   .doc-withholding .pf-date::-webkit-calendar-picker-indicator,

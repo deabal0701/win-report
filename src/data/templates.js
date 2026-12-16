@@ -22,6 +22,13 @@ import {
   WITHHOLDING_FIELD_DEFAULTS,
 } from './withholdingTemplate'
 import {
+  RETIREMENT_TEMPLATE_HTML,
+  RETIREMENT_DATA,
+  RETIREMENT_DATA_TEXT,
+  RETIREMENT_FIELD_DEFAULTS,
+  RETIREMENT_OVERLAY,
+} from './retirementWithholdingTemplate'
+import {
   PURCHASE_ORDER_TEMPLATE_HTML,
   PURCHASE_ORDER_DATA,
   PURCHASE_ORDER_DATA_TEXT,
@@ -80,6 +87,20 @@ export const TEMPLATES = [
     data: WITHHOLDING_DATA,
     dataText: WITHHOLDING_DATA_TEXT,
     fieldDefaults: WITHHOLDING_FIELD_DEFAULTS,
+  },
+  {
+    id: 'retirement-withholding',
+    label: '퇴직소득 원천징수영수증 (1쪽)',
+    badge: '국세청 서식',
+    description:
+      '국세청 [별지 제24호서식(2)] 앞쪽 — 표제부 · 퇴직급여현황 ⑬~⑱ · 근속연수 ⑲~㉗ · 과세표준·세액계산 ㉘~㊲ · 이연퇴직소득세액 ㊳~㊷ · 납부명세 ㊸~㊻',
+    meta: 'A4 1쪽 · 항목 번호대로 매핑된 값 칸 92개',
+    cssClass: 'doc-retirement',
+    html: RETIREMENT_TEMPLATE_HTML,
+    data: RETIREMENT_DATA,
+    dataText: RETIREMENT_DATA_TEXT,
+    fieldDefaults: RETIREMENT_FIELD_DEFAULTS,
+    overlay: RETIREMENT_OVERLAY,
   },
   {
     id: 'purchase-order',

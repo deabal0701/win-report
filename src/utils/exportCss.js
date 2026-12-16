@@ -133,6 +133,94 @@ body {
 .doc-withholding .pf-select { padding: 0 1px; font-size: inherit; }
 .doc-withholding .pf-checkbox { display: inline-flex; align-items: center; gap: 1px; margin: 0 2px; font-size: 6.9pt; }
 .doc-withholding .pf-checkbox-input { width: 8px; height: 8px; margin: 0; accent-color: #111827; }
+/* 퇴직소득 원천징수영수증 (국세청 [별지 제24호서식(2)] <개정 2026. 5. 22.> 앞쪽) — 화면과 같은 값 */
+.doc-retirement { font-size: 7pt; line-height: 1.2; letter-spacing: -0.02em; color: #111827; }
+.doc-retirement p { margin: 0; }
+.doc-retirement h1 { margin: 0; padding: 0; border: none; font-size: 13pt; font-weight: 800; line-height: 1.25; letter-spacing: 0.01em; }
+.doc-retirement h3 { margin: 0; border: none; font-size: 6.4pt; font-weight: 700; line-height: 1.16; letter-spacing: -0.03em; }
+.doc-retirement table { width: auto; margin: 0 auto; border-collapse: collapse; table-layout: fixed; }
+.doc-retirement td { border: 1px solid #1f2937; padding: 0 2px; font-size: inherit; line-height: 1.2; vertical-align: middle; min-width: 0; }
+.doc-retirement td p:empty::after { content: '\\00a0'; }
+.doc-retirement table[data-variant='note'] td { border: none; padding: 0 0 1px; font-size: 7pt; }
+.doc-retirement table[data-variant='hdr'] td { font-size: 6.5pt; }
+.doc-retirement table[data-variant='hdr'] td:nth-child(2) p { font-size: 6.8pt; margin-top: 2px; }
+.doc-retirement table[data-variant='parties'] td { font-size: 6.9pt; }
+.doc-retirement table[data-variant='pay'] td { font-size: 6.9pt; }
+.doc-retirement table[data-variant='tenure'] td { font-size: 5.9pt; padding: 0 1px; }
+.doc-retirement table[data-variant='base'] td,
+.doc-retirement table[data-variant='taxcal'] td { font-size: 6.6pt; }
+.doc-retirement table[data-variant='defer'] td { font-size: 6.1pt; padding: 0 1px; }
+.doc-retirement table[data-variant='payment'] td { font-size: 6.4pt; padding: 0 1px; }
+.doc-retirement table[data-variant='footer'] {
+  border-left: 1.5px solid #1f2937;
+  border-right: 1.5px solid #1f2937;
+  border-bottom: 1.5px solid #1f2937;
+}
+.doc-retirement table[data-variant='footer'] td { font-size: 8pt; }
+.doc-retirement table[data-variant='footer'] tr:nth-child(2) td { font-size: 8pt; }
+.doc-retirement table[data-variant='footer'] tr:nth-child(3) td,
+.doc-retirement table[data-variant='footer'] tr:nth-child(4) td { font-size: 11pt; font-weight: 700; }
+.doc-retirement table[data-variant='footer'] tr:nth-child(3) td:last-child { font-size: 7pt; font-weight: 400; }
+.doc-retirement table[data-variant='footer'] tr:nth-child(4) td:last-child { font-size: 9pt; text-align: right; }
+.doc-retirement table[data-variant='footer'] tr:nth-child(5) td:last-child { font-size: 5.6pt; font-weight: 400; vertical-align: bottom; }
+.doc-retirement .pf-control {
+  border: none;
+  border-bottom: 1px solid #94a3b8;
+  border-radius: 0;
+  padding: 0 1px;
+  height: 1.35em;
+  background: rgba(241, 245, 249, 0.75);
+  font-size: inherit;
+  line-height: 1.2;
+  color: #0f172a;
+  vertical-align: middle;
+}
+.doc-retirement .pf-select { padding: 0; font-size: inherit; }
+.doc-retirement .pf-checkbox { display: inline-flex; align-items: center; gap: 1px; margin: 0 1px; font-size: inherit; vertical-align: middle; }
+.doc-retirement .pf-checkbox-input { width: 7px; height: 7px; margin: 0; accent-color: #111827; }
+.doc-retirement table[data-variant='note'] tr { height: 15px; }
+.doc-retirement table[data-variant='hdr'] tr:nth-child(1),
+.doc-retirement table[data-variant='hdr'] tr:nth-child(2),
+.doc-retirement table[data-variant='hdr'] tr:nth-child(3) { height: 18px; }
+.doc-retirement table[data-variant='hdr'] tr:nth-child(4) { height: 22px; }
+.doc-retirement table[data-variant='hdr'] tr:nth-child(5) { height: 8px; }
+.doc-retirement table[data-variant='parties'] tr:nth-child(1),
+.doc-retirement table[data-variant='parties'] tr:nth-child(2) { height: 22px; }
+.doc-retirement table[data-variant='parties'] tr:nth-child(3) { height: 19px; }
+.doc-retirement table[data-variant='parties'] tr:nth-child(4) { height: 18px; }
+.doc-retirement table[data-variant='parties'] tr:nth-child(5) { height: 29px; }
+.doc-retirement table[data-variant='parties'] tr:nth-child(6) { height: 26px; }
+.doc-retirement table[data-variant='pay'] tr:nth-child(1) { height: 16px; }
+.doc-retirement table[data-variant='pay'] tr:nth-child(2),
+.doc-retirement table[data-variant='pay'] tr:nth-child(3),
+.doc-retirement table[data-variant='pay'] tr:nth-child(4),
+.doc-retirement table[data-variant='pay'] tr:nth-child(5),
+.doc-retirement table[data-variant='pay'] tr:nth-child(6) { height: 18px; }
+.doc-retirement table[data-variant='pay'] tr:nth-child(7) { height: 22px; }
+.doc-retirement table[data-variant='tenure'] tr { height: 18px; }
+.doc-retirement table[data-variant='base'] tr:nth-child(1) { height: 16px; }
+.doc-retirement table[data-variant='base'] tr:nth-child(2),
+.doc-retirement table[data-variant='base'] tr:nth-child(3) { height: 19px; }
+.doc-retirement table[data-variant='base'] tr:nth-child(4),
+.doc-retirement table[data-variant='base'] tr:nth-child(5),
+.doc-retirement table[data-variant='base'] tr:nth-child(6) { height: 22px; }
+.doc-retirement table[data-variant='taxcal'] tr:nth-child(1),
+.doc-retirement table[data-variant='taxcal'] tr:nth-child(2),
+.doc-retirement table[data-variant='taxcal'] tr:nth-child(3),
+.doc-retirement table[data-variant='taxcal'] tr:nth-child(4),
+.doc-retirement table[data-variant='taxcal'] tr:nth-child(5) { height: 16px; }
+.doc-retirement table[data-variant='taxcal'] tr:nth-child(6) { height: 18px; }
+.doc-retirement table[data-variant='defer'] tr { height: 23px; }
+.doc-retirement table[data-variant='payment'] tr:nth-child(1),
+.doc-retirement table[data-variant='payment'] tr:nth-child(2),
+.doc-retirement table[data-variant='payment'] tr:nth-child(3),
+.doc-retirement table[data-variant='payment'] tr:nth-child(4) { height: 23px; }
+.doc-retirement table[data-variant='payment'] tr:nth-child(5) { height: 36px; }
+.doc-retirement table[data-variant='footer'] tr:nth-child(1),
+.doc-retirement table[data-variant='footer'] tr:nth-child(2),
+.doc-retirement table[data-variant='footer'] tr:nth-child(3) { height: 19px; }
+.doc-retirement table[data-variant='footer'] tr:nth-child(4) { height: 23px; }
+.doc-retirement table[data-variant='footer'] tr:nth-child(5) { height: 10px; }
 /* 복합 실무 서식 (발주서 · 지출결의서 · 근로계약서 · 검수확인서) — 화면과 같은 값 */
 .doc-form { font-size: 8.7pt; line-height: 1.42; color: #111827; }
 .doc-form p { margin: 0 0 3px; }
@@ -253,6 +341,15 @@ body {
   .report-content .pf-select { appearance: none; -webkit-appearance: none; }
   .doc-withholding .pf-select { appearance: none; -webkit-appearance: none; }
   .doc-withholding .pf-control { background: transparent !important; border-bottom-color: #334155; }
+  .doc-retirement .pf-select { appearance: none; -webkit-appearance: none; }
+  .doc-retirement .pf-control { background: transparent !important; border-bottom-color: #334155; }
+  .doc-retirement .pf-date::-webkit-calendar-picker-indicator,
+  .doc-retirement .pf-number::-webkit-inner-spin-button,
+  .doc-retirement .pf-number::-webkit-outer-spin-button {
+    display: none !important;
+    -webkit-appearance: none;
+    margin: 0;
+  }
   .doc-withholding .pf-date::-webkit-calendar-picker-indicator,
   .doc-withholding .pf-number::-webkit-inner-spin-button,
   .doc-withholding .pf-number::-webkit-outer-spin-button {
