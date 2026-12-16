@@ -22,14 +22,14 @@
 const COLS = {
   note: [388, 256],
   hdr: [84, 354, 57, 36, 86, 27],
-  parties: [35, 46, 52, 124, 86, 95, 28, 64, 14, 100],
+  parties: [35, 46, 52, 124, 86, 95, 28, 78, 100],
   pay: [24, 157, 157, 158, 148],
   tenure: [24, 86, 71, 58, 59, 61, 59, 55, 57, 57, 57],
   base: [81, 257, 306],
   taxcal: [81, 257, 306],
   defer: [24, 93, 67, 68, 67, 61, 78, 86, 100],
   payment: [24, 93, 107, 107, 107, 106, 100],
-  footer: [301, 14, 329],
+  footer: [301, 343],
 }
 
 /* ------------------------------ 칸 배경색 ------------------------------ */
@@ -156,13 +156,13 @@ const PARTY_ROWS = rowsOf([
     cell(COLS.parties, 4, 4, '② 법인명(상호)', { style: LBL }),
     cell(COLS.parties, 5, 5, textField('(2)법인명')),
     cell(COLS.parties, 6, 7, '③ 대표자(성명)', { style: LBL }),
-    cell(COLS.parties, 8, 9, textField('(3)대표자')),
+    cell(COLS.parties, 8, 8, textField('(3)대표자')),
   ],
   [
     cell(COLS.parties, 1, 2, '④ 법인(주민)등록번호', { style: LBL }),
     cell(COLS.parties, 3, 3, textField('(4)법인등록번호')),
     cell(COLS.parties, 4, 4, '⑤ 소재지(주소)', { style: LBL }),
-    cell(COLS.parties, 5, 9, textField('(5)소재지')),
+    cell(COLS.parties, 5, 8, textField('(5)소재지')),
   ],
   [
     cell(COLS.parties, 0, 0, '소득자', { rowspan: 3, style: LBL }),
@@ -170,19 +170,19 @@ const PARTY_ROWS = rowsOf([
     cell(COLS.parties, 3, 3, textField('(6)성명')),
     cell(COLS.parties, 4, 4, '⑦ 주민등록번호', { style: LBL }),
     cell(COLS.parties, 5, 6, textField('(7)주민등록번호')),
-    cell(COLS.parties, 7, 9, ''),
+    cell(COLS.parties, 7, 8, ''),
   ],
   [
     cell(COLS.parties, 1, 2, '⑧ 주소', { style: LBL }),
     cell(COLS.parties, 3, 6, textField('(8)주소')),
-    cell(COLS.parties, 7, 8, '⑨ 임원 여부', { style: LBL }),
-    cell(COLS.parties, 9, 9, selectField('(9)임원여부', ['해당', '미해당'], '해당 / 미해당')),
+    cell(COLS.parties, 7, 7, '⑨ 임원 여부', { style: LBL }),
+    cell(COLS.parties, 8, 8, selectField('(9)임원여부', ['해당', '미해당'], '해당 / 미해당')),
   ],
   [
     cell(COLS.parties, 1, 2, '⑩ 확정급여형 퇴직연금제도 가입일', { style: LBL }),
     cell(COLS.parties, 3, 6, dateField('(10)퇴직연금가입일')),
-    cell(COLS.parties, 7, 8, '⑪ 2011.12.31.퇴직금', { style: LBL }),
-    cell(COLS.parties, 9, 9, numberField('(11)2011퇴직금')),
+    cell(COLS.parties, 7, 7, '⑪ 2011.12.31.퇴직금', { style: LBL }),
+    cell(COLS.parties, 8, 8, numberField('(11)2011퇴직금')),
   ],
   [
     cell(COLS.parties, 0, 1, '귀 속 연 도', { style: LBL }),
@@ -197,7 +197,7 @@ const PARTY_ROWS = rowsOf([
     cell(
       COLS.parties,
       5,
-      9,
+      8,
       `${checkField('퇴직사유_정년퇴직', '정년퇴직')} ${checkField('퇴직사유_정리해고', '정리해고')} ${checkField(
         '퇴직사유_자발적퇴직',
         '자발적 퇴직',
@@ -475,20 +475,20 @@ const NO_LINE = { bare: 'data-cell-border="none"' }
 
 const FOOTER_ROWS = rowsOf([
   [
-    cell(COLS.footer, 0, 2, '위의 원천징수세액(퇴직소득)을 정히 영수(지급)합니다.', { align: 'left', ...NO_LINE }),
+    cell(COLS.footer, 0, 1, '위의 원천징수세액(퇴직소득)을 정히 영수(지급)합니다.', { align: 'left', ...NO_LINE }),
   ],
-  [cell(COLS.footer, 0, 2, `년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일&nbsp;&nbsp;${dateField('작성일', '110px')}`, { align: 'right', ...NO_LINE })],
+  [cell(COLS.footer, 0, 1, `년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일&nbsp;&nbsp;${dateField('작성일', '110px')}`, { align: 'right', ...NO_LINE })],
   [
-    cell(COLS.footer, 0, 1, '징수(보고)의무자', NO_LINE),
-    cell(COLS.footer, 2, 2, '(서명 또는 인)', { align: 'right', ...NO_LINE }),
+    cell(COLS.footer, 0, 0, '징수(보고)의무자', NO_LINE),
+    cell(COLS.footer, 1, 1, '(서명 또는 인)', { align: 'right', ...NO_LINE }),
   ],
   [
-    cell(COLS.footer, 0, 1, '세 무 서 장', { align: 'left', ...NO_LINE }),
-    cell(COLS.footer, 2, 2, '귀하', { align: 'right', ...NO_LINE }),
+    cell(COLS.footer, 0, 0, '세 무 서 장', { align: 'left', ...NO_LINE }),
+    cell(COLS.footer, 1, 1, '귀하', { align: 'right', ...NO_LINE }),
   ],
   [
     cell(COLS.footer, 0, 0, '', NO_LINE),
-    cell(COLS.footer, 1, 2, '210mm×297mm[백상지80g/㎡ 또는 중질지80g/㎡]', { align: 'right', ...NO_LINE }),
+    cell(COLS.footer, 1, 1, '210mm×297mm[백상지80g/㎡ 또는 중질지80g/㎡]', { align: 'right', ...NO_LINE }),
   ],
 ])
 
@@ -526,8 +526,8 @@ export const RETIREMENT_FIELD_DEFAULTS = {
   거주구분: '거주자1',
   내외국인: '내국인1',
   종교관련종사자: '미해당2',
-  거주지국: '대한민국',
-  거주지국코드: 'KR',
+  거주지국: '',
+  거주지국코드: '',
   징수의무자구분: '사업장1',
   '(1)사업자등록번호': '123-45-67890',
   '(2)법인명': '(주)대한테크',

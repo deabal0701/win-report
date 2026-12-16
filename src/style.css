@@ -1990,6 +1990,14 @@ code {
   line-height: 1.2;
   vertical-align: middle;
   min-width: 0;
+  overflow: hidden;
+}
+
+/* 좁은 칸에서 콤보박스·날짜 입력이 칸을 밀어내지 않게 */
+.doc-retirement .pf-control,
+.doc-retirement .pf-select {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* 빈 칸도 한 줄 높이를 유지해 서식 줄이 무너지지 않게 합니다. */
@@ -2038,8 +2046,9 @@ code {
 
 /* 8) 이연퇴직소득세액계산 */
 .doc-retirement table[data-variant='defer'] td {
-  font-size: 6.1pt;
+  font-size: 5.4pt;
   padding: 0 1px;
+  line-height: 1.15;
 }
 
 /* 9) 납부명세 */
@@ -2111,6 +2120,12 @@ code {
   margin: 0 1px;
   font-size: inherit;
   vertical-align: middle;
+}
+
+/* 부표 작성 여부 칸은 체크 상자만 보이게 (원본은 상자 안에 ○) */
+.doc-retirement td[style*='226, 232, 240'] .pf-checkbox-label,
+.doc-retirement [data-pf-field='부표작성여부'] .pf-checkbox-label {
+  display: none;
 }
 
 .doc-retirement .pf-checkbox-input {

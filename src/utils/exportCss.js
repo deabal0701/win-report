@@ -139,7 +139,9 @@ body {
 .doc-retirement h1 { margin: 0; padding: 0; border: none; font-size: 13pt; font-weight: 800; line-height: 1.25; letter-spacing: 0.01em; }
 .doc-retirement h3 { margin: 0; border: none; font-size: 6.4pt; font-weight: 700; line-height: 1.16; letter-spacing: -0.03em; }
 .doc-retirement table { width: 644px; margin: 0 auto; border-collapse: collapse; table-layout: fixed; }
-.doc-retirement td { border: 1px solid #1f2937; padding: 0 2px; font-size: inherit; line-height: 1.2; vertical-align: middle; min-width: 0; }
+.doc-retirement td { border: 1px solid #1f2937; padding: 0 2px; font-size: inherit; line-height: 1.2; vertical-align: middle; min-width: 0; overflow: hidden; }
+.doc-retirement .pf-control,
+.doc-retirement .pf-select { min-width: 0; max-width: 100%; }
 .doc-retirement td p:empty::after { content: '\\00a0'; }
 .doc-retirement table[data-variant='note'] td { border: none; padding: 0 0 1px; font-size: 7pt; }
 .doc-retirement table[data-variant='hdr'] td { font-size: 6.5pt; }
@@ -149,7 +151,7 @@ body {
 .doc-retirement table[data-variant='tenure'] td { font-size: 5.9pt; padding: 0 1px; }
 .doc-retirement table[data-variant='base'] td,
 .doc-retirement table[data-variant='taxcal'] td { font-size: 6.6pt; }
-.doc-retirement table[data-variant='defer'] td { font-size: 6.1pt; padding: 0 1px; }
+.doc-retirement table[data-variant='defer'] td { font-size: 5.4pt; padding: 0 1px; line-height: 1.15; }
 .doc-retirement table[data-variant='payment'] td { font-size: 6.4pt; padding: 0 1px; }
 .doc-retirement table[data-variant='footer'] {
   border-left: 1.5px solid #1f2937;
@@ -177,6 +179,7 @@ body {
 }
 .doc-retirement .pf-select { padding: 0; font-size: inherit; }
 .doc-retirement .pf-checkbox { display: inline-flex; align-items: center; gap: 1px; margin: 0 1px; font-size: inherit; vertical-align: middle; }
+.doc-retirement [data-pf-field='부표작성여부'] .pf-checkbox-label { display: none; }
 .doc-retirement .pf-checkbox-input { width: 7px; height: 7px; margin: 0; accent-color: #111827; }
 .doc-retirement table[data-variant='note'] tr { height: 15px; }
 .doc-retirement table[data-variant='hdr'] tr:nth-child(1),
