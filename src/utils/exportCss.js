@@ -55,12 +55,60 @@ body {
 .report-content .pf-select { padding-right: 2px; }
 .report-content .pf-checkbox { display: inline-flex; align-items: center; gap: 5px; vertical-align: baseline; }
 .report-content .pf-checkbox-input { width: 1em; height: 1em; margin: 0; accent-color: #1d4ed8; }
+/* 근로소득 원천징수영수증 (국세청 [별지 제24호서식(1)] 1쪽) */
+.doc-withholding { font-size: 7.4pt; line-height: 1.3; color: #111827; }
+.doc-withholding p { margin: 0; }
+.doc-withholding h1 {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 13pt;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+}
+.doc-withholding h1 + h1 { margin-top: 1mm; }
+.doc-withholding h3 { margin: 0; border: none; font-size: 6.8pt; font-weight: 700; line-height: 1.32; }
+.doc-withholding table { margin: 0; border-collapse: collapse; table-layout: fixed; }
+.doc-withholding th, .doc-withholding td {
+  border: 1px solid #111827;
+  padding: 1px 3px;
+  font-size: 7.4pt;
+  line-height: 1.3;
+  vertical-align: middle;
+  min-width: 0;
+}
+.doc-withholding th { background-color: #f1f5f9; }
+.doc-withholding td p:empty::after { content: '\\00a0'; }
+.doc-withholding tr > td:first-child, .doc-withholding tr > th:first-child { border-left: 2px solid #111827; }
+.doc-withholding tr > td:last-child, .doc-withholding tr > th:last-child { border-right: 2px solid #111827; }
+.doc-withholding table:first-of-type > tbody > tr:first-child > td,
+.doc-withholding table:first-of-type > tbody > tr:first-child > th { border-top: 2px solid #111827; }
+.doc-withholding table:last-of-type > tbody > tr:last-child > td { border-bottom: 2px solid #111827; }
+.doc-withholding .pf-control {
+  border-bottom: 1px solid #94a3b8;
+  padding: 0 2px;
+  background: rgba(248, 250, 252, 0.9);
+  font-size: 7.4pt;
+}
+.doc-withholding .pf-select { padding: 0 1px; font-size: 7.2pt; }
+.doc-withholding .pf-checkbox { gap: 2px; font-size: 7.2pt; }
+.doc-withholding .pf-checkbox-input { width: 2.6mm; height: 2.6mm; accent-color: #111827; }
 @media print {
   @page { size: A4; margin: 15mm; }
   html, body { background: #ffffff !important; }
   .report-page { width: auto; min-height: auto; margin: 0; padding: 0; box-shadow: none; }
   .report-content .pf-control { background: transparent !important; border-bottom-color: #334155; }
   .report-content .pf-select { appearance: none; -webkit-appearance: none; }
+  .doc-withholding .pf-select { appearance: none; -webkit-appearance: none; }
+  .doc-withholding .pf-control { background: transparent !important; border-bottom-color: #334155; }
+  .doc-withholding .pf-date::-webkit-calendar-picker-indicator,
+  .doc-withholding .pf-number::-webkit-inner-spin-button,
+  .doc-withholding .pf-number::-webkit-outer-spin-button {
+    display: none !important;
+    -webkit-appearance: none;
+    margin: 0;
+  }
   .report-content .pf-control::placeholder { color: transparent; }
 }
 `

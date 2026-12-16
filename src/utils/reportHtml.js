@@ -124,9 +124,10 @@ function detectTitle(html) {
 }
 
 /** 다운로드/복사용 독립 실행형 HTML 문서를 만듭니다. */
-export function buildStandaloneHtml({ rawHtml, jsonData, fieldValues }) {
+export function buildStandaloneHtml({ rawHtml, jsonData, fieldValues, docClass = '' }) {
   const content = renderReportHtml(rawHtml, { jsonData, fieldValues })
   const title = escapeHtml(detectTitle(content))
+  const pageClass = ['report-page', 'report-content', docClass].filter(Boolean).join(' ')
   return `<!doctype html>
 <html lang="ko">
 <head>
@@ -136,7 +137,7 @@ export function buildStandaloneHtml({ rawHtml, jsonData, fieldValues }) {
 <style>${EXPORT_CSS}</style>
 </head>
 <body>
-<main class="report-page report-content">
+<main class="${pageClass}">
 ${content}
 </main>
 </body>

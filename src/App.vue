@@ -17,6 +17,7 @@ import DataPanel from './components/DataPanel.vue'
 import { CustomTableCell, CustomTableHeader } from './extensions/CustomTableCell'
 import { FORM_EXTENSIONS } from './extensions/FormFieldNodes'
 import { SAMPLE_TEMPLATE_HTML, SAMPLE_DATA_TEXT, SAMPLE_DATA } from './data/sampleTemplate'
+import { TEMPLATES, DEFAULT_TEMPLATE_ID, getTemplate } from './data/templates'
 import {
   COMPONENT_META,
   DRAG_MIME,
@@ -34,6 +35,11 @@ import {
 /* ---------------------------------- 상태 ---------------------------------- */
 
 const mode = ref('edit') // 'edit' | 'preview'
+
+/** 현재 선택된 문서 템플릿 (견적서 / 근로소득 원천징수영수증) */
+const templateId = ref(DEFAULT_TEMPLATE_ID)
+const currentTemplate = computed(() => getTemplate(templateId.value))
+const templateClass = computed(() => currentTemplate.value.cssClass || '')
 
 const jsonText = ref(SAMPLE_DATA_TEXT)
 const jsonData = ref({ ...SAMPLE_DATA })
@@ -56,6 +62,55 @@ function showToast(message) {
   toastTimer = setTimeout(() => {
     toast.value = ''
   }, 2600)
+}
+
+/* -------------------------------- 템플릿 선택 -------------------------------- */
+
+/** 선택한 템플릿의 본문 · JSON · 폼 값을 편집기에 새로 채웁니다. */
+function applyTemplate(tpl) {
+  const ed = editor.value
+  if (!ed) return
+
+  Object.keys(fieldValues).forEach((key) => {
+    delete fieldValues[key]
+  })
+
+  jsonData.value = { ...tpl.data }
+  jsonText.value = tpl.dataText
+  jsonError.value = ''
+
+  ed.commands.setContent(tpl.html, false)
+  syncFieldValuesFromDoc(ed.state.doc)
+  Object.entries(tpl.fieldDefaults || {}).forEach(([key, value]) => {
+    fieldValues[key] = value
+  })
+
+  docVersion.value += 1
+  selectedNode.value = null
+  if (mode.value === 'preview') previewHtml.value = renderedNow.value
+}
+
+/** 템플릿 선택기 변경 — 편집 중인 내용이 있으면 먼저 확인합니다. */
+function switchTemplate(nextId) {
+  if (!nextId || nextId === templateId.value) return true
+  const tpl = getTemplate(nextId)
+  if (!tpl) return true
+  if (docVersion.value > 0 && typeof window !== 'undefined' && typeof window.confirm === 'function') {
+    const ok = window.confirm(
+      `"${tpl.label}" 템플릿으로 바꾸면 지금 편집 중인 내용과 입력한 값이 사라집니다. 계속할까요?`,
+    )
+    if (!ok) return false
+  }
+  templateId.value = tpl.id
+  applyTemplate(tpl)
+  showToast(`${tpl.label} 템플릿을 불러왔습니다.`)
+  return true
+}
+
+function onTemplateChange(event) {
+  const select = event.target
+  const applied = switchTemplate(select.value)
+  if (!applied) select.value = templateId.value
 }
 
 function onJsonTextInput(text) {
@@ -307,6 +362,7 @@ function currentStandaloneHtml() {
     rawHtml: ed ? ed.getHTML() : '',
     jsonData: jsonData.value,
     fieldValues,
+    docClass: templateClass.value,
   })
 }
 
@@ -372,6 +428,19 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="app-header__actions">
+        <label class="template-picker">
+          <span class="template-picker__label">템플릿</span>
+          <select
+            class="template-select"
+            :value="templateId"
+            :title="currentTemplate.description"
+            aria-label="문서 템플릿 선택"
+            @change="onTemplateChange"
+          >
+            <option v-for="tpl in TEMPLATES" :key="tpl.id" :value="tpl.id">{{ tpl.label }}</option>
+          </select>
+        </label>
+
         <div class="mode-switch" role="tablist" aria-label="모드 전환">
           <button
             type="button"
@@ -415,7 +484,7 @@ onBeforeUnmount(() => {
         <EditorToolbar v-if="editor" :editor="editor" />
         <div class="sheet-scroll">
           <div class="a4-sheet">
-            <EditorContent :editor="editor" class="a4-content editor-host" />
+            <EditorContent :editor="editor" class="a4-content editor-host" :class="templateClass" />
           </div>
         </div>
       </main>
@@ -450,6 +519,7 @@ onBeforeUnmount(() => {
           <div class="a4-sheet">
             <div
               class="a4-content report-content preview-content"
+              :class="templateClass"
               @input="onPreviewInput"
               @change="onPreviewInput"
               v-html="previewHtml"
@@ -463,5 +533,5 @@ onBeforeUnmount(() => {
   </div>
 
   <!-- 인쇄 전용 문서: 화면에서는 숨겨지고 인쇄(@media print)에서만 보입니다 -->
-  <div class="print-only print-doc report-content" v-html="renderedNow"></div>
+  <div class="print-only print-doc report-content" :class="templateClass" v-html="renderedNow"></div>
 </template>
