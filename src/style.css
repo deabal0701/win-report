@@ -2926,6 +2926,349 @@ code {
   display: none;
 }
 
+/* ============================================================
+   이자·배당소득 원천징수영수증 (국세청 [별지 제23호서식(1)] <개정 2026. 5. 22.>)
+   공식 PDF 1쪽의 선 좌표를 644px 폭에 비례 배치 — 구역별 data-variant
+   ============================================================ */
+.doc-interest {
+  font-size: 7pt;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #111827;
+}
+
+.doc-interest p {
+  margin: 0;
+}
+
+.doc-interest h1 {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 12.5pt;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.doc-interest table {
+  width: 644px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.doc-interest td {
+  border: 1px solid #1f2937;
+  padding: 0 2px;
+  font-size: inherit;
+  line-height: 1.2;
+  vertical-align: middle;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.doc-interest .pf-control,
+.doc-interest .pf-select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.doc-interest td p:empty::after {
+  content: '\00a0';
+}
+
+/* 1) 서식 번호 · 제목 · 보관용 상자 · 안내 줄 (원본에는 괘선이 없습니다) */
+.doc-interest table[data-variant='note'] td {
+  border: none;
+  padding: 0 1px;
+}
+
+.doc-interest table[data-variant='note'] tr:nth-child(1) {
+  height: 13px;
+}
+
+.doc-interest table[data-variant='note'] tr:nth-child(1) td {
+  font-size: 7pt;
+}
+
+.doc-interest table[data-variant='note'] tr:nth-child(2) {
+  height: 55px;
+}
+
+.doc-interest table[data-variant='note'] tr:nth-child(2) td:first-child {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.doc-interest table[data-variant='note'] tr:nth-child(2) td:last-child {
+  padding-left: 12px;
+  font-size: 7.6pt;
+  line-height: 1.5;
+}
+
+.doc-interest table[data-variant='note'] tr:nth-child(3) {
+  height: 12px;
+}
+
+.doc-interest table[data-variant='note'] tr:nth-child(3) td {
+  font-size: 6.6pt;
+  padding-bottom: 1px;
+}
+
+/* 2) 접수번호 · 관리번호 띠 — 원본은 띠 전체가 회색입니다. */
+.doc-interest table[data-variant='receipt'] td {
+  height: 21px;
+  font-size: 6.8pt;
+  padding: 0 3px;
+  background-color: rgb(186, 186, 186);
+}
+
+/* 3) 징수의무자 ①~⑤ · 소득자 ⑥~⑬ */
+.doc-interest table[data-variant='parties'] td {
+  font-size: 6.6pt;
+  padding: 0 2px;
+}
+
+.doc-interest table[data-variant='parties'] tr:nth-child(1) { height: 40px; }
+.doc-interest table[data-variant='parties'] tr:nth-child(2) { height: 40px; }
+.doc-interest table[data-variant='parties'] tr:nth-child(3) { height: 6px; }
+.doc-interest table[data-variant='parties'] tr:nth-child(4) { height: 40px; }
+.doc-interest table[data-variant='parties'] tr:nth-child(5) { height: 58px; }
+
+.doc-interest table[data-variant='parties'] .pf-control {
+  height: 1.25em;
+  font-size: 5.2pt;
+}
+
+.doc-interest table[data-variant='parties'] .pf-checkbox {
+  font-size: 5pt;
+}
+
+/* 4) '지 급 명 세' 띠 (원본의 겹괘선 아래 띠) */
+.doc-interest table[data-variant='sect'] tr:nth-child(1) {
+  height: 6px;
+}
+
+.doc-interest table[data-variant='sect'] tr:nth-child(2) {
+  height: 16px;
+}
+
+.doc-interest table[data-variant='sect'] tr:nth-child(2) td {
+  border-top: 1px solid #1f2937;
+  border-bottom: 1px solid #1f2937;
+  border-left: none;
+  border-right: none;
+  font-size: 8.4pt;
+  letter-spacing: 0.02em;
+}
+
+/* 5) ⑭~㉚ 지급명세 (머리 2줄 + 입력 9줄) */
+.doc-interest table[data-variant='ledger'] td {
+  padding: 0 1px;
+  font-size: 6pt;
+}
+
+.doc-interest table[data-variant='ledger'] tr:nth-child(1) { height: 30px; }
+.doc-interest table[data-variant='ledger'] tr:nth-child(2) { height: 53px; }
+.doc-interest table[data-variant='ledger'] tr:nth-child(n + 3) { height: 22px; }
+
+.doc-interest table[data-variant='ledger'] tr:nth-child(1) td,
+.doc-interest table[data-variant='ledger'] tr:nth-child(2) td {
+  line-height: 1.25;
+  padding: 0;
+  font-size: 5.8pt;
+}
+
+.doc-interest table[data-variant='ledger'] .pf-control {
+  height: 1.5em;
+  border-bottom: none;
+  background: transparent;
+  font-size: 5.4pt;
+  letter-spacing: -0.03em;
+}
+
+/* 숫자 칸의 스피너·날짜 아이콘은 서식지를 어지럽히므로 화면에서도 감춥니다. */
+.doc-interest .pf-number {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.doc-interest .pf-number::-webkit-inner-spin-button,
+.doc-interest .pf-number::-webkit-outer-spin-button,
+.doc-interest .pf-date::-webkit-calendar-picker-indicator {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+  margin: 0;
+}
+
+/* 6) 영수 · 작성일 · 서명 */
+.doc-interest table[data-variant='footer'] {
+  border-left: 1px solid #1f2937;
+  border-right: 1px solid #1f2937;
+  border-bottom: 2px solid #1f2937;
+}
+
+.doc-interest table[data-variant='footer'] td {
+  border: none;
+  padding: 0 2px;
+  font-size: 7.8pt;
+}
+
+.doc-interest table[data-variant='footer'] tr:nth-child(1) { height: 16px; }
+.doc-interest table[data-variant='footer'] tr:nth-child(2) { height: 20px; }
+.doc-interest table[data-variant='footer'] tr:nth-child(3) { height: 32px; }
+.doc-interest table[data-variant='footer'] tr:nth-child(4) { height: 33px; }
+
+.doc-interest table[data-variant='footer'] tr:nth-child(1) td {
+  padding-left: 27px;
+}
+
+.doc-interest table[data-variant='footer'] tr:nth-child(2) td {
+  padding-right: 14px;
+}
+
+.doc-interest table[data-variant='footer'] tr:nth-child(3) td:nth-child(3) {
+  padding-right: 12px;
+  color: #475569;
+  font-size: 7pt;
+}
+
+.doc-interest table[data-variant='footer'] tr:nth-child(4) td {
+  padding-left: 88px;
+}
+
+.doc-interest table[data-variant='footer'] tr:nth-child(4) strong {
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* 7) 유의사항 */
+.doc-interest table[data-variant='caution'] {
+  margin-top: 10px;
+}
+
+.doc-interest table[data-variant='caution'] td {
+  border: none;
+  padding: 0;
+  font-size: 6.2pt;
+}
+
+.doc-interest table[data-variant='caution'] tr:nth-child(1) td {
+  border-bottom: 1px solid #64748b;
+  background-color: rgb(187, 187, 187);
+  padding: 1px 0;
+  font-size: 8pt;
+}
+
+.doc-interest table[data-variant='caution'] tr:nth-child(2) td {
+  padding: 4px 2px 5px;
+  line-height: 1.6;
+  border-bottom: 1px solid #1f2937;
+}
+
+/* 8) 용지 규격 */
+.doc-interest table[data-variant='spec'] td {
+  border: none;
+  padding: 4px 0 0;
+  font-size: 5.6pt;
+  color: #334155;
+}
+
+/* 표 경계는 한 겹만: 구역 첫 줄의 윗선을 지웁니다. */
+.doc-interest table[data-variant='parties'] tr:nth-child(4) td,
+.doc-interest table[data-variant='ledger'] tr:nth-child(1) td {
+  border-top: 1px solid #1f2937;
+}
+
+.doc-interest table[data-variant='parties'] tr:nth-child(3) td {
+  border: none;
+}
+
+/* 값 칸의 입력 컴포넌트 — 서식지 위에서 바로 채울 수 있게 */
+.doc-interest .pf-control {
+  border: none;
+  border-bottom: 1px solid #94a3b8;
+  border-radius: 0;
+  padding: 0 1px;
+  height: 1.35em;
+  background: rgba(241, 245, 249, 0.75);
+  font-size: inherit;
+  line-height: 1.2;
+  color: #0f172a;
+  vertical-align: middle;
+}
+
+/* 빈 칸의 필드 이름 · 0 은 입력 안내이므로 종이·미리보기에서는 감춥니다. */
+.doc-interest .pf-control::placeholder {
+  color: transparent;
+}
+
+.doc-interest .pf-select {
+  padding: 0;
+  font-size: inherit;
+}
+
+.doc-interest .pf-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin: 0 1px;
+  font-size: inherit;
+  vertical-align: middle;
+}
+
+.doc-interest .pf-checkbox-input {
+  width: 7px;
+  height: 7px;
+  margin: 0;
+  accent-color: #111827;
+}
+
+.doc-interest table[data-variant='note'] .pf-checkbox-input {
+  width: 8px;
+  height: 8px;
+}
+
+.doc-interest table[data-variant='note'] h1 .pf-checkbox {
+  margin-right: 3px;
+}
+
+/* 편집 모드의 컴포넌트 배지는 서식지를 가리지 않게 이름만 작게 */
+.doc-interest .pf-chip {
+  max-width: calc(100% - 2px);
+  margin: 0;
+  padding: 0 1px;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: #1d4ed8;
+  font-size: 5.9pt;
+  line-height: 1.25;
+  vertical-align: middle;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.doc-interest .pf-chip:hover {
+  background-color: #dbeafe;
+}
+
+.doc-interest .pf-chip__icon,
+.doc-interest .pf-chip__summary {
+  display: none;
+}
+
+.doc-interest td .pf-chip__field {
+  font-weight: 500;
+}
+
+.doc-interest td .pf-chip__remove {
+  display: none;
+}
+
 @media print {
   @page {
     size: A4;
@@ -3050,6 +3393,28 @@ code {
   .doc-other .pf-date::-webkit-calendar-picker-indicator,
   .doc-other .pf-number::-webkit-inner-spin-button,
   .doc-other .pf-number::-webkit-outer-spin-button {
+    display: none !important;
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .doc-interest .pf-select {
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .doc-interest .pf-control {
+    background: transparent !important;
+    border-bottom-color: #334155;
+  }
+
+  .doc-interest table[data-variant='ledger'] .pf-control {
+    border-bottom-color: transparent !important;
+  }
+
+  .doc-interest .pf-date::-webkit-calendar-picker-indicator,
+  .doc-interest .pf-number::-webkit-inner-spin-button,
+  .doc-interest .pf-number::-webkit-outer-spin-button {
     display: none !important;
     -webkit-appearance: none;
     margin: 0;

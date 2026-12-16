@@ -376,6 +376,80 @@ body {
 .doc-other .pf-select { padding: 0; font-size: inherit; }
 .doc-other .pf-checkbox { display: inline-flex; align-items: center; gap: 1px; margin: 0 1px; font-size: inherit; vertical-align: middle; }
 .doc-other .pf-checkbox-input { width: 7px; height: 7px; margin: 0; accent-color: #111827; }
+/* 이자·배당소득 원천징수영수증 (국세청 [별지 제23호서식(1)] <개정 2026. 5. 22.>) — 화면과 같은 값 */
+.doc-interest { font-size: 7pt; line-height: 1.2; letter-spacing: -0.02em; color: #111827; }
+.doc-interest p { margin: 0; }
+.doc-interest h1 { margin: 0; padding: 0; border: none; font-size: 12.5pt; font-weight: 800; line-height: 1.25; letter-spacing: 0.01em; }
+.doc-interest table { width: 644px; margin: 0 auto; border-collapse: collapse; table-layout: fixed; }
+.doc-interest td { border: 1px solid #1f2937; padding: 0 2px; font-size: inherit; line-height: 1.2; vertical-align: middle; min-width: 0; overflow: hidden; }
+.doc-interest .pf-control, .doc-interest .pf-select { min-width: 0; max-width: 100%; }
+.doc-interest td p:empty::after { content: '\\00a0'; }
+.doc-interest table[data-variant='note'] td { border: none; padding: 0 1px; }
+.doc-interest table[data-variant='note'] tr:nth-child(1) { height: 13px; }
+.doc-interest table[data-variant='note'] tr:nth-child(1) td { font-size: 7pt; }
+.doc-interest table[data-variant='note'] tr:nth-child(2) { height: 55px; }
+.doc-interest table[data-variant='note'] tr:nth-child(2) td:first-child { padding-left: 30px; padding-right: 30px; }
+.doc-interest table[data-variant='note'] tr:nth-child(2) td:last-child { padding-left: 12px; font-size: 7.6pt; line-height: 1.5; }
+.doc-interest table[data-variant='note'] tr:nth-child(3) { height: 12px; }
+.doc-interest table[data-variant='note'] tr:nth-child(3) td { font-size: 6.6pt; padding-bottom: 1px; }
+.doc-interest table[data-variant='receipt'] td { height: 21px; font-size: 6.8pt; padding: 0 3px; background-color: rgb(186, 186, 186); }
+.doc-interest table[data-variant='parties'] td { font-size: 6.6pt; padding: 0 2px; }
+.doc-interest table[data-variant='parties'] tr:nth-child(1) { height: 40px; }
+.doc-interest table[data-variant='parties'] tr:nth-child(2) { height: 40px; }
+.doc-interest table[data-variant='parties'] tr:nth-child(3) { height: 6px; }
+.doc-interest table[data-variant='parties'] tr:nth-child(4) { height: 40px; }
+.doc-interest table[data-variant='parties'] tr:nth-child(5) { height: 58px; }
+.doc-interest table[data-variant='parties'] .pf-control { height: 1.25em; font-size: 5.2pt; }
+.doc-interest table[data-variant='parties'] .pf-checkbox { font-size: 5pt; }
+.doc-interest table[data-variant='sect'] tr:nth-child(1) { height: 6px; }
+.doc-interest table[data-variant='sect'] tr:nth-child(2) { height: 16px; }
+.doc-interest table[data-variant='sect'] tr:nth-child(2) td { border-top: 1px solid #1f2937; border-bottom: 1px solid #1f2937; border-left: none; border-right: none; font-size: 8.4pt; letter-spacing: 0.02em; }
+.doc-interest table[data-variant='ledger'] td { padding: 0 1px; font-size: 6pt; }
+.doc-interest table[data-variant='ledger'] tr:nth-child(1) { height: 30px; }
+.doc-interest table[data-variant='ledger'] tr:nth-child(2) { height: 53px; }
+.doc-interest table[data-variant='ledger'] tr:nth-child(n + 3) { height: 22px; }
+.doc-interest table[data-variant='ledger'] tr:nth-child(1) td,
+.doc-interest table[data-variant='ledger'] tr:nth-child(2) td { line-height: 1.25; padding: 0; font-size: 5.8pt; }
+.doc-interest table[data-variant='ledger'] .pf-control { height: 1.5em; border-bottom: none; background: transparent; font-size: 5.4pt; letter-spacing: -0.03em; }
+.doc-interest .pf-number { appearance: textfield; -moz-appearance: textfield; }
+.doc-interest .pf-number::-webkit-inner-spin-button,
+.doc-interest .pf-number::-webkit-outer-spin-button,
+.doc-interest .pf-date::-webkit-calendar-picker-indicator { -webkit-appearance: none; appearance: none; display: none; margin: 0; }
+.doc-interest table[data-variant='footer'] { border-left: 1px solid #1f2937; border-right: 1px solid #1f2937; border-bottom: 2px solid #1f2937; }
+.doc-interest table[data-variant='footer'] td { border: none; padding: 0 2px; font-size: 7.8pt; }
+.doc-interest table[data-variant='footer'] tr:nth-child(1) { height: 16px; }
+.doc-interest table[data-variant='footer'] tr:nth-child(2) { height: 20px; }
+.doc-interest table[data-variant='footer'] tr:nth-child(3) { height: 32px; }
+.doc-interest table[data-variant='footer'] tr:nth-child(4) { height: 33px; }
+.doc-interest table[data-variant='footer'] tr:nth-child(1) td { padding-left: 27px; }
+.doc-interest table[data-variant='footer'] tr:nth-child(2) td { padding-right: 14px; }
+.doc-interest table[data-variant='footer'] tr:nth-child(3) td:nth-child(3) { padding-right: 12px; color: #475569; font-size: 7pt; }
+.doc-interest table[data-variant='footer'] tr:nth-child(4) td { padding-left: 88px; }
+.doc-interest table[data-variant='footer'] tr:nth-child(4) strong { font-size: 11pt; font-weight: 700; letter-spacing: 0.08em; }
+.doc-interest table[data-variant='caution'] { margin-top: 10px; }
+.doc-interest table[data-variant='caution'] td { border: none; padding: 0; font-size: 6.2pt; }
+.doc-interest table[data-variant='caution'] tr:nth-child(1) td { border-bottom: 1px solid #64748b; background-color: rgb(187, 187, 187); padding: 1px 0; font-size: 8pt; }
+.doc-interest table[data-variant='caution'] tr:nth-child(2) td { padding: 4px 2px 5px; line-height: 1.6; border-bottom: 1px solid #1f2937; }
+.doc-interest table[data-variant='spec'] td { border: none; padding: 4px 0 0; font-size: 5.6pt; color: #334155; }
+.doc-interest table[data-variant='parties'] tr:nth-child(3) td { border: none; }
+.doc-interest .pf-control {
+  border: none;
+  border-bottom: 1px solid #94a3b8;
+  border-radius: 0;
+  padding: 0 1px;
+  height: 1.35em;
+  background: rgba(241, 245, 249, 0.75);
+  font-size: inherit;
+  line-height: 1.2;
+  color: #0f172a;
+  vertical-align: middle;
+}
+.doc-interest .pf-control::placeholder { color: transparent; }
+.doc-interest .pf-select { padding: 0; font-size: inherit; }
+.doc-interest .pf-checkbox { display: inline-flex; align-items: center; gap: 1px; margin: 0 1px; font-size: inherit; vertical-align: middle; }
+.doc-interest .pf-checkbox-input { width: 7px; height: 7px; margin: 0; accent-color: #111827; }
+.doc-interest table[data-variant='note'] .pf-checkbox-input { width: 8px; height: 8px; }
+.doc-interest table[data-variant='note'] h1 .pf-checkbox { margin-right: 3px; }
 /* 복합 실무 서식 (발주서 · 지출결의서 · 근로계약서 · 검수확인서) — 화면과 같은 값 */
 .doc-form { font-size: 8.7pt; line-height: 1.42; color: #111827; }
 .doc-form p { margin: 0 0 3px; }
@@ -528,6 +602,16 @@ body {
   .doc-other .pf-date::-webkit-calendar-picker-indicator,
   .doc-other .pf-number::-webkit-inner-spin-button,
   .doc-other .pf-number::-webkit-outer-spin-button {
+    display: none !important;
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .doc-interest .pf-select { appearance: none; -webkit-appearance: none; }
+  .doc-interest .pf-control { background: transparent !important; border-bottom-color: #334155; }
+  .doc-interest table[data-variant='ledger'] .pf-control { border-bottom-color: transparent !important; }
+  .doc-interest .pf-date::-webkit-calendar-picker-indicator,
+  .doc-interest .pf-number::-webkit-inner-spin-button,
+  .doc-interest .pf-number::-webkit-outer-spin-button {
     display: none !important;
     -webkit-appearance: none;
     margin: 0;

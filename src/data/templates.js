@@ -43,6 +43,13 @@ import {
   OTHER_OVERLAY,
 } from './otherWithholdingTemplate'
 import {
+  INTEREST_TEMPLATE_HTML,
+  INTEREST_DATA,
+  INTEREST_DATA_TEXT,
+  INTEREST_FIELD_DEFAULTS,
+  INTEREST_OVERLAY,
+} from './interestDividendWithholdingTemplate'
+import {
   PURCHASE_ORDER_TEMPLATE_HTML,
   PURCHASE_ORDER_DATA,
   PURCHASE_ORDER_DATA_TEXT,
@@ -143,6 +150,20 @@ export const TEMPLATES = [
     dataText: OTHER_DATA_TEXT,
     fieldDefaults: OTHER_FIELD_DEFAULTS,
     overlay: OTHER_OVERLAY,
+  },
+  {
+    id: 'interest-dividend-withholding',
+    label: '이자·배당소득 원천징수영수증 (1쪽)',
+    badge: '국세청 서식',
+    description:
+      '국세청 [별지 제23호서식(1)] <개정 2026. 5. 22.> — 표제부 · 징수의무자 ①~⑤ / 소득자 ⑥~⑬ · 지급명세 ⑭~㉚ 9줄(이자 15.4% 원천징수)',
+    meta: 'A4 1쪽 · 지급 9줄 · 값 칸 204개',
+    cssClass: 'doc-interest',
+    html: INTEREST_TEMPLATE_HTML,
+    data: INTEREST_DATA,
+    dataText: INTEREST_DATA_TEXT,
+    fieldDefaults: INTEREST_FIELD_DEFAULTS,
+    overlay: INTEREST_OVERLAY,
   },
   {
     id: 'purchase-order',
