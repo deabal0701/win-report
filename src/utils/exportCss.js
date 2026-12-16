@@ -138,7 +138,7 @@ body {
 .doc-retirement p { margin: 0; }
 .doc-retirement h1 { margin: 0; padding: 0; border: none; font-size: 13pt; font-weight: 800; line-height: 1.25; letter-spacing: 0.01em; }
 .doc-retirement h3 { margin: 0; border: none; font-size: 6.4pt; font-weight: 700; line-height: 1.16; letter-spacing: -0.03em; }
-.doc-retirement table { width: auto; margin: 0 auto; border-collapse: collapse; table-layout: fixed; }
+.doc-retirement table { width: 644px; margin: 0 auto; border-collapse: collapse; table-layout: fixed; }
 .doc-retirement td { border: 1px solid #1f2937; padding: 0 2px; font-size: inherit; line-height: 1.2; vertical-align: middle; min-width: 0; }
 .doc-retirement td p:empty::after { content: '\\00a0'; }
 .doc-retirement table[data-variant='note'] td { border: none; padding: 0 0 1px; font-size: 7pt; }
@@ -181,9 +181,9 @@ body {
 .doc-retirement table[data-variant='note'] tr { height: 15px; }
 .doc-retirement table[data-variant='hdr'] tr:nth-child(1),
 .doc-retirement table[data-variant='hdr'] tr:nth-child(2),
-.doc-retirement table[data-variant='hdr'] tr:nth-child(3) { height: 18px; }
-.doc-retirement table[data-variant='hdr'] tr:nth-child(4) { height: 22px; }
-.doc-retirement table[data-variant='hdr'] tr:nth-child(5) { height: 8px; }
+.doc-retirement table[data-variant='hdr'] tr:nth-child(3),
+.doc-retirement table[data-variant='hdr'] tr:nth-child(4) { height: 17px; }
+.doc-retirement table[data-variant='hdr'] tr:nth-child(5) { height: 15px; }
 .doc-retirement table[data-variant='parties'] tr:nth-child(1),
 .doc-retirement table[data-variant='parties'] tr:nth-child(2) { height: 22px; }
 .doc-retirement table[data-variant='parties'] tr:nth-child(3) { height: 19px; }

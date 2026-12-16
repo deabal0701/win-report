@@ -302,7 +302,7 @@ const tenureRow = (label, rowName, values) => {
     } else if (spec === 'off') {
       cells.push(cell(COLS.tenure, i, i, '', { style: OFF }))
     } else if (spec === 'date') {
-      cells.push(cell(COLS.tenure, i, i, dateField(`${TENURE_FIELDS[i]}_${rowName}`, '100%')))
+      cells.push(cell(COLS.tenure, i, i, textField(`${TENURE_FIELDS[i]}_${rowName}`, '100%')))
     } else {
       cells.push(cell(COLS.tenure, i, i, numberField(`${TENURE_FIELDS[i]}_${rowName}`, '100%')))
     }
@@ -404,7 +404,7 @@ const DEFER_ROWS = rowsOf([
     cell(COLS.defer, 2, 2, textField('연금계좌취급자')),
     cell(COLS.defer, 3, 3, textField('연금계좌_사업자등록번호')),
     cell(COLS.defer, 4, 4, textField('연금계좌_계좌번호')),
-    cell(COLS.defer, 5, 5, dateField('연금계좌_입금일')),
+    cell(COLS.defer, 5, 5, textField('연금계좌_입금일')),
     cell(COLS.defer, 6, 6, numberField('(39)계좌입금금액_1')),
     cell(COLS.defer, 7, 7, numberField('(40)퇴직급여'), { rowspan: 3 }),
     cell(COLS.defer, 8, 8, numberField('(41)이연퇴직소득세'), { rowspan: 3 }),
@@ -413,7 +413,7 @@ const DEFER_ROWS = rowsOf([
     cell(COLS.defer, 2, 2, textField('연금계좌취급자_2')),
     cell(COLS.defer, 3, 3, textField('연금계좌_사업자등록번호_2')),
     cell(COLS.defer, 4, 4, textField('연금계좌_계좌번호_2')),
-    cell(COLS.defer, 5, 5, dateField('연금계좌_입금일_2')),
+    cell(COLS.defer, 5, 5, textField('연금계좌_입금일_2')),
     cell(COLS.defer, 6, 6, numberField('(39)계좌입금금액_2')),
   ],
   [
@@ -617,6 +617,6 @@ export const RETIREMENT_FIELD_DEFAULTS = {
 export const RETIREMENT_OVERLAY = {
   showStamp: true,
   showWatermark: true,
-  stamps: [{ seal: 'corporate', name: '징수의무자 법인직인', x: 76, y: 87, size: 34, opacity: 0.93, rotation: -6 }],
+  stamps: [{ seal: 'corporate', name: '징수의무자 법인직인', x: 66, y: 88.5, size: 26, opacity: 0.93, rotation: -6 }],
   watermark: { text: '소득자 보관용', mode: 'tiled', size: 46, opacity: 0.06, rotation: -30, color: '#1e3a8a' },
 }

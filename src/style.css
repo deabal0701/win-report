@@ -1977,7 +1977,7 @@ code {
 }
 
 .doc-retirement table {
-  width: auto;
+  width: 644px;
   margin: 0 auto;
   border-collapse: collapse;
   table-layout: fixed;
@@ -2171,16 +2171,13 @@ code {
 
 .doc-retirement table[data-variant='hdr'] tr:nth-child(1),
 .doc-retirement table[data-variant='hdr'] tr:nth-child(2),
-.doc-retirement table[data-variant='hdr'] tr:nth-child(3) {
-  height: 18px;
-}
-
+.doc-retirement table[data-variant='hdr'] tr:nth-child(3),
 .doc-retirement table[data-variant='hdr'] tr:nth-child(4) {
-  height: 22px;
+  height: 17px;
 }
 
 .doc-retirement table[data-variant='hdr'] tr:nth-child(5) {
-  height: 8px;
+  height: 15px;
 }
 
 .doc-retirement table[data-variant='parties'] tr:nth-child(1),
