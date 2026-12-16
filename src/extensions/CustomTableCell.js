@@ -28,18 +28,26 @@ function buildCellAttributes(parentAttributes) {
       rendered: false,
       parseHTML: (element) => element.style.borderTopStyle || null,
     },
+    /** 테두리 없는 칸 — 표 바깥으로 나가는 글자 줄(예: [별지 제24호서식(1)])에 씁니다. */
+    noBorder: {
+      default: false,
+      rendered: false,
+      parseHTML: (element) => element.getAttribute('data-cell-border') === 'none',
+    },
   }
 }
 
 export function buildCellStyle(attrs) {
-  const { backgroundColor, borderColor, borderWidth, borderStyle } = attrs
+  const { backgroundColor, borderColor, borderWidth, borderStyle, noBorder } = attrs
   const styles = []
 
   if (backgroundColor) {
     styles.push(`background-color: ${backgroundColor}`)
   }
 
-  if (borderStyle === 'none' || borderWidth === '0px') {
+  if (noBorder) {
+    styles.push('border: none')
+  } else if (borderStyle === 'none' || borderWidth === '0px') {
     styles.push('border: none')
   } else if (borderWidth || borderStyle || borderColor) {
     const width = borderWidth || '1px'
@@ -57,6 +65,8 @@ function renderCell(tag) {
     const attrs = { ...HTMLAttributes }
     delete attrs.style
     if (style) attrs.style = style
+    if (node.attrs.noBorder) attrs['data-cell-border'] = 'none'
+    else delete attrs['data-cell-border']
     return [tag, attrs, 0]
   }
 }

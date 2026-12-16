@@ -106,6 +106,183 @@ code {
   min-width: 0;
 }
 
+.btn--ghost {
+  border-color: transparent;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.btn--ghost:hover {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
+.btn--back {
+  margin-right: 2px;
+  font-weight: 700;
+}
+
+/* ============================================================
+   리포트 목록 (메인 화면)
+   ============================================================ */
+.report-list {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 32px 20px 56px;
+  background: #f1f5f9;
+}
+
+.report-list__head {
+  max-width: 1120px;
+  margin: 0 auto 22px;
+}
+
+.report-list__eyebrow {
+  margin: 0 0 6px;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.report-list__title {
+  margin: 0 0 8px;
+  color: #0f172a;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.report-list__desc {
+  margin: 0;
+  max-width: 640px;
+  color: #475569;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  gap: 16px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.report-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 208px;
+  padding: 18px 18px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 20px rgba(15, 23, 42, 0.05);
+  cursor: pointer;
+  transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+}
+
+.report-card:hover {
+  transform: translateY(-2px);
+  border-color: #bfdbfe;
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.14);
+}
+
+.report-card:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.report-card__badge {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.report-card--withholding .report-card__badge {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.report-card__title {
+  margin: 0;
+  color: #0f172a;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.report-card__desc {
+  margin: 0;
+  color: #475569;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.report-card__meta {
+  margin-top: auto;
+  padding-top: 6px;
+  color: #94a3b8;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.report-card__open {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 9px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.report-card--blank {
+  border-style: dashed;
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  box-shadow: none;
+}
+
+.report-card--blank .report-card__badge {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.report-card--blank .report-card__open {
+  background: #ffffff;
+  color: #1d4ed8;
+  border: 1px solid #c7d2fe;
+}
+
+@media (max-width: 720px) {
+  .report-list {
+    padding: 22px 14px 40px;
+  }
+
+  .report-list__title {
+    font-size: 22px;
+  }
+
+  .report-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .report-card {
+    min-height: 0;
+  }
+}
+
 .mode-switch {
   display: inline-flex;
   padding: 3px;
@@ -1003,11 +1180,14 @@ code {
 
 /* ============================================================
    문서 템플릿: 근로소득 원천징수영수증 (국세청 [별지 제24호서식(1)] 1쪽)
-   표 하나가 한 구역이라, 구역별 표를 이어 붙여 관공서 서식처럼 보이게 합니다.
+   원본 서식(1쪽)의 가로줄·세로줄 위치를 그대로 옮겨 표 7개를 이어 붙였습니다.
+   · 칸 폭은 각 표의 colwidth(px)가 정하고, 표 높이는 아래 구역별 height가 정합니다.
+   · 라벨 칸은 회색, 값 칸은 흰 바탕 + 입력 컴포넌트로 구분합니다.
    ============================================================ */
 .doc-withholding {
-  font-size: 7.4pt;
-  line-height: 1.3;
+  font-size: 7.6pt;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   color: #111827;
 }
 
@@ -1015,27 +1195,28 @@ code {
   margin: 0;
 }
 
-/* 표제와 구역 이름 — 서식지 크기에 맞춰 줄입니다. */
+/* 표제 */
 .doc-withholding h1 {
   margin: 0;
   padding: 0;
   border: none;
   font-size: 13pt;
   font-weight: 800;
-  line-height: 1.5;
-  letter-spacing: 0.12em;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
 }
 
 .doc-withholding h1 + h1 {
-  margin-top: 1mm;
+  margin-top: 2px;
 }
 
+/* 구역 이름 (세로쓰기) */
 .doc-withholding h3 {
   margin: 0;
   border: none;
-  font-size: 6.8pt;
+  font-size: 6.6pt;
   font-weight: 700;
-  line-height: 1.32;
+  line-height: 1.22;
 }
 
 .doc-withholding table {
@@ -1046,10 +1227,10 @@ code {
 
 .doc-withholding th,
 .doc-withholding td {
-  border: 1px solid #111827;
+  border: 1px solid #1f2937;
   padding: 1px 3px;
-  font-size: 7.4pt;
-  line-height: 1.3;
+  font-size: 7.6pt;
+  line-height: 1.25;
   vertical-align: middle;
   min-width: 0;
 }
@@ -1063,53 +1244,205 @@ code {
   content: '\00a0';
 }
 
-/* 바깥 테두리는 2px, 안쪽은 1px */
-.doc-withholding tr > td:first-child,
-.doc-withholding tr > th:first-child {
-  border-left: 2px solid #111827;
+/* 구역별 표 높이 — 1쪽 원본의 가로줄 위치 비율을 그대로 따랐습니다. */
+.doc-withholding table[data-variant='hdr'] {
+  height: 141px;
 }
 
-.doc-withholding tr > td:last-child,
-.doc-withholding tr > th:last-child {
-  border-right: 2px solid #111827;
+.doc-withholding table[data-variant='parties'] {
+  height: 95px;
 }
 
-.doc-withholding table:first-of-type > tbody > tr:first-child > td,
-.doc-withholding table:first-of-type > tbody > tr:first-child > th {
-  border-top: 2px solid #111827;
+.doc-withholding table[data-variant='income'] {
+  height: 275px;
 }
 
-.doc-withholding table:last-of-type > tbody > tr:last-child > td {
-  border-bottom: 2px solid #111827;
+.doc-withholding table[data-variant='nontax'] {
+  height: 232px;
 }
 
-.doc-withholding .pf-control {
-  border-bottom: 1px solid #94a3b8;
-  padding: 0 2px;
-  background: rgba(248, 250, 252, 0.9);
+.doc-withholding table[data-variant='tax'] {
+  height: 169px;
+}
+
+/* 72 종(전)근무지 칸은 세 줄짜리라 그 줄만 높게 */
+.doc-withholding table[data-variant='tax'] tr:nth-child(3) {
+  height: 66px;
+}
+
+.doc-withholding table[data-variant='footer'] {
+  height: 66px;
+  /* 칸 테두리는 지우고 표 자체의 테두리만 남깁니다 (원본 서식 하단과 같게). */
+  border-left: 1.5px solid #1f2937;
+  border-right: 1.5px solid #1f2937;
+  border-bottom: 1.5px solid #1f2937;
+}
+
+.doc-withholding table[data-variant='footer'] tr:nth-child(1) {
+  height: 18px;
+}
+
+.doc-withholding table[data-variant='footer'] tr:nth-child(2) {
+  height: 18px;
+}
+
+/* 합계 칸의 {{변수}}가 두 줄로 넘어가 줄 높이를 늘리지 않게 */
+.doc-withholding table[data-variant='income'] td:last-child,
+.doc-withholding table[data-variant='nontax'] td:last-child {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* 표 위 안내 줄([별지 제24호서식(1)] … (9쪽 중 제1쪽))은 테두리 없이 */
+.doc-withholding table[data-variant='note'] td {
+  border: none;
+  padding: 0 0 2px;
+  font-size: 7.2pt;
+}
+
+/* 칸 크기에 맞춘 글자 크기 */
+.doc-withholding table[data-variant='hdr'] td {
+  font-size: 6.4pt;
+}
+
+.doc-withholding table[data-variant='hdr'] tr:first-child td:nth-child(1),
+.doc-withholding table[data-variant='hdr'] tr:first-child td:nth-child(2) {
+  font-size: 8pt;
+}
+
+.doc-withholding table[data-variant='hdr'] tr:first-child td:nth-child(1) h3 {
   font-size: 7.4pt;
+}
+
+.doc-withholding table[data-variant='hdr'] tr:first-child td:nth-child(2) p {
+  font-size: 6.9pt;
+}
+
+.doc-withholding table[data-variant='parties'] td {
+  font-size: 7.6pt;
+  padding: 0 3px;
+}
+
+/* 표제부·징수의무자 표는 줄 높이가 낮아 입력칸도 낮춥니다 (1쪽 유지). */
+.doc-withholding table[data-variant='hdr'] .pf-control {
+  height: 1.2em;
+}
+
+.doc-withholding table[data-variant='parties'] .pf-control {
+  height: 1.18em;
+}
+
+.doc-withholding table[data-variant='income'] td,
+.doc-withholding table[data-variant='nontax'] td,
+.doc-withholding table[data-variant='tax'] td {
+  font-size: 7.4pt;
+}
+
+.doc-withholding table[data-variant='footer'] td {
+  font-size: 8pt;
+}
+
+.doc-withholding table[data-variant='footer'] p {
+  line-height: 1.45;
+}
+
+.doc-withholding table[data-variant='footer'] tr:nth-child(1) td:nth-child(2) p,
+.doc-withholding table[data-variant='footer'] tr:nth-child(2) p {
+  font-size: 7.6pt;
+}
+
+.doc-withholding table[data-variant='footer'] tr:nth-child(3) p {
+  font-size: 11pt;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* 값 칸의 입력 컴포넌트 — 서식지 위에서 바로 채울 수 있게 */
+.doc-withholding .pf-control {
+  border: none;
+  border-bottom: 1px solid #94a3b8;
+  border-radius: 0;
+  padding: 0 2px;
+  height: 1.55em;
+  background: rgba(241, 245, 249, 0.75);
+  font-size: inherit;
+  line-height: 1.4;
+  color: #0f172a;
+  vertical-align: middle;
 }
 
 .doc-withholding .pf-select {
   padding: 0 1px;
-  font-size: 7.2pt;
+  font-size: inherit;
 }
 
 .doc-withholding .pf-checkbox {
-  gap: 2px;
-  margin-right: 1.5mm;
-  font-size: 7.2pt;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin: 0 2px;
+  font-size: 6.9pt;
+  vertical-align: middle;
 }
 
 .doc-withholding .pf-checkbox-input {
-  width: 2.6mm;
-  height: 2.6mm;
+  width: 8px;
+  height: 8px;
+  margin: 0;
   accent-color: #111827;
 }
 
+/* 편집 모드의 컴포넌트 배지는 서식지를 가리지 않게 이름만 작게 보여 줍니다. */
 .doc-withholding .pf-chip {
-  margin: 0 1px;
-  border-radius: 3px;
+  max-width: calc(100% - 2px);
+  margin: 0;
+  padding: 0 1px;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: #1d4ed8;
+  font-size: 6.9pt;
+  line-height: 1.3;
+  vertical-align: middle;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.doc-withholding .pf-chip:hover {
+  background-color: #dbeafe;
+}
+
+.doc-withholding .pf-chip__icon,
+.doc-withholding .pf-chip__summary {
+  display: none;
+}
+
+.doc-withholding td .pf-chip__field {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doc-withholding td .pf-chip__remove {
+  width: 9px;
+  height: 9px;
+  font-size: 9px;
+  opacity: 0;
+}
+
+.doc-withholding td .pf-chip:hover .pf-chip__remove {
+  opacity: 1;
+}
+
+/* 서식 전체의 바깥 테두리는 조금 두껍게 */
+.doc-withholding table[data-variant='hdr'] > tbody > tr:first-child > td {
+  border-top-width: 1.5px;
+}
+
+.doc-withholding table[data-variant='footer'] > tbody > tr:last-child > td {
+  border-bottom-width: 1.5px;
 }
 
 /* ============================================================

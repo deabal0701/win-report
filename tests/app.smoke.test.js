@@ -26,6 +26,9 @@ describe('App smoke test', () => {
     }
     document.elementFromPoint = () => null
 
+    // 메인 화면은 리포트 목록이므로, 견적서 문서를 주소로 바로 열어 편집기부터 시작합니다.
+    window.history.replaceState({}, '', '/?template=quote')
+
     const root = document.createElement('div')
     document.body.appendChild(root)
     const app = createApp(App)
@@ -115,5 +118,6 @@ describe('App smoke test', () => {
 
     app.unmount()
     root.remove()
+    window.history.replaceState({}, '', '/')
   })
 })

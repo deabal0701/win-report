@@ -8,7 +8,7 @@ import TextStyle from '@tiptap/extension-text-style'
 import Color from '@tiptap/extension-color'
 import Highlight from '@tiptap/extension-highlight'
 import TextAlign from '@tiptap/extension-text-align'
-import Table from '@tiptap/extension-table'
+import { CustomTable } from './extensions/CustomTable'
 import TableRow from '@tiptap/extension-table-row'
 
 import EditorToolbar from './components/EditorToolbar.vue'
@@ -33,20 +33,19 @@ import {
 
 /* ---------------------------------- 상태 ---------------------------------- */
 
-/** 주소의 ?template=<id> 값이 실제 템플릿 id 이면 그 id, 아니면 기본 템플릿 id를 돌려줍니다. */
+/** 주소의 ?template=<id> 값이 실제 템플릿 id 이면 그 id, 없으면 null(목록 화면)을 돌려줍니다. */
 function templateIdFromUrl() {
-  if (typeof window === 'undefined' || !window.location) return DEFAULT_TEMPLATE_ID
+  if (typeof window === 'undefined' || !window.location) return null
   const requested = new URLSearchParams(window.location.search).get('template')
-  if (requested && TEMPLATES.some((tpl) => tpl.id === requested)) return requested
-  return DEFAULT_TEMPLATE_ID
+  return requested && getTemplate(requested) ? requested : null
 }
 
-/** 주소의 ?template=<id> 를 현재 템플릿에 맞춥니다 (기본 템플릿은 주소를 깔끔하게 유지). */
+/** 주소의 ?template=<id> 를 현재 문서에 맞춥니다. null 이면 파라미터를 지워 목록 화면으로 돌아갑니다. */
 function syncTemplateUrl(id) {
   if (typeof window === 'undefined' || !window.history?.replaceState || !window.location) return
   try {
     const url = new URL(window.location.href)
-    if (id && id !== DEFAULT_TEMPLATE_ID) {
+    if (id) {
       url.searchParams.set('template', id)
     } else {
       url.searchParams.delete('template')
@@ -55,19 +54,38 @@ function syncTemplateUrl(id) {
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`
     if (next !== current) window.history.replaceState(window.history.state, '', next)
   } catch {
-    // 주소 표시줄을 바꾸지 못해도 템플릿 전환은 그대로 진행합니다.
+    // 주소 표시줄을 바꾸지 못해도 화면 전환은 그대로 진행합니다.
   }
 }
 
 const mode = ref('edit') // 'edit' | 'preview'
+const view = ref('list') // 'list' | 'editor'
 
-/** 시작 템플릿 — 주소에 ?template=withholding 등이 있으면 그 템플릿으로 바로 엽니다. */
-const startTemplate = getTemplate(templateIdFromUrl())
+/** 시작 상태 — 주소에 ?template=withholding 등이 있으면 그 문서를 바로 열고, 없으면 리포트 목록. */
+const startTemplateId = templateIdFromUrl()
+const startTemplate = getTemplate(startTemplateId) || getTemplate(DEFAULT_TEMPLATE_ID)
+view.value = startTemplateId ? 'editor' : 'list'
 
-/** 현재 선택된 문서 템플릿 (견적서 / 근로소득 원천징수영수증) */
+/** 현재 선택된 문서 템플릿 (견적서 / 근로소득 원천징수영수증 / 새 빈 문서) */
 const templateId = ref(startTemplate.id)
-const currentTemplate = computed(() => getTemplate(templateId.value))
+/** 편집기에 실제로 올라와 있는 문서 (같은 문서를 다시 열면 편집 내용을 지키기 위해) */
+const loadedTemplateId = ref(startTemplate.id)
+/** 서식을 바꿀 때 "작성한 내용이 사라집니다" 확인을 받을지 판단하는 표시 */
+const dirty = ref(false)
+const currentTemplate = computed(() => getTemplate(templateId.value) || getTemplate(DEFAULT_TEMPLATE_ID))
 const templateClass = computed(() => currentTemplate.value.cssClass || '')
+
+const reportCards = computed(() =>
+  TEMPLATES.map((tpl) => ({
+    id: tpl.id,
+    label: tpl.label,
+    displayLabel: tpl.id === 'blank' ? '+ 새 빈 문서 만들기' : tpl.label,
+    badge: tpl.badge,
+    description: tpl.description,
+    meta: tpl.meta,
+    isBlank: tpl.id === 'blank',
+  })),
+)
 
 const jsonText = ref(startTemplate.dataText)
 const jsonData = ref({ ...startTemplate.data })
@@ -118,25 +136,52 @@ function applyTemplate(tpl) {
   syncFieldValuesFromDoc(ed.state.doc)
   applyFieldDefaults(tpl)
 
+  loadedTemplateId.value = tpl.id
+  dirty.value = false
   docVersion.value += 1
   selectedNode.value = null
   if (mode.value === 'preview') previewHtml.value = renderedNow.value
 }
 
+/** 편집 중인 내용을 버려도 되는지 확인합니다. */
+function confirmDiscard(tpl) {
+  if (typeof window === 'undefined' || typeof window.confirm !== 'function') return true
+  return window.confirm(
+    `"${tpl.label}"(으)로 바꾸면 지금 편집 중인 내용과 입력한 값이 사라집니다. 계속할까요?`,
+  )
+}
+
+/** 리포트 목록에서 문서를 열기 (주소에 ?template=<id>) */
+function openTemplate(id) {
+  const tpl = getTemplate(id)
+  if (!tpl) return false
+  if (tpl.id !== loadedTemplateId.value) {
+    if (dirty.value && !confirmDiscard(tpl)) return false
+    applyTemplate(tpl)
+  }
+  templateId.value = tpl.id
+  syncTemplateUrl(tpl.id)
+  view.value = 'editor'
+  mode.value = 'edit'
+  return true
+}
+
+/** 편집기 헤더의 "← 목록" — 리포트 목록으로 돌아갑니다. */
+function backToList() {
+  view.value = 'list'
+  syncTemplateUrl(null)
+}
+
 /** 템플릿 선택기 변경 — 편집 중인 내용이 있으면 먼저 확인합니다. */
 function switchTemplate(nextId) {
-  if (!nextId || nextId === templateId.value) return true
+  if (!nextId || nextId === loadedTemplateId.value) return true
   const tpl = getTemplate(nextId)
   if (!tpl) return true
-  if (docVersion.value > 0 && typeof window !== 'undefined' && typeof window.confirm === 'function') {
-    const ok = window.confirm(
-      `"${tpl.label}" 템플릿으로 바꾸면 지금 편집 중인 내용과 입력한 값이 사라집니다. 계속할까요?`,
-    )
-    if (!ok) return false
-  }
+  if (dirty.value && !confirmDiscard(tpl)) return false
   templateId.value = tpl.id
   applyTemplate(tpl)
   syncTemplateUrl(tpl.id)
+  view.value = 'editor'
   showToast(`${tpl.label} 템플릿을 불러왔습니다.`)
   return true
 }
@@ -171,7 +216,7 @@ const editor = useEditor({
     Color,
     Highlight.configure({ multicolor: true }),
     TextAlign.configure({ types: ['heading', 'paragraph'] }),
-    Table.configure({ resizable: false }),
+    CustomTable.configure({ resizable: false }),
     TableRow,
     CustomTableHeader,
     CustomTableCell,
@@ -194,6 +239,7 @@ const editor = useEditor({
   },
   onUpdate: () => {
     docVersion.value += 1
+    dirty.value = true
     updateSelectedNode()
   },
   onSelectionUpdate: () => {
@@ -348,6 +394,7 @@ function deleteSelectedComponent() {
 function setFieldValue(field, value) {
   if (!field) return
   fieldValues[field] = value
+  dirty.value = true
 }
 
 /* ----------------------------- 미리보기 · 인쇄 ----------------------------- */
@@ -378,6 +425,7 @@ function onPreviewInput(event) {
 
   if (el instanceof HTMLInputElement && el.type === 'checkbox' && el.hasAttribute('data-pf-check')) {
     fieldValues[el.getAttribute('data-pf-check')] = el.checked
+    dirty.value = true
     return
   }
 
@@ -385,6 +433,7 @@ function onPreviewInput(event) {
   if (!field) return
   if (el.closest('[data-pf-node="formCheckbox"]')) return
   fieldValues[field] = el.value
+  dirty.value = true
 }
 
 function printDocument() {
@@ -453,12 +502,61 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="screen-app">
+    <!-- ============================ 리포트 목록 (메인) ============================ -->
+    <template v-if="view === 'list'">
+      <header class="app-header app-header--list">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">R</span>
+          <div class="brand__text">
+            <strong>Vue 리포트 에디터</strong>
+            <span>A4 문서·보고서 편집</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="report-list">
+        <div class="report-list__head">
+          <p class="report-list__eyebrow">REPORTS</p>
+          <h1 class="report-list__title">리포트 목록</h1>
+          <p class="report-list__desc">
+            서식을 골라 바로 작성하세요. 모든 문서는 A4 한 장으로 인쇄하거나 PDF로 저장할 수 있습니다.
+          </p>
+        </div>
+
+        <ul class="report-grid">
+          <li
+            v-for="card in reportCards"
+            :key="card.id"
+            class="report-card"
+            :class="[`report-card--${card.id}`, { 'report-card--blank': card.isBlank }]"
+            role="button"
+            tabindex="0"
+            :data-template="card.id"
+            @click="openTemplate(card.id)"
+            @keydown.enter.prevent="openTemplate(card.id)"
+            @keydown.space.prevent="openTemplate(card.id)"
+          >
+            <span class="report-card__badge">{{ card.badge }}</span>
+            <h2 class="report-card__title">{{ card.displayLabel }}</h2>
+            <p class="report-card__desc">{{ card.description }}</p>
+            <span class="report-card__meta">{{ card.meta }}</span>
+            <span class="report-card__open">열기 →</span>
+          </li>
+        </ul>
+      </main>
+    </template>
+
+    <!-- ================================ 편집기 ================================ -->
+    <template v-else>
     <header class="app-header">
       <div class="brand">
+        <button type="button" class="btn btn--ghost btn--back" title="리포트 목록으로 돌아가기" @click="backToList">
+          ← 목록
+        </button>
         <span class="brand__mark" aria-hidden="true">R</span>
         <div class="brand__text">
           <strong>Vue 리포트 에디터</strong>
-          <span>A4 문서·보고서 편집 MVP</span>
+          <span>{{ currentTemplate.label }}</span>
         </div>
       </div>
 
@@ -563,6 +661,7 @@ onBeforeUnmount(() => {
         </div>
       </main>
     </div>
+    </template>
 
     <div v-if="toast" class="toast" role="status">{{ toast }}</div>
   </div>

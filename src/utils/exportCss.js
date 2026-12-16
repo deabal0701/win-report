@@ -55,8 +55,8 @@ body {
 .report-content .pf-select { padding-right: 2px; }
 .report-content .pf-checkbox { display: inline-flex; align-items: center; gap: 5px; vertical-align: baseline; }
 .report-content .pf-checkbox-input { width: 1em; height: 1em; margin: 0; accent-color: #1d4ed8; }
-/* 근로소득 원천징수영수증 (국세청 [별지 제24호서식(1)] 1쪽) */
-.doc-withholding { font-size: 7.4pt; line-height: 1.3; color: #111827; }
+/* 근로소득 원천징수영수증 (국세청 [별지 제24호서식(1)] 1쪽) — 화면과 같은 값 */
+.doc-withholding { font-size: 7.6pt; line-height: 1.25; letter-spacing: -0.01em; color: #111827; }
 .doc-withholding p { margin: 0; }
 .doc-withholding h1 {
   margin: 0;
@@ -64,36 +64,72 @@ body {
   border: none;
   font-size: 13pt;
   font-weight: 800;
-  line-height: 1.5;
-  letter-spacing: 0.12em;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
 }
-.doc-withholding h1 + h1 { margin-top: 1mm; }
-.doc-withholding h3 { margin: 0; border: none; font-size: 6.8pt; font-weight: 700; line-height: 1.32; }
+.doc-withholding h1 + h1 { margin-top: 2px; }
+.doc-withholding h3 { margin: 0; border: none; font-size: 6.6pt; font-weight: 700; line-height: 1.22; }
 .doc-withholding table { margin: 0; border-collapse: collapse; table-layout: fixed; }
 .doc-withholding th, .doc-withholding td {
-  border: 1px solid #111827;
+  border: 1px solid #1f2937;
   padding: 1px 3px;
-  font-size: 7.4pt;
-  line-height: 1.3;
+  font-size: 7.6pt;
+  line-height: 1.25;
   vertical-align: middle;
   min-width: 0;
 }
 .doc-withholding th { background-color: #f1f5f9; }
 .doc-withholding td p:empty::after { content: '\\00a0'; }
-.doc-withholding tr > td:first-child, .doc-withholding tr > th:first-child { border-left: 2px solid #111827; }
-.doc-withholding tr > td:last-child, .doc-withholding tr > th:last-child { border-right: 2px solid #111827; }
-.doc-withholding table:first-of-type > tbody > tr:first-child > td,
-.doc-withholding table:first-of-type > tbody > tr:first-child > th { border-top: 2px solid #111827; }
-.doc-withholding table:last-of-type > tbody > tr:last-child > td { border-bottom: 2px solid #111827; }
-.doc-withholding .pf-control {
-  border-bottom: 1px solid #94a3b8;
-  padding: 0 2px;
-  background: rgba(248, 250, 252, 0.9);
-  font-size: 7.4pt;
+.doc-withholding table[data-variant='hdr'] { height: 141px; }
+.doc-withholding table[data-variant='parties'] { height: 95px; }
+.doc-withholding table[data-variant='income'] { height: 275px; }
+.doc-withholding table[data-variant='nontax'] { height: 232px; }
+.doc-withholding table[data-variant='tax'] { height: 169px; }
+.doc-withholding table[data-variant='tax'] tr:nth-child(3) { height: 66px; }
+.doc-withholding table[data-variant='footer'] {
+  height: 66px;
+  border-left: 1.5px solid #1f2937;
+  border-right: 1.5px solid #1f2937;
+  border-bottom: 1.5px solid #1f2937;
 }
-.doc-withholding .pf-select { padding: 0 1px; font-size: 7.2pt; }
-.doc-withholding .pf-checkbox { gap: 2px; font-size: 7.2pt; }
-.doc-withholding .pf-checkbox-input { width: 2.6mm; height: 2.6mm; accent-color: #111827; }
+.doc-withholding table[data-variant='footer'] tr:nth-child(1) { height: 18px; }
+.doc-withholding table[data-variant='footer'] tr:nth-child(2) { height: 18px; }
+.doc-withholding table[data-variant='income'] td:last-child,
+.doc-withholding table[data-variant='nontax'] td:last-child { overflow: hidden; white-space: nowrap; }
+.doc-withholding table[data-variant='note'] td { border: none; padding: 0 0 2px; font-size: 7.2pt; }
+.doc-withholding table[data-variant='hdr'] td { font-size: 6.4pt; }
+.doc-withholding table[data-variant='hdr'] tr:first-child td:nth-child(1),
+.doc-withholding table[data-variant='hdr'] tr:first-child td:nth-child(2) { font-size: 8pt; }
+.doc-withholding table[data-variant='hdr'] tr:first-child td:nth-child(1) h3 { font-size: 7.4pt; }
+.doc-withholding table[data-variant='hdr'] tr:first-child td:nth-child(2) p { font-size: 6.9pt; }
+.doc-withholding table[data-variant='parties'] td { font-size: 7.6pt; padding: 0 3px; }
+.doc-withholding table[data-variant='hdr'] .pf-control { height: 1.2em; }
+.doc-withholding table[data-variant='parties'] .pf-control { height: 1.18em; }
+.doc-withholding table[data-variant='income'] td,
+.doc-withholding table[data-variant='nontax'] td,
+.doc-withholding table[data-variant='tax'] td { font-size: 7.4pt; }
+.doc-withholding table[data-variant='footer'] td { font-size: 8pt; }
+.doc-withholding table[data-variant='footer'] p { line-height: 1.45; }
+.doc-withholding table[data-variant='footer'] tr:nth-child(1) td:nth-child(2) p,
+.doc-withholding table[data-variant='footer'] tr:nth-child(2) p { font-size: 7.6pt; }
+.doc-withholding table[data-variant='footer'] tr:nth-child(3) p { font-size: 11pt; font-weight: 700; line-height: 1.3; }
+.doc-withholding table[data-variant='hdr'] > tbody > tr:first-child > td { border-top-width: 1.5px; }
+.doc-withholding table[data-variant='footer'] > tbody > tr:last-child > td { border-bottom-width: 1.5px; }
+.doc-withholding .pf-control {
+  border: none;
+  border-bottom: 1px solid #94a3b8;
+  border-radius: 0;
+  padding: 0 2px;
+  height: 1.55em;
+  background: rgba(241, 245, 249, 0.75);
+  font-size: inherit;
+  line-height: 1.4;
+  color: #0f172a;
+  vertical-align: middle;
+}
+.doc-withholding .pf-select { padding: 0 1px; font-size: inherit; }
+.doc-withholding .pf-checkbox { display: inline-flex; align-items: center; gap: 1px; margin: 0 2px; font-size: 6.9pt; }
+.doc-withholding .pf-checkbox-input { width: 8px; height: 8px; margin: 0; accent-color: #111827; }
 @media print {
   @page { size: A4; margin: 15mm; }
   html, body { background: #ffffff !important; }
