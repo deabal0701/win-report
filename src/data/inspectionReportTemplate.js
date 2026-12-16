@@ -133,7 +133,7 @@ const SIGN_TABLE = table('sign', [
       SIGN,
       1,
       3,
-      '<p class="doc-seal-line">(주)대한테크 검수위원회&nbsp;&nbsp;<span class="doc-seal-mark">(인)</span></p>',
+      '<p style="text-align: right">(주)대한테크 검수위원회&nbsp;&nbsp;<strong><span style="color: rgb(185, 28, 28)">(인)</span></strong></p>',
       { raw: true, align: 'right' },
     ),
   ]),
@@ -221,6 +221,6 @@ export const INSPECTION_REPORT_FIELD_DEFAULTS = {
 export const INSPECTION_REPORT_OVERLAY = {
   showStamp: true,
   showWatermark: true,
-  stamps: [{ seal: 'square', name: '검수기관 직인', x: 72, y: 89.5, size: 38, opacity: 0.92, rotation: -6 }],
+  stamps: [{ seal: 'square', name: '검수기관 직인', x: 73.5, y: 76, size: 38, opacity: 0.92, rotation: -6 }],
   watermark: { text: '검수용', mode: 'single', size: 128, opacity: 0.11, rotation: -24, color: '#0f766e' },
 }

@@ -163,7 +163,7 @@ const ARTICLES = [
 ]
 
 const ARTICLE_BLOCK = ARTICLES.map(
-  ([head, body]) => `<p class="doc-article"><strong>${head}</strong> ${body}</p>`,
+  ([head, body]) => `<p><strong>${head}</strong> ${body}</p>`,
 ).join('')
 
 const SIGN_TABLE = table('sign', [
@@ -177,7 +177,7 @@ const SIGN_TABLE = table('sign', [
       SIGN,
       0,
       0,
-      '<p class="doc-seal-line">사업주&nbsp; (주)대한테크 대표이사 김대한&nbsp;&nbsp;<span class="doc-seal-mark">(인)</span></p>',
+      '<p style="text-align: center">사업주&nbsp; (주)대한테크 대표이사 김대한&nbsp;&nbsp;<strong><span style="color: rgb(185, 28, 28)">(인)</span></strong></p>',
       { raw: true, align: 'center' },
     ),
     cell(SIGN, 1, 1, '<p>근로자&nbsp; 홍길동&nbsp;&nbsp;(서명 또는 인)</p>', { raw: true, align: 'center' }),
@@ -238,6 +238,6 @@ export const EMPLOYMENT_CONTRACT_FIELD_DEFAULTS = {
 export const EMPLOYMENT_CONTRACT_OVERLAY = {
   showStamp: true,
   showWatermark: true,
-  stamps: [{ seal: 'personal', name: '사업주 인장', x: 20, y: 92.5, size: 34, opacity: 0.92, rotation: -9 }],
+  stamps: [{ seal: 'personal', name: '사업주 인장', x: 20, y: 76.4, size: 36, opacity: 0.92, rotation: -9 }],
   watermark: { text: '사본 (COPY)', mode: 'tiled', size: 46, opacity: 0.09, rotation: -30, color: '#334155' },
 }

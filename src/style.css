@@ -1585,21 +1585,25 @@ code {
 }
 
 .doc-form p {
-  margin: 0;
+  margin: 0 0 3px;
 }
 
-.doc-form h1.doc-title {
+/* 제목·부제·문서정보 줄
+   (편집기를 거치며 <p class="…"> 의 class 는 사라지므로,
+    h1 / h1 + p / h1 + p + p 처럼 요소와 순서로 잡습니다.) */
+.doc-form h1 {
   margin: 0 0 2px;
   padding: 0;
   border: none;
-  font-size: 18pt;
+  font-size: 17pt;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-align: center;
   color: #1e3a8a;
+  line-height: 1.25;
 }
 
-.doc-form .doc-subtitle {
+.doc-form h1 + p {
   margin: 0 0 2px;
   font-size: 8pt;
   text-align: center;
@@ -1607,19 +1611,20 @@ code {
   letter-spacing: 0.02em;
 }
 
-.doc-form .doc-meta {
+.doc-form h1 + p + p {
   margin: 0 0 6px;
   font-size: 8pt;
   color: #334155;
 }
 
-.doc-form h3.doc-section {
-  margin: 8px 0 3px;
+.doc-form h3 {
+  margin: 9px 0 3px;
   padding: 0;
   border: none;
-  font-size: 8.8pt;
+  font-size: 8.9pt;
   font-weight: 800;
   color: #1e3a8a;
+  line-height: 1.35;
 }
 
 .doc-form table {
@@ -1642,6 +1647,12 @@ code {
 .doc-form th {
   background-color: rgb(241, 245, 249);
   font-weight: 700;
+}
+
+/* 표 안의 문단은 셀 높이를 밀어내지 않게, 표 아래 문단은 문단 간격을 갖게 */
+.doc-form td p,
+.doc-form th p {
+  margin: 0;
 }
 
 .doc-form .pf-control {
@@ -1681,29 +1692,90 @@ code {
   letter-spacing: 0.02em;
 }
 
-.doc-form .doc-seal-mark {
-  font-weight: 700;
-  color: #b91c1c;
-}
-
-.doc-form .doc-article {
-  margin: 0 0 3px;
+/* 계약 조항 — 표 밖 문단 */
+.doc-contract p {
+  margin: 0 0 4px;
   font-size: 8.2pt;
-  line-height: 1.42;
+  line-height: 1.45;
   text-align: justify;
 }
 
-.doc-contract .doc-title {
+/* 서식별 색·구역 높이 */
+.doc-contract h1 {
   color: #7f1d1d;
 }
 
-.doc-inspection .doc-title {
+.doc-inspection h1 {
   color: #0f766e;
 }
 
-.doc-contract h3.doc-section,
-.doc-inspection h3.doc-section {
+.doc-contract h3,
+.doc-inspection h3 {
   color: #334155;
+}
+
+/* A4 한 장을 자연스럽게 채우도록 구역마다 최소 높이를 준다. (계약서는 이미 꽉 참) */
+.doc-purchase th,
+.doc-purchase td,
+.doc-expense th,
+.doc-expense td,
+.doc-inspection th,
+.doc-inspection td {
+  padding: 5px 6px;
+}
+
+.doc-purchase table[data-variant='items'] td {
+  height: 32px;
+}
+
+.doc-purchase table[data-variant='note'] td {
+  height: 112px;
+  padding-top: 8px;
+  vertical-align: top;
+}
+
+.doc-purchase table[data-variant='sign'] td {
+  height: 38px;
+}
+
+.doc-expense table[data-variant='approval'] td {
+  height: 40px;
+}
+
+.doc-expense table[data-variant='info'] td {
+  height: 32px;
+}
+
+.doc-expense table[data-variant='spend'] td {
+  height: 30px;
+}
+
+.doc-expense table[data-variant='proof'] td {
+  height: 34px;
+}
+
+.doc-expense table[data-variant='pay'] td {
+  height: 36px;
+}
+
+.doc-inspection table[data-variant='overview'] td {
+  height: 34px;
+}
+
+.doc-inspection table[data-variant='matrix'] td {
+  height: 36px;
+}
+
+.doc-inspection table[data-variant='issue'] td {
+  height: 38px;
+}
+
+.doc-inspection table[data-variant='summary'] td {
+  height: 34px;
+}
+
+.doc-inspection table[data-variant='sign'] td {
+  height: 36px;
 }
 
 /* 편집 모드에서 서식의 입력 컴포넌트 배지는 이름만 작게 */

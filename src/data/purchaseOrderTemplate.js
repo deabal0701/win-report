@@ -156,7 +156,7 @@ const SIGN_TABLE = table('sign', [
   ]),
   row([
     labelCell(INFO, 0, 0, '공급자 날인'),
-    cell(INFO, 1, 3, `<p class="doc-seal-line">(주)대한테크 대표이사&nbsp;&nbsp;<span class="doc-seal-mark">(인)</span></p>`, {
+    cell(INFO, 1, 3, `<p style="text-align: right">(주)대한테크 대표이사&nbsp;&nbsp;<strong><span style="color: rgb(185, 28, 28)">(인)</span></strong></p>`, {
       raw: true,
       align: 'right',
     }),
@@ -243,6 +243,6 @@ export const PURCHASE_ORDER_FIELD_DEFAULTS = {
 export const PURCHASE_ORDER_OVERLAY = {
   showStamp: true,
   showWatermark: true,
-  stamps: [{ seal: 'corporate', name: '공급자 법인직인', x: 74, y: 85.5, size: 40, opacity: 0.93, rotation: -7 }],
+  stamps: [{ seal: 'corporate', name: '공급자 법인직인', x: 75.4, y: 67.3, size: 40, opacity: 0.93, rotation: -7 }],
   watermark: { text: '원본', mode: 'single', size: 150, opacity: 0.1, rotation: -28, color: '#c8102e' },
 }

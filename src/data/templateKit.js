@@ -103,11 +103,20 @@ export const table = (variant, rows) => `<table data-variant="${variant}"><tbody
 
 export const para = (text, align = 'left') => `<p style="text-align: ${align}">${text}</p>`
 
-export const sectionHeading = (text) => `<h3 class="doc-section">${text}</h3>`
+/*
+ * 제목·부제·구역 제목은 class 대신 요소와 순서로 스타일을 잡습니다.
+ * (편집기(Tiptap)를 거치면 <p class="…"> 의 class 는 남지 않기 때문입니다.)
+ */
+export const sectionHeading = (text) => `<h3>${text}</h3>`
 
-export const title = (text) => `<h1 class="doc-title">${text}</h1>`
+export const title = (text) => `<h1>${text}</h1>`
 
-export const subtitle = (text) => `<p class="doc-subtitle">${text}</p>`
+/** 제목 바로 뒤 문단 — 서식 CSS 가 `h1 + p` 로 가운데·회색을 준다 */
+export const subtitle = (text) => `<p>${text}</p>`
 
 /** 표 없이 오른쪽에 붙는 문서 정보 줄 */
 export const metaLine = (text) => `<p class="doc-meta" style="text-align: right">${text}</p>`
+
+/** 서명·날인 줄 — 빨간 (인) 글자 */
+export const sealLine = (text, align = 'right') =>
+  `<p style="text-align: ${align}">${text}&nbsp;&nbsp;<strong><span style="color: rgb(185, 28, 28)">(인)</span></strong></p>`

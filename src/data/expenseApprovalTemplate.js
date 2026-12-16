@@ -147,7 +147,7 @@ const PAY_TABLE = table('pay', [
       PAY,
       2,
       3,
-      '<p class="doc-seal-line">대표이사&nbsp;&nbsp;<span class="doc-seal-mark">(인)</span></p>',
+      '<p style="text-align: right">대표이사&nbsp;&nbsp;<strong><span style="color: rgb(185, 28, 28)">(인)</span></strong></p>',
       { raw: true, align: 'right' },
     ),
   ]),
@@ -228,6 +228,6 @@ export const EXPENSE_APPROVAL_FIELD_DEFAULTS = {
 export const EXPENSE_APPROVAL_OVERLAY = {
   showStamp: true,
   showWatermark: true,
-  stamps: [{ seal: 'corporate', name: '대표이사 직인', x: 76, y: 90.5, size: 40, opacity: 0.92, rotation: -8 }],
+  stamps: [{ seal: 'corporate', name: '대표이사 직인', x: 75.4, y: 70, size: 40, opacity: 0.92, rotation: -8 }],
   watermark: { text: '대외비', mode: 'tiled', size: 54, opacity: 0.1, rotation: -30, color: '#b91c1c' },
 }
