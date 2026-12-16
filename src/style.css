@@ -2582,6 +2582,350 @@ code {
   opacity: 1;
 }
 
+/* ============================================================
+   거주자의 기타소득 원천징수영수증 (국세청 [별지 제23호서식(4)] <개정 2026. 3. 20.>)
+   공식 PDF 5쪽의 선 좌표를 644px 폭에 비례 배치 — 구역별 data-variant
+   ============================================================ */
+.doc-other {
+  font-size: 7pt;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #111827;
+}
+
+.doc-other p {
+  margin: 0;
+}
+
+.doc-other h1 {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 11.5pt;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
+.doc-other table {
+  width: 644px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.doc-other td {
+  border: 1px solid #1f2937;
+  padding: 0 2px;
+  font-size: inherit;
+  line-height: 1.2;
+  vertical-align: middle;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.doc-other .pf-control,
+.doc-other .pf-select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.doc-other td p:empty::after {
+  content: '\00a0';
+}
+
+/* 1) 쪽 정보 (원본 맨 위 가는 괘선) */
+.doc-other table[data-variant='note'] td {
+  border: none;
+  border-bottom: 1px solid #1f2937;
+  padding: 0 0 2px;
+  font-size: 7pt;
+}
+
+/* 2) 표제부 — 귀속연도 상자 · 제목 · 소득자 구분 상자 */
+.doc-other table[data-variant='hdr'] {
+  margin-top: 4px;
+}
+
+.doc-other table[data-variant='hdr'] td {
+  font-size: 6.2pt;
+  padding: 0 1px;
+}
+
+.doc-other table[data-variant='hdr'] td[data-cell-border='none'] {
+  border: none;
+}
+
+.doc-other table[data-variant='hdr'] tr:nth-child(1) td:nth-child(2) p {
+  margin-top: 2px;
+  font-size: 7.2pt;
+}
+
+.doc-other table[data-variant='hdr'] tr:nth-child(1) { height: 17px; }
+.doc-other table[data-variant='hdr'] tr:nth-child(2) { height: 12px; }
+.doc-other table[data-variant='hdr'] tr:nth-child(3) { height: 13px; }
+.doc-other table[data-variant='hdr'] tr:nth-child(4) { height: 17px; }
+.doc-other table[data-variant='hdr'] tr:nth-child(5) { height: 12px; }
+.doc-other table[data-variant='hdr'] tr:nth-child(6) { height: 17px; }
+
+.doc-other table[data-variant='hdr'] .pf-control {
+  height: 1.1em;
+  font-size: 6pt;
+  border-bottom: none;
+  background: transparent;
+}
+
+/* 3) 징수의무자 ①~⑤ · 소득자 ⑥~⑧ */
+.doc-other table[data-variant='parties'] td {
+  font-size: 6.8pt;
+  padding: 0 2px;
+}
+
+.doc-other table[data-variant='parties'] tr:nth-child(1) { height: 29px; }
+.doc-other table[data-variant='parties'] tr:nth-child(2) { height: 29px; }
+.doc-other table[data-variant='parties'] tr:nth-child(3) { height: 29px; }
+.doc-other table[data-variant='parties'] tr:nth-child(4) { height: 27px; }
+
+.doc-other table[data-variant='parties'] .pf-control {
+  height: 1.25em;
+}
+
+/* 4) ⑨ 소득구분코드 — 원본의 코드 상자를 체크박스로 */
+.doc-other table[data-variant='codes'] {
+  margin-top: 4px;
+}
+
+.doc-other table[data-variant='codes'] tr:nth-child(1) {
+  height: 96px;
+}
+
+.doc-other table[data-variant='codes'] td {
+  padding: 0 4px;
+  font-size: 7.2pt;
+}
+
+.doc-other table[data-variant='codes'] td:first-child {
+  font-size: 7.6pt;
+  padding: 0 2px;
+}
+
+.doc-other table[data-variant='codes'] td:first-child p + p {
+  margin-top: 3px;
+  font-size: 6.4pt;
+}
+
+.doc-other table[data-variant='codes'] td:last-child p {
+  line-height: 1.45;
+}
+
+.doc-other table[data-variant='codes'] td:last-child p + p {
+  margin-top: 1px;
+}
+
+/* 5) ⑩~⑳ 지급내역 (머리 2줄 + 입력 16줄) */
+.doc-other table[data-variant='ledger'] {
+  margin-top: 4px;
+}
+
+.doc-other table[data-variant='ledger'] td {
+  padding: 0 1px;
+  font-size: 6.2pt;
+}
+
+.doc-other table[data-variant='ledger'] tr:nth-child(1) { height: 38px; }
+.doc-other table[data-variant='ledger'] tr:nth-child(2) { height: 24px; }
+.doc-other table[data-variant='ledger'] tr:nth-child(n + 3) { height: 20px; }
+
+.doc-other table[data-variant='ledger'] tr:nth-child(1) td,
+.doc-other table[data-variant='ledger'] tr:nth-child(2) td {
+  line-height: 1.35;
+}
+
+.doc-other table[data-variant='ledger'] .pf-control {
+  height: 1.5em;
+  border-bottom: none;
+  background: transparent;
+  font-size: 5.6pt;
+  letter-spacing: -0.02em;
+}
+
+/* 숫자 칸의 스피너·날짜 아이콘은 서식지를 어지럽히므로 화면에서도 감춥니다. */
+.doc-other .pf-number {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.doc-other .pf-number::-webkit-inner-spin-button,
+.doc-other .pf-number::-webkit-outer-spin-button,
+.doc-other .pf-date::-webkit-calendar-picker-indicator {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+  margin: 0;
+}
+
+.doc-other table[data-variant='hdr'] p {
+  line-height: 1.15;
+}
+
+.doc-other .pf-checkbox {
+  gap: 2px;
+}
+
+.doc-other table[data-variant='hdr'] .pf-checkbox-input {
+  width: 7px;
+  height: 7px;
+}
+
+/* 6) 영수 · 작성일 · 서명 */
+.doc-other table[data-variant='footer'] {
+  border-bottom: 2px solid #1f2937;
+}
+
+.doc-other table[data-variant='footer'] td {
+  border: none;
+  padding: 0 2px;
+  font-size: 7.4pt;
+}
+
+.doc-other table[data-variant='footer'] tr:nth-child(1) { height: 18px; }
+.doc-other table[data-variant='footer'] tr:nth-child(2) { height: 22px; }
+.doc-other table[data-variant='footer'] tr:nth-child(3) { height: 18px; }
+.doc-other table[data-variant='footer'] tr:nth-child(4) { height: 20px; }
+
+.doc-other table[data-variant='footer'] tr:nth-child(1) td {
+  padding-left: 26px;
+}
+
+.doc-other table[data-variant='footer'] tr:nth-child(3) td:nth-child(2) {
+  padding-left: 100px;
+}
+
+.doc-other table[data-variant='footer'] tr:nth-child(4) td {
+  padding-left: 104px;
+}
+
+/* 7) 작성방법 */
+.doc-other table[data-variant='guide'] {
+  margin-top: 16px;
+}
+
+.doc-other table[data-variant='guide'] td {
+  border: none;
+  padding: 0;
+  font-size: 6.6pt;
+}
+
+.doc-other table[data-variant='guide'] tr:nth-child(1) td {
+  border-bottom: 1px solid #64748b;
+  background-color: rgb(187, 187, 187);
+  padding: 1px 0;
+  font-size: 8pt;
+}
+
+.doc-other table[data-variant='guide'] tr:nth-child(2) td {
+  padding: 4px 2px 0;
+  line-height: 1.55;
+}
+
+/* 8) 용지 규격 */
+.doc-other table[data-variant='spec'] {
+  margin-top: 10px;
+  border-top: 1px solid #94a3b8;
+}
+
+.doc-other table[data-variant='spec'] td {
+  border: none;
+  padding: 3px 0 0;
+  font-size: 5.6pt;
+  color: #334155;
+}
+
+/* 표 사이 경계선은 한 겹만 보이게 */
+.doc-other table[data-variant='parties'] tr:first-child td,
+.doc-other table[data-variant='codes'] tr:first-child td,
+.doc-other table[data-variant='ledger'] tr:first-child td {
+  border-top: none;
+}
+
+/* 값 칸의 입력 컴포넌트 — 서식지 위에서 바로 채울 수 있게 */
+.doc-other .pf-control {
+  border: none;
+  border-bottom: 1px solid #94a3b8;
+  border-radius: 0;
+  padding: 0 1px;
+  height: 1.35em;
+  background: rgba(241, 245, 249, 0.75);
+  font-size: inherit;
+  line-height: 1.2;
+  color: #0f172a;
+  vertical-align: middle;
+}
+
+/* 빈 칸의 필드 이름 · 0 은 입력 안내이므로 종이·미리보기에서는 감춥니다. */
+.doc-other .pf-control::placeholder {
+  color: transparent;
+}
+
+.doc-other .pf-select {
+  padding: 0;
+  font-size: inherit;
+}
+
+.doc-other .pf-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin: 0 1px;
+  font-size: inherit;
+  vertical-align: middle;
+}
+
+.doc-other .pf-checkbox-input {
+  width: 7px;
+  height: 7px;
+  margin: 0;
+  accent-color: #111827;
+}
+
+.doc-other table[data-variant='hdr'] .pf-checkbox-input {
+  width: 7px;
+  height: 7px;
+}
+
+/* 편집 모드의 컴포넌트 배지는 서식지를 가리지 않게 이름만 작게 */
+.doc-other .pf-chip {
+  max-width: calc(100% - 2px);
+  margin: 0;
+  padding: 0 1px;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: #1d4ed8;
+  font-size: 5.9pt;
+  line-height: 1.25;
+  vertical-align: middle;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.doc-other .pf-chip:hover {
+  background-color: #dbeafe;
+}
+
+.doc-other .pf-chip__icon,
+.doc-other .pf-chip__summary {
+  display: none;
+}
+
+.doc-other td .pf-chip__field {
+  font-weight: 500;
+}
+
+.doc-other td .pf-chip__remove {
+  display: none;
+}
+
 @media print {
   @page {
     size: A4;
@@ -2684,6 +3028,28 @@ code {
   .doc-business .pf-date::-webkit-calendar-picker-indicator,
   .doc-business .pf-number::-webkit-inner-spin-button,
   .doc-business .pf-number::-webkit-outer-spin-button {
+    display: none !important;
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .doc-other .pf-select {
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .doc-other .pf-control {
+    background: transparent !important;
+    border-bottom-color: #334155;
+  }
+
+  .doc-other table[data-variant='ledger'] .pf-control {
+    border-bottom-color: transparent !important;
+  }
+
+  .doc-other .pf-date::-webkit-calendar-picker-indicator,
+  .doc-other .pf-number::-webkit-inner-spin-button,
+  .doc-other .pf-number::-webkit-outer-spin-button {
     display: none !important;
     -webkit-appearance: none;
     margin: 0;

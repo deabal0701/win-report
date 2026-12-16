@@ -36,6 +36,13 @@ import {
   BUSINESS_OVERLAY,
 } from './businessWithholdingTemplate'
 import {
+  OTHER_TEMPLATE_HTML,
+  OTHER_DATA,
+  OTHER_DATA_TEXT,
+  OTHER_FIELD_DEFAULTS,
+  OTHER_OVERLAY,
+} from './otherWithholdingTemplate'
+import {
   PURCHASE_ORDER_TEMPLATE_HTML,
   PURCHASE_ORDER_DATA,
   PURCHASE_ORDER_DATA_TEXT,
@@ -122,6 +129,20 @@ export const TEMPLATES = [
     dataText: BUSINESS_DATA_TEXT,
     fieldDefaults: BUSINESS_FIELD_DEFAULTS,
     overlay: BUSINESS_OVERLAY,
+  },
+  {
+    id: 'other-withholding',
+    label: '거주자의 기타소득 원천징수영수증 (1쪽)',
+    badge: '국세청 서식',
+    description:
+      '국세청 [별지 제23호서식(4)] <개정 2026. 3. 20.> — 표제부 · 징수의무자/소득자 ①~⑧ · 소득구분코드 ⑨ 체크 · 지급내역 ⑩~⑳ 16줄(필요경비 60%·세율 20%)',
+    meta: 'A4 1쪽 · 지급 16줄 · 값 칸 257개',
+    cssClass: 'doc-other',
+    html: OTHER_TEMPLATE_HTML,
+    data: OTHER_DATA,
+    dataText: OTHER_DATA_TEXT,
+    fieldDefaults: OTHER_FIELD_DEFAULTS,
+    overlay: OTHER_OVERLAY,
   },
   {
     id: 'purchase-order',
