@@ -57,6 +57,13 @@ import {
   DAILY_OVERLAY,
 } from './dailyLaborWithholdingTemplate'
 import {
+  DAILY_SUBMIT_TEMPLATE_HTML,
+  DAILY_SUBMIT_DATA,
+  DAILY_SUBMIT_DATA_TEXT,
+  DAILY_SUBMIT_FIELD_DEFAULTS,
+  DAILY_SUBMIT_OVERLAY,
+} from './dailyLaborSubmitTemplate'
+import {
   PURCHASE_ORDER_TEMPLATE_HTML,
   PURCHASE_ORDER_DATA,
   PURCHASE_ORDER_DATA_TEXT,
@@ -185,6 +192,20 @@ export const TEMPLATES = [
     dataText: DAILY_DATA_TEXT,
     fieldDefaults: DAILY_FIELD_DEFAULTS,
     overlay: DAILY_OVERLAY,
+  },
+  {
+    id: 'daily-labor-submit',
+    label: '일용근로소득 지급명세서 · 지급자제출용 (1쪽)',
+    badge: '국세청 서식',
+    description:
+      '국세청 [별지 제24호서식(4)] <개정 2023. 3. 20.> — 지급자 ①~⑦ · ➊ 월별 원천징수 집계현황 ⑧~⑮ · ➋ 소득자 인적사항 및 지급내용 ⑯~㉗ 10줄',
+    meta: 'A4 1쪽 · 소득자 10줄 · 값 칸 143개',
+    cssClass: 'doc-daily-submit',
+    html: DAILY_SUBMIT_TEMPLATE_HTML,
+    data: DAILY_SUBMIT_DATA,
+    dataText: DAILY_SUBMIT_DATA_TEXT,
+    fieldDefaults: DAILY_SUBMIT_FIELD_DEFAULTS,
+    overlay: DAILY_SUBMIT_OVERLAY,
   },
   {
     id: 'purchase-order',

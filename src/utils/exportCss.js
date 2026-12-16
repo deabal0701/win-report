@@ -536,6 +536,95 @@ body {
 .doc-daily .pf-number::-webkit-inner-spin-button,
 .doc-daily .pf-number::-webkit-outer-spin-button,
 .doc-daily .pf-date::-webkit-calendar-picker-indicator { -webkit-appearance: none; appearance: none; display: none; margin: 0; }
+/* 일용근로소득 지급명세서(지급자제출용) (국세청 [별지 제24호서식(4)] <개정 2023. 3. 20.>) — 화면과 같은 값 */
+.doc-daily-submit { font-size: 8pt; line-height: 1.2; letter-spacing: -0.01em; color: #111827; }
+.doc-daily-submit p { margin: 0; }
+.doc-daily-submit h1 { margin: 0; padding: 0; border: none; font-weight: 800; line-height: 1.18; letter-spacing: 0.005em; }
+.doc-daily-submit table { width: 644px; margin: 0 auto; border-collapse: collapse; table-layout: fixed; }
+.doc-daily-submit td { border: none; padding: 0 2px; font-size: inherit; line-height: 1.2; vertical-align: middle; min-width: 0; overflow: hidden; }
+.doc-daily-submit td[data-cell-border='none'] { border: none; }
+.doc-daily-submit .pf-control, .doc-daily-submit .pf-select { min-width: 0; max-width: 100%; }
+.doc-daily-submit td p:empty::after { content: '\\00a0'; }
+/* 합계 칸·근거 안내의 작은 글자 */
+.doc-daily-submit .pf-sub { font-size: 5.6pt; line-height: 1.15; letter-spacing: -0.02em; color: #1f2937; }
+/* 1) 서식 번호 · 쪽 정보 */
+.doc-daily-submit table[data-variant='note'] tr { height: 26px; }
+.doc-daily-submit table[data-variant='note'] td { border-bottom: 1px solid #1f2937; padding: 0 1px; font-size: 7.6pt; }
+.doc-daily-submit table[data-variant='note'] td:last-child { font-size: 7.2pt; }
+/* 2) 제목 두 줄 */
+.doc-daily-submit table[data-variant='head'] tr { height: 57px; }
+.doc-daily-submit table[data-variant='head'] td { padding: 1px 6px; }
+.doc-daily-submit table[data-variant='head'] h1:nth-of-type(1) { font-size: 14.4pt; }
+.doc-daily-submit table[data-variant='head'] h1:nth-of-type(2) { font-size: 12.2pt; }
+/* 3) 지급자 ①~⑦ */
+.doc-daily-submit table[data-variant='parties'] tr:nth-child(1) { height: 28px; }
+.doc-daily-submit table[data-variant='parties'] tr:nth-child(2) { height: 28px; }
+.doc-daily-submit table[data-variant='parties'] tr:nth-child(3) { height: 25px; }
+.doc-daily-submit table[data-variant='parties'] td { border: 1px solid #1f2937; padding: 0 3px; font-size: 7.6pt; }
+.doc-daily-submit table[data-variant='parties'] tr:last-child td { border-bottom: 2px solid #1f2937; }
+.doc-daily-submit table[data-variant='parties'] td:first-child { font-size: 8.4pt; font-weight: 700; letter-spacing: 0.1em; line-height: 1.5; }
+/* 4) ➊ 월별 원천징수 집계현황 */
+.doc-daily-submit table[data-variant='sect1'] tr { height: 25px; }
+.doc-daily-submit table[data-variant='sect1'] td { border: none; padding: 2px 0 0; font-size: 8.6pt; font-weight: 700; }
+/* 5) ⑧ 귀속연도 · ⑨ 지급월 */
+.doc-daily-submit table[data-variant='period'] tr { height: 29px; }
+.doc-daily-submit table[data-variant='period'] td { border-top: 1px solid #1f2937; border-bottom: 1px solid #1f2937; padding: 0 3px; font-size: 7.6pt; }
+.doc-daily-submit table[data-variant='period'] td + td { border-left: 1px solid #1f2937; }
+.doc-daily-submit table[data-variant='period'] td:last-child { border-right: 1px solid #1f2937; }
+.doc-daily-submit table[data-variant='period'] .pf-checkbox { margin: 0; font-size: 7.2pt; }
+/* 6) ⑩~⑮ 합계 */
+.doc-daily-submit table[data-variant='totals'] tr:nth-child(1) { height: 21px; }
+.doc-daily-submit table[data-variant='totals'] tr:nth-child(2) { height: 48px; }
+.doc-daily-submit table[data-variant='totals'] tr:nth-child(3) { height: 26px; }
+.doc-daily-submit table[data-variant='totals'] td { border-top: 1px solid #1f2937; border-bottom: 1px solid #1f2937; padding: 0 3px; font-size: 7.4pt; line-height: 1.15; }
+.doc-daily-submit table[data-variant='totals'] td + td { border-left: 1px solid #1f2937; }
+.doc-daily-submit table[data-variant='totals'] td:last-child { border-right: 1px solid #1f2937; }
+/* 7) ➋ 소득자 인적사항 및 일용근로소득 지급내용 */
+.doc-daily-submit table[data-variant='sect2'] tr { height: 32px; }
+.doc-daily-submit table[data-variant='sect2'] td { border: none; padding: 2px 0 0; font-size: 8.6pt; font-weight: 700; }
+.doc-daily-submit table[data-variant='sect2'] p + p { font-size: 6.6pt; font-weight: 400; letter-spacing: -0.02em; }
+/* 8) ⑯~㉗ 머리 2줄 + 소득자 10줄 */
+.doc-daily-submit table[data-variant='people'] { border-top: 2px solid #1f2937; border-bottom: 1px solid #1f2937; }
+.doc-daily-submit table[data-variant='people'] tr:nth-child(1) { height: 19px; }
+.doc-daily-submit table[data-variant='people'] tr:nth-child(2) { height: 64px; }
+.doc-daily-submit table[data-variant='people'] tr:nth-child(n + 3) { height: 15px; }
+.doc-daily-submit table[data-variant='people'] td { border: 1px solid #1f2937; padding: 0 2px; font-size: 7.2pt; }
+.doc-daily-submit table[data-variant='people'] tr:nth-child(1) td, .doc-daily-submit table[data-variant='people'] tr:nth-child(2) td { padding: 0; font-size: 6.8pt; line-height: 1.15; }
+.doc-daily-submit table[data-variant='people'] tr:nth-child(1) td:first-child, .doc-daily-submit table[data-variant='people'] tr:nth-child(2) td:first-child { border-left: none; }
+.doc-daily-submit table[data-variant='people'] .pf-sub { font-size: 5pt; }
+/* ⑳ 주민등록번호 — 원본의 점선 기재 상자(6칸)를 옅은 세로선으로 살립니다. */
+.doc-daily-submit table[data-variant='people'] tr:nth-child(n + 3) td:nth-child(5), .doc-daily-submit table[data-variant='people'] tr:nth-child(n + 3) td:nth-child(4) { background-image: repeating-linear-gradient( to right, transparent 0 11px, rgba(148, 163, 184, 0.55) 11px 12px ); }
+.doc-daily-submit table[data-variant='people'] .pf-control { height: 1.5em; border-bottom: none; background-color: transparent; font-size: 7.2pt; }
+.doc-daily-submit table[data-variant='people'] .pf-checkbox { font-size: 8.4pt; }
+/* 9) 제출문 · 작성일 · 서명 */
+.doc-daily-submit table[data-variant='footer'] tr:nth-child(1) { height: 30px; }
+.doc-daily-submit table[data-variant='footer'] tr:nth-child(2) { height: 44px; }
+.doc-daily-submit table[data-variant='footer'] tr:nth-child(3) { height: 42px; }
+.doc-daily-submit table[data-variant='footer'] td { border: none; padding: 0 2px; font-size: 8.4pt; }
+.doc-daily-submit table[data-variant='footer'] tr:nth-child(1) td { padding-left: 74px; font-size: 9pt; }
+.doc-daily-submit table[data-variant='footer'] tr:nth-child(2) td { padding-right: 40px; font-size: 8pt; }
+.doc-daily-submit table[data-variant='footer'] tr:nth-child(2) .pf-date { width: 86px; font-size: 7pt; }
+.doc-daily-submit table[data-variant='footer'] tr:nth-child(3) td:nth-child(2) { text-align: center; font-size: 8.6pt; }
+.doc-daily-submit table[data-variant='footer'] tr:nth-child(3) td:last-child { text-align: center; color: #475569; font-size: 7.8pt; }
+/* 10) 안내 · 11) 용지 규격 */
+.doc-daily-submit table[data-variant='caution'] tr { height: 29px; }
+.doc-daily-submit table[data-variant='caution'] td { border-top: 3px solid #334155; border-bottom: 1px solid #94a3b8; padding: 5px 2px 3px; font-size: 7.6pt; }
+.doc-daily-submit table[data-variant='spec'] tr { height: 23px; }
+.doc-daily-submit table[data-variant='spec'] td { border: none; padding: 4px 2px 0; font-size: 6.2pt; color: #334155; }
+/* 값 칸의 입력 컴포넌트 — 서식지 위에서 바로 채울 수 있게 */
+.doc-daily-submit .pf-control { border: none; border-bottom: 1px solid #94a3b8; border-radius: 0; padding: 0 1px; height: 1.4em; background: rgba(241, 245, 249, 0.6); font-size: inherit; line-height: 1.2; color: #0f172a; vertical-align: middle; }
+.doc-daily-submit .pf-control::placeholder { color: transparent; }
+.doc-daily-submit .pf-select { padding: 0; font-size: inherit; }
+.doc-daily-submit .pf-checkbox { display: inline-flex; align-items: center; gap: 1px; margin: 0 1px; font-size: inherit; vertical-align: middle; }
+.doc-daily-submit .pf-checkbox-input { width: 7px; height: 7px; margin: 0; accent-color: #111827; }
+.doc-daily-submit .pf-number { appearance: textfield; -moz-appearance: textfield; }
+.doc-daily-submit .pf-number::-webkit-inner-spin-button, .doc-daily-submit .pf-number::-webkit-outer-spin-button, .doc-daily-submit .pf-date::-webkit-calendar-picker-indicator { -webkit-appearance: none; appearance: none; display: none; margin: 0; }
+/* 편집 모드의 컴포넌트 배지는 서식지를 가리지 않게 이름만 작게 */
+.doc-daily-submit .pf-chip { max-width: calc(100% - 2px); margin: 0; padding: 0 1px; border: none; border-radius: 2px; background: transparent; color: #1d4ed8; font-size: 6.2pt; line-height: 1.25; vertical-align: middle; overflow: hidden; white-space: nowrap; }
+.doc-daily-submit .pf-chip:hover { background-color: #dbeafe; }
+.doc-daily-submit .pf-chip__icon, .doc-daily-submit .pf-chip__summary { display: none; }
+.doc-daily-submit td .pf-chip__field { font-weight: 500; }
+.doc-daily-submit td .pf-chip__remove { display: none; }
 /* 복합 실무 서식 (발주서 · 지출결의서 · 근로계약서 · 검수확인서) — 화면과 같은 값 */
 .doc-form { font-size: 8.7pt; line-height: 1.42; color: #111827; }
 .doc-form p { margin: 0 0 3px; }
