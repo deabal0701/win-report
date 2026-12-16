@@ -3269,6 +3269,347 @@ code {
   display: none;
 }
 
+/* ───────────── 일용근로소득 지급명세서 [별지 제24호서식(3)] ───────────── */
+.doc-daily {
+  font-size: 8pt;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #111827;
+}
+
+.doc-daily p {
+  margin: 0;
+}
+
+.doc-daily h1 {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: 0.005em;
+}
+
+.doc-daily table {
+  width: 644px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.doc-daily td {
+  border: none;
+  padding: 0 2px;
+  font-size: inherit;
+  line-height: 1.2;
+  vertical-align: middle;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.doc-daily .pf-control,
+.doc-daily .pf-select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.doc-daily td p:empty::after {
+  content: '\00a0';
+}
+
+/* 1) 서식 번호 · 쪽 정보 — 원본은 이 줄에 아래 괘선만 있습니다. */
+.doc-daily table[data-variant='note'] tr {
+  height: 31px;
+}
+
+.doc-daily table[data-variant='note'] td {
+  border-bottom: 1px solid #1f2937;
+  padding: 0 1px;
+  font-size: 7.6pt;
+}
+
+.doc-daily table[data-variant='note'] td:last-child {
+  font-size: 7.2pt;
+}
+
+/* 2) 제목 두 줄 + 외국인 여부 상자 */
+.doc-daily table[data-variant='head'] tr:nth-child(1) { height: 11px; }
+.doc-daily table[data-variant='head'] tr:nth-child(2) { height: 18px; }
+.doc-daily table[data-variant='head'] tr:nth-child(3) { height: 16px; }
+.doc-daily table[data-variant='head'] tr:nth-child(4) { height: 11px; }
+
+.doc-daily table[data-variant='head'] h1:nth-of-type(1) {
+  font-size: 14.4pt;
+}
+
+.doc-daily table[data-variant='head'] h1:nth-of-type(2) {
+  font-size: 12.2pt;
+}
+
+.doc-daily table[data-variant='head'] td:first-child {
+  border-bottom: 1px solid #1f2937;
+  padding: 1px 6px 0;
+}
+
+.doc-daily table[data-variant='head'] tr:nth-child(2) td,
+.doc-daily table[data-variant='head'] tr:nth-child(3) td {
+  border: 1px solid #1f2937;
+  text-align: center;
+  padding: 0 1px;
+}
+
+.doc-daily table[data-variant='head'] tr:nth-child(2) td {
+  font-size: 8.6pt;
+}
+
+.doc-daily table[data-variant='head'] tr:nth-child(3) td {
+  font-size: 7.4pt;
+}
+
+.doc-daily table[data-variant='head'] tr:nth-child(4) td {
+  border-bottom: 1px solid #1f2937;
+}
+
+.doc-daily table[data-variant='head'] .pf-checkbox {
+  font-size: 10.4pt;
+}
+
+/* 3) 원천징수 의무자 ①~⑥ · 소득자 ⑦~⑩ — 이름 칸 오른쪽에는 세로선이 없습니다. */
+.doc-daily table[data-variant='parties'] tr:nth-child(1) { height: 31px; }
+.doc-daily table[data-variant='parties'] tr:nth-child(2) { height: 29px; }
+.doc-daily table[data-variant='parties'] tr:nth-child(3) { height: 31px; }
+.doc-daily table[data-variant='parties'] tr:nth-child(4) { height: 27px; }
+.doc-daily table[data-variant='parties'] tr:nth-child(5) { height: 27px; }
+
+.doc-daily table[data-variant='parties'] td {
+  border-top: 1px solid #1f2937;
+  border-bottom: 1px solid #1f2937;
+  padding: 0 3px;
+  font-size: 7.8pt;
+}
+
+.doc-daily table[data-variant='parties'] tr:nth-child(1) td:first-child,
+.doc-daily table[data-variant='parties'] tr:nth-child(4) td:first-child {
+  border-right: 1px solid #1f2937;
+}
+
+.doc-daily table[data-variant='parties'] tr:nth-child(1) td:nth-child(4),
+.doc-daily table[data-variant='parties'] tr:nth-child(4) td:nth-child(4),
+.doc-daily table[data-variant='parties'] tr:nth-child(2) td:nth-child(3),
+.doc-daily table[data-variant='parties'] tr:nth-child(3) td:nth-child(3),
+.doc-daily table[data-variant='parties'] tr:nth-child(5) td:nth-child(3) {
+  border-left: 1px solid #1f2937;
+}
+
+/* 4) ⑪ 귀속연도 · ⑫ 지급월 — ⑫ 이름 칸과 1~12월 사이에는 세로선이 없습니다. */
+.doc-daily table[data-variant='period'] tr {
+  height: 62px;
+}
+
+.doc-daily table[data-variant='period'] td {
+  border-top: 1px solid #1f2937;
+  border-bottom: 1px solid #1f2937;
+  padding: 0 3px;
+  font-size: 7.6pt;
+}
+
+.doc-daily table[data-variant='period'] td:nth-child(1) {
+  border-right: 1px solid #1f2937;
+}
+
+.doc-daily table[data-variant='period'] td:nth-child(3) {
+  border-left: 1px solid #1f2937;
+}
+
+.doc-daily table[data-variant='period'] .pf-checkbox {
+  margin: 0 0 0 1px;
+  font-size: 7pt;
+}
+
+/* 5) ⑬~⑲ 근무내역 (머리 2줄 + 입력 16줄) */
+.doc-daily table[data-variant='ledger'] tr:nth-child(1) { height: 20px; }
+.doc-daily table[data-variant='ledger'] tr:nth-child(2) { height: 33px; }
+.doc-daily table[data-variant='ledger'] tr:nth-child(n + 3) { height: 20px; }
+
+.doc-daily table[data-variant='ledger'] td {
+  border: 1px solid #1f2937;
+  padding: 0 2px;
+  font-size: 7.4pt;
+}
+
+.doc-daily table[data-variant='ledger'] td:first-child {
+  border-left: none;
+}
+
+.doc-daily table[data-variant='ledger'] td:last-child {
+  border-right: none;
+}
+
+.doc-daily table[data-variant='ledger'] tr:nth-child(1) td,
+.doc-daily table[data-variant='ledger'] tr:nth-child(2) td {
+  padding: 0;
+  font-size: 6.8pt;
+  line-height: 1.15;
+}
+
+.doc-daily table[data-variant='ledger'] .pf-control {
+  height: 1.5em;
+  border-bottom: none;
+  background: transparent;
+  font-size: 7pt;
+}
+
+/* 6) 영수 · 작성일 · 서명 */
+.doc-daily table[data-variant='footer'] {
+  border-bottom: 2px solid #1f2937;
+}
+
+.doc-daily table[data-variant='footer'] tr:nth-child(1) { height: 16px; }
+.doc-daily table[data-variant='footer'] tr:nth-child(2) { height: 30px; }
+.doc-daily table[data-variant='footer'] tr:nth-child(3) { height: 16px; }
+.doc-daily table[data-variant='footer'] tr:nth-child(4) { height: 111px; }
+
+.doc-daily table[data-variant='footer'] td {
+  border: none;
+  padding: 0 2px;
+  font-size: 8.4pt;
+}
+
+.doc-daily table[data-variant='footer'] tr:nth-child(1) td {
+  text-align: center;
+}
+
+.doc-daily table[data-variant='footer'] tr:nth-child(3) td:last-child {
+  padding-right: 14px;
+  white-space: nowrap;
+  font-size: 7.8pt;
+}
+
+.doc-daily table[data-variant='footer'] tr:nth-child(3) .pf-date {
+  width: 78px;
+  font-size: 7pt;
+}
+
+.doc-daily table[data-variant='footer'] tr:nth-child(4) td:nth-child(2) {
+  text-align: center;
+}
+
+.doc-daily table[data-variant='footer'] tr:nth-child(4) td:last-child {
+  text-align: center;
+  color: #475569;
+  font-size: 7.8pt;
+}
+
+/* 7) 안내 */
+.doc-daily table[data-variant='caution'] tr {
+  height: 27px;
+}
+
+.doc-daily table[data-variant='caution'] td {
+  border-bottom: 1px solid #1f2937;
+  padding: 5px 3px 0;
+  font-size: 7.4pt;
+}
+
+/* 8) 용지 규격 */
+.doc-daily table[data-variant='spec'] tr {
+  height: 25px;
+}
+
+.doc-daily table[data-variant='spec'] td {
+  border: none;
+  padding: 4px 0 0;
+  font-size: 5.8pt;
+  color: #334155;
+}
+
+/* 값 칸의 입력 컴포넌트 — 서식지 위에서 바로 채울 수 있게 */
+.doc-daily .pf-control {
+  border: none;
+  border-bottom: 1px solid #94a3b8;
+  border-radius: 0;
+  padding: 0 1px;
+  height: 1.4em;
+  background: rgba(241, 245, 249, 0.6);
+  font-size: inherit;
+  line-height: 1.2;
+  color: #0f172a;
+  vertical-align: middle;
+}
+
+/* 빈 칸의 필드 이름 · 0 은 입력 안내이므로 종이·미리보기에서는 감춥니다. */
+.doc-daily .pf-control::placeholder {
+  color: transparent;
+}
+
+.doc-daily .pf-select {
+  padding: 0;
+  font-size: inherit;
+}
+
+.doc-daily .pf-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin: 0 1px;
+  font-size: inherit;
+  vertical-align: middle;
+}
+
+.doc-daily .pf-checkbox-input {
+  width: 7px;
+  height: 7px;
+  margin: 0;
+  accent-color: #111827;
+}
+
+.doc-daily .pf-number {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.doc-daily .pf-number::-webkit-inner-spin-button,
+.doc-daily .pf-number::-webkit-outer-spin-button,
+.doc-daily .pf-date::-webkit-calendar-picker-indicator {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+  margin: 0;
+}
+
+/* 편집 모드의 컴포넌트 배지는 서식지를 가리지 않게 이름만 작게 */
+.doc-daily .pf-chip {
+  max-width: calc(100% - 2px);
+  margin: 0;
+  padding: 0 1px;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: #1d4ed8;
+  font-size: 6.2pt;
+  line-height: 1.25;
+  vertical-align: middle;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.doc-daily .pf-chip:hover {
+  background-color: #dbeafe;
+}
+
+.doc-daily .pf-chip__icon,
+.doc-daily .pf-chip__summary {
+  display: none;
+}
+
+.doc-daily td .pf-chip__field {
+  font-weight: 500;
+}
+
+.doc-daily td .pf-chip__remove {
+  display: none;
+}
+
 @media print {
   @page {
     size: A4;

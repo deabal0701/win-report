@@ -80,7 +80,7 @@ afterEach(() => {
 })
 
 describe('템플릿 목록', () => {
-  it('견적서 · 국세청 원천징수영수증 5종 · 복합 실무 서식 4종 · 새 빈 문서를 제공한다', () => {
+  it('견적서 · 국세청 원천징수영수증 6종 · 복합 실무 서식 4종 · 새 빈 문서를 제공한다', () => {
     expect(TEMPLATES.map((tpl) => tpl.id)).toEqual([
       'quote',
       'withholding',
@@ -88,6 +88,7 @@ describe('템플릿 목록', () => {
       'business-withholding',
       'other-withholding',
       'interest-dividend-withholding',
+      'daily-labor-withholding',
       'purchase-order',
       'expense-approval',
       'employment-contract',
@@ -107,6 +108,9 @@ describe('템플릿 목록', () => {
     expect(getTemplate('interest-dividend-withholding').label).toBe('이자·배당소득 원천징수영수증 (1쪽)')
     expect(getTemplate('interest-dividend-withholding').badge).toBe('국세청 서식')
     expect(getTemplate('interest-dividend-withholding').cssClass).toBe('doc-interest')
+    expect(getTemplate('daily-labor-withholding').label).toBe('일용근로소득 지급명세서 (1쪽)')
+    expect(getTemplate('daily-labor-withholding').badge).toBe('국세청 서식')
+    expect(getTemplate('daily-labor-withholding').cssClass).toBe('doc-daily')
     expect(getTemplate('quote').badge).toBe('비즈니스')
     expect(getTemplate('없는텝플릿')).toBeNull()
 
@@ -159,7 +163,7 @@ describe('메인 리포트 목록 화면', () => {
     expect(list.querySelector('.report-list__title').textContent).toContain('리포트 목록')
 
     const cards = Array.from(list.querySelectorAll('.report-card'))
-    expect(cards.length).toBe(11)
+    expect(cards.length).toBe(12)
     const titles = cards.map((card) => card.querySelector('.report-card__title').textContent)
     expect(titles[0]).toContain('견적서')
     expect(titles[1]).toContain('근로소득 원천징수영수증 (1쪽)')
@@ -167,11 +171,12 @@ describe('메인 리포트 목록 화면', () => {
     expect(titles[3]).toContain('거주자의 사업소득 원천징수영수증 (1쪽)')
     expect(titles[4]).toContain('거주자의 기타소득 원천징수영수증 (1쪽)')
     expect(titles[5]).toContain('이자·배당소득 원천징수영수증 (1쪽)')
-    expect(titles[6]).toContain('발주서')
-    expect(titles[7]).toContain('지출결의서')
-    expect(titles[8]).toContain('표준 근로계약서')
-    expect(titles[9]).toContain('프로젝트 검수확인서')
-    expect(titles[10]).toContain('새 빈 문서 만들기')
+    expect(titles[6]).toContain('일용근로소득 지급명세서 (1쪽)')
+    expect(titles[7]).toContain('발주서')
+    expect(titles[8]).toContain('지출결의서')
+    expect(titles[9]).toContain('표준 근로계약서')
+    expect(titles[10]).toContain('프로젝트 검수확인서')
+    expect(titles[11]).toContain('새 빈 문서 만들기')
 
     // 배지·설명·열기 버튼
     expect(cards[1].querySelector('.report-card__badge').textContent).toContain('국세청 서식')

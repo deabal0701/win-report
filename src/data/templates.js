@@ -50,6 +50,13 @@ import {
   INTEREST_OVERLAY,
 } from './interestDividendWithholdingTemplate'
 import {
+  DAILY_TEMPLATE_HTML,
+  DAILY_DATA,
+  DAILY_DATA_TEXT,
+  DAILY_FIELD_DEFAULTS,
+  DAILY_OVERLAY,
+} from './dailyLaborWithholdingTemplate'
+import {
   PURCHASE_ORDER_TEMPLATE_HTML,
   PURCHASE_ORDER_DATA,
   PURCHASE_ORDER_DATA_TEXT,
@@ -164,6 +171,20 @@ export const TEMPLATES = [
     dataText: INTEREST_DATA_TEXT,
     fieldDefaults: INTEREST_FIELD_DEFAULTS,
     overlay: INTEREST_OVERLAY,
+  },
+  {
+    id: 'daily-labor-withholding',
+    label: '일용근로소득 지급명세서 (1쪽)',
+    badge: '국세청 서식',
+    description:
+      '국세청 [별지 제24호서식(3)] <개정 2023. 3. 20.> — 원천징수의무자 ①~⑥ / 소득자 ⑦~⑩ · ⑪ 귀속연도 · ⑫ 지급월 12칸 · 근무내역 ⑬~⑲ 16줄(일 15만원 공제 후 2.7% 원천징수)',
+    meta: 'A4 1쪽 · 근무 16줄 · 값 칸 140개',
+    cssClass: 'doc-daily',
+    html: DAILY_TEMPLATE_HTML,
+    data: DAILY_DATA,
+    dataText: DAILY_DATA_TEXT,
+    fieldDefaults: DAILY_FIELD_DEFAULTS,
+    overlay: DAILY_OVERLAY,
   },
   {
     id: 'purchase-order',
