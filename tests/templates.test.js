@@ -184,6 +184,74 @@ describe('템플릿 선택기 (앱 화면)', () => {
   })
 })
 
+describe('주소 ?template= 바로 열기', () => {
+  it('?template=withholding 으로 열면 처음부터 근로소득 원천징수영수증 템플릿으로 시작한다', async () => {
+    if (!Range.prototype.getClientRects) {
+      Range.prototype.getClientRects = () => ({ length: 0, item: () => null, [Symbol.iterator]: function* () {} })
+    }
+    if (!Range.prototype.getBoundingClientRect) {
+      Range.prototype.getBoundingClientRect = () => ({ top: 0, left: 0, bottom: 0, right: 0, width: 0, height: 0 })
+    }
+    document.elementFromPoint = () => null
+    window.confirm = vi.fn(() => true)
+
+    const previousUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`
+    window.history.replaceState({}, '', '/?template=withholding')
+
+    const root = document.createElement('div')
+    document.body.appendChild(root)
+    const app = createApp(App)
+    app.mount(root)
+    await nextTick()
+    await new Promise((resolve) => setTimeout(resolve, 80))
+    await nextTick()
+
+    const select = root.querySelector('.template-select')
+    expect(select).toBeTruthy()
+    expect(select.value).toBe('withholding')
+    expect(select.selectedOptions[0].textContent).toBe('근로소득 원천징수영수증 (1쪽)')
+
+    const pm = root.querySelector('.ProseMirror')
+    expect(pm.closest('.doc-withholding')).toBeTruthy()
+    expect(pm.textContent).toContain('근로소득 원천징수영수증')
+    expect(pm.textContent).toContain('⑯ 계')
+    expect(pm.textContent).toContain('75 차감징수세액')
+    expect(pm.textContent).not.toContain('견 적 서')
+
+    // JSON 데이터와 폼 기본값도 원천징수영수증 것으로 채워진다
+    expect(root.querySelector('.json-editor').value).toContain('대한테크')
+    const rows = Array.from(root.querySelectorAll('.field-value-row'))
+    const rowByName = (name) =>
+      rows.find((row) => row.querySelector('.field-value-row__name')?.textContent.trim() === name)
+    expect(rowByName('관리번호')?.querySelector('.text-input')?.value).toBe('2025-0001')
+    expect(rowByName('급여')?.querySelector('.text-input')?.value).toBe('48000000')
+    expect(rowByName('소득자성명')?.querySelector('.text-input')?.value).toBe('홍길동')
+
+    // 견적서로 바꾸면 주소의 ?template= 도 따라 바뀐다 (기본 템플릿은 주소를 깔끔하게)
+    select.value = 'quote'
+    select.dispatchEvent(new Event('change', { bubbles: true }))
+    await nextTick()
+    await new Promise((resolve) => setTimeout(resolve, 80))
+    await nextTick()
+    expect(window.location.search).toBe('')
+    expect(root.querySelector('.ProseMirror').textContent).toContain('견 적 서')
+    expect(root.querySelector('.json-editor').value).toContain('Q-2026-0123')
+
+    // 다시 원천징수영수증으로 바꾸면 주소에 ?template=withholding 이 붙는다
+    select.value = 'withholding'
+    select.dispatchEvent(new Event('change', { bubbles: true }))
+    await nextTick()
+    await new Promise((resolve) => setTimeout(resolve, 80))
+    await nextTick()
+    expect(window.location.search).toBe('?template=withholding')
+    expect(root.querySelector('.ProseMirror').textContent).toContain('75 차감징수세액')
+
+    app.unmount()
+    root.remove()
+    window.history.replaceState({}, '', previousUrl)
+  })
+})
+
 describe('근로소득 원천징수영수증 (1쪽) 서식', () => {
   it('1쪽의 구역과 항목 번호를 모두 담고 있다', () => {
     const html = WITHHOLDING_TEMPLATE_HTML

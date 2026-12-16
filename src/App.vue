@@ -16,7 +16,6 @@ import ComponentPalette from './components/ComponentPalette.vue'
 import DataPanel from './components/DataPanel.vue'
 import { CustomTableCell, CustomTableHeader } from './extensions/CustomTableCell'
 import { FORM_EXTENSIONS } from './extensions/FormFieldNodes'
-import { SAMPLE_TEMPLATE_HTML, SAMPLE_DATA_TEXT, SAMPLE_DATA } from './data/sampleTemplate'
 import { TEMPLATES, DEFAULT_TEMPLATE_ID, getTemplate } from './data/templates'
 import {
   COMPONENT_META,
@@ -34,15 +33,44 @@ import {
 
 /* ---------------------------------- 상태 ---------------------------------- */
 
+/** 주소의 ?template=<id> 값이 실제 템플릿 id 이면 그 id, 아니면 기본 템플릿 id를 돌려줍니다. */
+function templateIdFromUrl() {
+  if (typeof window === 'undefined' || !window.location) return DEFAULT_TEMPLATE_ID
+  const requested = new URLSearchParams(window.location.search).get('template')
+  if (requested && TEMPLATES.some((tpl) => tpl.id === requested)) return requested
+  return DEFAULT_TEMPLATE_ID
+}
+
+/** 주소의 ?template=<id> 를 현재 템플릿에 맞춥니다 (기본 템플릿은 주소를 깔끔하게 유지). */
+function syncTemplateUrl(id) {
+  if (typeof window === 'undefined' || !window.history?.replaceState || !window.location) return
+  try {
+    const url = new URL(window.location.href)
+    if (id && id !== DEFAULT_TEMPLATE_ID) {
+      url.searchParams.set('template', id)
+    } else {
+      url.searchParams.delete('template')
+    }
+    const next = `${url.pathname}${url.search}${url.hash}`
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`
+    if (next !== current) window.history.replaceState(window.history.state, '', next)
+  } catch {
+    // 주소 표시줄을 바꾸지 못해도 템플릿 전환은 그대로 진행합니다.
+  }
+}
+
 const mode = ref('edit') // 'edit' | 'preview'
 
+/** 시작 템플릿 — 주소에 ?template=withholding 등이 있으면 그 템플릿으로 바로 엽니다. */
+const startTemplate = getTemplate(templateIdFromUrl())
+
 /** 현재 선택된 문서 템플릿 (견적서 / 근로소득 원천징수영수증) */
-const templateId = ref(DEFAULT_TEMPLATE_ID)
+const templateId = ref(startTemplate.id)
 const currentTemplate = computed(() => getTemplate(templateId.value))
 const templateClass = computed(() => currentTemplate.value.cssClass || '')
 
-const jsonText = ref(SAMPLE_DATA_TEXT)
-const jsonData = ref({ ...SAMPLE_DATA })
+const jsonText = ref(startTemplate.dataText)
+const jsonData = ref({ ...startTemplate.data })
 const jsonError = ref('')
 
 /** 폼 컴포넌트에 채워진 값들 (field 이름 → 값) */
@@ -66,6 +94,13 @@ function showToast(message) {
 
 /* -------------------------------- 템플릿 선택 -------------------------------- */
 
+/** 템플릿의 폼 기본값을 fieldValues에 채웁니다. */
+function applyFieldDefaults(tpl) {
+  Object.entries(tpl?.fieldDefaults || {}).forEach(([key, value]) => {
+    fieldValues[key] = value
+  })
+}
+
 /** 선택한 템플릿의 본문 · JSON · 폼 값을 편집기에 새로 채웁니다. */
 function applyTemplate(tpl) {
   const ed = editor.value
@@ -81,9 +116,7 @@ function applyTemplate(tpl) {
 
   ed.commands.setContent(tpl.html, false)
   syncFieldValuesFromDoc(ed.state.doc)
-  Object.entries(tpl.fieldDefaults || {}).forEach(([key, value]) => {
-    fieldValues[key] = value
-  })
+  applyFieldDefaults(tpl)
 
   docVersion.value += 1
   selectedNode.value = null
@@ -103,6 +136,7 @@ function switchTemplate(nextId) {
   }
   templateId.value = tpl.id
   applyTemplate(tpl)
+  syncTemplateUrl(tpl.id)
   showToast(`${tpl.label} 템플릿을 불러왔습니다.`)
   return true
 }
@@ -127,7 +161,7 @@ function onJsonTextInput(text) {
 /* --------------------------------- 편집기 --------------------------------- */
 
 const editor = useEditor({
-  content: SAMPLE_TEMPLATE_HTML,
+  content: startTemplate.html,
   extensions: [
     StarterKit.configure({
       heading: { levels: [1, 2, 3] },
@@ -155,6 +189,7 @@ const editor = useEditor({
   },
   onCreate: ({ editor: ed }) => {
     syncFieldValuesFromDoc(ed.state.doc)
+    applyFieldDefaults(currentTemplate.value)
     updateSelectedNode()
   },
   onUpdate: () => {
