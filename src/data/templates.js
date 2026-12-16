@@ -29,6 +29,13 @@ import {
   RETIREMENT_OVERLAY,
 } from './retirementWithholdingTemplate'
 import {
+  BUSINESS_TEMPLATE_HTML,
+  BUSINESS_DATA,
+  BUSINESS_DATA_TEXT,
+  BUSINESS_FIELD_DEFAULTS,
+  BUSINESS_OVERLAY,
+} from './businessWithholdingTemplate'
+import {
   PURCHASE_ORDER_TEMPLATE_HTML,
   PURCHASE_ORDER_DATA,
   PURCHASE_ORDER_DATA_TEXT,
@@ -101,6 +108,20 @@ export const TEMPLATES = [
     dataText: RETIREMENT_DATA_TEXT,
     fieldDefaults: RETIREMENT_FIELD_DEFAULTS,
     overlay: RETIREMENT_OVERLAY,
+  },
+  {
+    id: 'business-withholding',
+    label: '거주자의 사업소득 원천징수영수증 (1쪽)',
+    badge: '국세청 서식',
+    description:
+      '국세청 [별지 제23호서식(2)] <개정 2026. 3. 20.> — 표제부 · 징수의무자/소득자 ①~⑪ · 업종구분 ⑫ · 지급명세 ⑬~⑲ 14줄(3.3% 원천징수)',
+    meta: 'A4 1쪽 · 지급 14줄 · 값 칸 161개',
+    cssClass: 'doc-business',
+    html: BUSINESS_TEMPLATE_HTML,
+    data: BUSINESS_DATA,
+    dataText: BUSINESS_DATA_TEXT,
+    fieldDefaults: BUSINESS_FIELD_DEFAULTS,
+    overlay: BUSINESS_OVERLAY,
   },
   {
     id: 'purchase-order',
