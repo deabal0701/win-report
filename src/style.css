@@ -3813,7 +3813,7 @@ code {
 
 .doc-daily-submit table[data-variant='people'] td {
   border: 1px solid #1f2937;
-  padding: 0 2px;
+  padding: 0 1px;
   font-size: 7.2pt;
 }
 
@@ -3849,6 +3849,7 @@ code {
   background-color: transparent;
   font-size: 6.6pt;
   letter-spacing: -0.03em;
+  text-align: center;
 }
 
 .doc-daily-submit table[data-variant='people'] .pf-checkbox {

@@ -588,13 +588,13 @@ body {
 .doc-daily-submit table[data-variant='people'] tr:nth-child(1) { height: 19px; }
 .doc-daily-submit table[data-variant='people'] tr:nth-child(2) { height: 64px; }
 .doc-daily-submit table[data-variant='people'] tr:nth-child(n + 3) { height: 15px; }
-.doc-daily-submit table[data-variant='people'] td { border: 1px solid #1f2937; padding: 0 2px; font-size: 7.2pt; }
+.doc-daily-submit table[data-variant='people'] td { border: 1px solid #1f2937; padding: 0 1px; font-size: 7.2pt; }
 .doc-daily-submit table[data-variant='people'] tr:nth-child(1) td, .doc-daily-submit table[data-variant='people'] tr:nth-child(2) td { padding: 0; font-size: 6.8pt; line-height: 1.15; }
 .doc-daily-submit table[data-variant='people'] tr:nth-child(1) td:first-child, .doc-daily-submit table[data-variant='people'] tr:nth-child(2) td:first-child { border-left: none; }
 .doc-daily-submit table[data-variant='people'] .pf-sub { font-size: 5pt; }
 /* ⑳ 주민등록번호 — 원본의 점선 기재 상자(6칸)를 옅은 세로선으로 살립니다. */
 .doc-daily-submit table[data-variant='people'] tr:nth-child(n + 3) td:nth-child(5), .doc-daily-submit table[data-variant='people'] tr:nth-child(n + 3) td:nth-child(4) { background-image: repeating-linear-gradient( to right, transparent 0 11px, rgba(148, 163, 184, 0.55) 11px 12px ); }
-.doc-daily-submit table[data-variant='people'] .pf-control { height: 1.5em; border-bottom: none; background-color: transparent; font-size: 6.6pt; letter-spacing: -0.03em; }
+.doc-daily-submit table[data-variant='people'] .pf-control { height: 1.5em; border-bottom: none; background-color: transparent; font-size: 6.6pt; letter-spacing: -0.03em; text-align: center; }
 .doc-daily-submit table[data-variant='people'] .pf-checkbox { font-size: 8.4pt; }
 /* 9) 제출문 · 작성일 · 서명 */
 .doc-daily-submit table[data-variant='footer'] tr:nth-child(1) { height: 36px; }

@@ -58,7 +58,7 @@ const COLS = {
   sect2: [644],
   // ⑯ 번호 | ⑰ 성명·⑱ 전화번호 | ⑲ 외국인 | ⑳ 주민등록번호 | ㉑ 근무월 | ㉒ 근무일수
   // ㉓ 최종근무일 | ㉔ 과세소득 | ㉕ 비과세소득 | ㉖ 소득세 | ㉗ 지방소득세
-  people: [25, 58, 36, 76, 46, 43, 43, 82, 81, 77, 77],
+  people: [25, 66, 36, 76, 46, 43, 43, 78, 77, 77, 77],
   footer: [242, 160, 100, 142],
   caution: [644],
   spec: [644],
@@ -464,6 +464,6 @@ for (let n = 4; n <= 10; n += 1) {
 export const DAILY_SUBMIT_OVERLAY = {
   showStamp: true,
   showWatermark: true,
-  stamps: [{ seal: 'corporate', name: '징수의무자 법인직인', x: 69, y: 77.6, size: 17, opacity: 0.9, rotation: -6 }],
+  stamps: [{ seal: 'corporate', name: '징수의무자 법인직인', x: 69, y: 81.9, size: 17, opacity: 0.9, rotation: -6 }],
   watermark: { text: '세무서 제출용', mode: 'tiled', size: 46, opacity: 0.06, rotation: -30, color: '#1e3a8a' },
 }
