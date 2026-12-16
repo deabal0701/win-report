@@ -686,6 +686,41 @@ code {
 }
 
 /* ============================================================
+   오른쪽 패널 탭 (데이터 / 도장·워터마크)
+   ============================================================ */
+.panel-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #eef2f7;
+}
+
+.panel-tabs button {
+  flex: 1;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.panel-tabs button:hover {
+  color: #1d4ed8;
+}
+
+.panel-tabs button.is-active {
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+/* ============================================================
    캔버스 · A4 시트
    ============================================================ */
 .canvas-area {
@@ -729,6 +764,8 @@ code {
 }
 
 .a4-sheet {
+  position: relative;
+  z-index: 0;
   width: 210mm;
   min-height: 297mm;
   padding: 15mm;
@@ -1539,6 +1576,293 @@ code {
 }
 
 /* ============================================================
+   복합 실무 서식 (발주서 · 지출결의서 · 근로계약서 · 검수확인서)
+   ============================================================ */
+.doc-form {
+  font-size: 8.7pt;
+  line-height: 1.42;
+  color: #111827;
+}
+
+.doc-form p {
+  margin: 0;
+}
+
+.doc-form h1.doc-title {
+  margin: 0 0 2px;
+  padding: 0;
+  border: none;
+  font-size: 18pt;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-align: center;
+  color: #1e3a8a;
+}
+
+.doc-form .doc-subtitle {
+  margin: 0 0 2px;
+  font-size: 8pt;
+  text-align: center;
+  color: #475569;
+  letter-spacing: 0.02em;
+}
+
+.doc-form .doc-meta {
+  margin: 0 0 6px;
+  font-size: 8pt;
+  color: #334155;
+}
+
+.doc-form h3.doc-section {
+  margin: 8px 0 3px;
+  padding: 0;
+  border: none;
+  font-size: 8.8pt;
+  font-weight: 800;
+  color: #1e3a8a;
+}
+
+.doc-form table {
+  width: 100%;
+  margin: 0 0 4px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.doc-form th,
+.doc-form td {
+  border: 1px solid #1f2937;
+  padding: 3px 5px;
+  font-size: 8.3pt;
+  line-height: 1.35;
+  vertical-align: middle;
+  min-width: 0;
+}
+
+.doc-form th {
+  background-color: rgb(241, 245, 249);
+  font-weight: 700;
+}
+
+.doc-form .pf-control {
+  height: 1.55em;
+  border: none;
+  border-bottom: 1px solid #94a3b8;
+  border-radius: 0;
+  padding: 0 3px;
+  background: rgba(241, 245, 249, 0.7);
+  font-size: inherit;
+  line-height: 1.4;
+  color: #0f172a;
+  vertical-align: middle;
+}
+
+.doc-form .pf-select {
+  padding: 0 1px;
+  font-size: inherit;
+}
+
+.doc-form .pf-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 8.2pt;
+}
+
+.doc-form .pf-checkbox-input {
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  accent-color: #1e3a8a;
+}
+
+.doc-form .doc-seal-line {
+  font-size: 8.6pt;
+  letter-spacing: 0.02em;
+}
+
+.doc-form .doc-seal-mark {
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.doc-form .doc-article {
+  margin: 0 0 3px;
+  font-size: 8.2pt;
+  line-height: 1.42;
+  text-align: justify;
+}
+
+.doc-contract .doc-title {
+  color: #7f1d1d;
+}
+
+.doc-inspection .doc-title {
+  color: #0f766e;
+}
+
+.doc-contract h3.doc-section,
+.doc-inspection h3.doc-section {
+  color: #334155;
+}
+
+/* 편집 모드에서 서식의 입력 컴포넌트 배지는 이름만 작게 */
+.doc-form .pf-chip {
+  max-width: calc(100% - 2px);
+  margin: 0;
+  padding: 0 1px;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: #1d4ed8;
+  font-size: 8.2pt;
+  line-height: 1.3;
+  vertical-align: middle;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.doc-form .pf-chip:hover {
+  background-color: #dbeafe;
+}
+
+.doc-form .pf-chip__icon,
+.doc-form .pf-chip__summary {
+  display: none;
+}
+
+.doc-form .pf-chip__field {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   도장(직인) 오버레이 · 배경 워터마크
+   ============================================================ */
+.a4-sheet {
+  --doc-inset: 15mm;
+}
+
+.print-doc {
+  --doc-inset: 0mm;
+}
+
+.doc-watermark-layer,
+.doc-stamp-layer {
+  position: absolute;
+  top: var(--doc-inset, 15mm);
+  left: var(--doc-inset, 15mm);
+  width: 180mm;
+  height: 267mm;
+  pointer-events: none;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc-watermark-layer {
+  z-index: -1;
+  overflow: hidden;
+}
+
+.doc-stamp-layer {
+  z-index: 20;
+}
+
+.doc-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doc-watermark__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 44.5mm;
+  width: 100%;
+  height: 100%;
+}
+
+.doc-watermark__grid > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doc-watermark__text {
+  display: block;
+  font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.doc-stamp {
+  position: absolute;
+  aspect-ratio: 1 / 1;
+  color: #c8102e;
+  line-height: 0;
+}
+
+.doc-stamp__svg,
+.doc-stamp__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.doc-stamp__img {
+  object-fit: contain;
+}
+
+.doc-stamp__svg text {
+  font-family: 'Noto Serif KR', 'Nanum Myeongjo', Batang, serif;
+  font-weight: 800;
+  fill: currentColor;
+}
+
+.doc-stamp-layer.is-editable .doc-stamp {
+  pointer-events: auto;
+  cursor: move;
+  outline: 1px dashed rgba(37, 99, 235, 0.45);
+  outline-offset: 3px;
+}
+
+.doc-stamp-layer.is-editable .doc-stamp:hover {
+  outline-color: rgba(37, 99, 235, 0.75);
+}
+
+.doc-stamp-layer.is-editable .doc-stamp.is-selected {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.doc-stamp__handle {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #2563eb;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
+}
+
+.doc-stamp__handle::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+/* ============================================================
    인쇄 전용
    ============================================================ */
 .print-only {
@@ -1568,10 +1892,32 @@ code {
   }
 
   .print-doc {
+    position: relative;
+    z-index: 0;
     width: auto;
     margin: 0;
     padding: 0;
     background: #ffffff;
+  }
+
+  /* 도장은 글자·표 위에, 워터마크는 글자 뒤에 — 화면과 같은 순서로 인쇄합니다. */
+  .doc-watermark-layer,
+  .doc-stamp-layer {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .doc-stamp__handle {
+    display: none !important;
+  }
+
+  .doc-stamp-layer.is-editable .doc-stamp,
+  .doc-stamp-layer.is-editable .doc-stamp.is-selected {
+    outline: none !important;
+  }
+
+  .doc-stamp__svg text {
+    fill: currentColor;
   }
 
   .report-content .pf-control {

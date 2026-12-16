@@ -80,14 +80,40 @@ afterEach(() => {
 })
 
 describe('템플릿 목록', () => {
-  it('견적서 · 근로소득 원천징수영수증(1쪽) · 새 빈 문서를 제공한다', () => {
-    expect(TEMPLATES.map((tpl) => tpl.id)).toEqual(['quote', 'withholding', 'blank'])
+  it('견적서 · 원천징수영수증 · 복합 실무 서식 4종 · 새 빈 문서를 제공한다', () => {
+    expect(TEMPLATES.map((tpl) => tpl.id)).toEqual([
+      'quote',
+      'withholding',
+      'purchase-order',
+      'expense-approval',
+      'employment-contract',
+      'inspection-report',
+      'blank',
+    ])
     expect(DEFAULT_TEMPLATE_ID).toBe('quote')
     expect(getTemplate('withholding').label).toBe('근로소득 원천징수영수증 (1쪽)')
     expect(getTemplate('withholding').badge).toBe('국세청 서식')
     expect(getTemplate('withholding').cssClass).toBe('doc-withholding')
     expect(getTemplate('quote').badge).toBe('비즈니스')
-    expect(getTemplate('없는템플릿')).toBeNull()
+    expect(getTemplate('없는텝플릿')).toBeNull()
+
+    // 복합 실무 서식 4종 — 이름 · 배지 · 문서 전용 클래스 · 도장/워터마크 기본값
+    const complex = {
+      'purchase-order': ['발주서 · 거래명세서', 'doc-form doc-purchase'],
+      'expense-approval': ['지출결의서 · 품의서', 'doc-form doc-expense'],
+      'employment-contract': ['표준 근로계약서', 'doc-form doc-contract'],
+      'inspection-report': ['프로젝트 검수확인서', 'doc-form doc-inspection'],
+    }
+    Object.entries(complex).forEach(([id, [label, cssClass]]) => {
+      const tpl = getTemplate(id)
+      expect(tpl).toBeTruthy()
+      expect(tpl.label).toBe(label)
+      expect(tpl.cssClass).toBe(cssClass)
+      expect(tpl.overlay.showStamp).toBe(true)
+      expect(tpl.overlay.showWatermark).toBe(true)
+      expect(tpl.overlay.stamps.length).toBeGreaterThanOrEqual(1)
+      expect(tpl.overlay.watermark.text.length).toBeGreaterThan(0)
+    })
   })
 
   it('템플릿마다 본문·샘플 JSON·폼 기본값이 서로 맞물린다', () => {
@@ -120,11 +146,15 @@ describe('메인 리포트 목록 화면', () => {
     expect(list.querySelector('.report-list__title').textContent).toContain('리포트 목록')
 
     const cards = Array.from(list.querySelectorAll('.report-card'))
-    expect(cards.length).toBe(3)
+    expect(cards.length).toBe(7)
     const titles = cards.map((card) => card.querySelector('.report-card__title').textContent)
     expect(titles[0]).toContain('견적서')
     expect(titles[1]).toContain('근로소득 원천징수영수증 (1쪽)')
-    expect(titles[2]).toContain('새 빈 문서 만들기')
+    expect(titles[2]).toContain('발주서')
+    expect(titles[3]).toContain('지출결의서')
+    expect(titles[4]).toContain('표준 근로계약서')
+    expect(titles[5]).toContain('프로젝트 검수확인서')
+    expect(titles[6]).toContain('새 빈 문서 만들기')
 
     // 배지·설명·열기 버튼
     expect(cards[1].querySelector('.report-card__badge').textContent).toContain('국세청 서식')

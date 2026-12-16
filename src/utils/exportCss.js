@@ -13,6 +13,9 @@ body {
   print-color-adjust: exact;
 }
 .report-page {
+  position: relative;
+  z-index: 0;
+  --doc-inset: 15mm;
   width: 210mm;
   min-height: 297mm;
   margin: 24px auto;
@@ -130,10 +133,105 @@ body {
 .doc-withholding .pf-select { padding: 0 1px; font-size: inherit; }
 .doc-withholding .pf-checkbox { display: inline-flex; align-items: center; gap: 1px; margin: 0 2px; font-size: 6.9pt; }
 .doc-withholding .pf-checkbox-input { width: 8px; height: 8px; margin: 0; accent-color: #111827; }
+/* 복합 실무 서식 (발주서 · 지출결의서 · 근로계약서 · 검수확인서) — 화면과 같은 값 */
+.doc-form { font-size: 8.7pt; line-height: 1.42; color: #111827; }
+.doc-form p { margin: 0; }
+.doc-form h1.doc-title {
+  margin: 0 0 2px;
+  padding: 0;
+  border: none;
+  font-size: 18pt;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-align: center;
+  color: #1e3a8a;
+}
+.doc-form .doc-subtitle { margin: 0 0 2px; font-size: 8pt; text-align: center; color: #475569; }
+.doc-form .doc-meta { margin: 0 0 6px; font-size: 8pt; color: #334155; }
+.doc-form h3.doc-section { margin: 8px 0 3px; padding: 0; border: none; font-size: 8.8pt; font-weight: 800; color: #1e3a8a; }
+.doc-form table { width: 100%; margin: 0 0 4px; border-collapse: collapse; table-layout: fixed; }
+.doc-form th, .doc-form td {
+  border: 1px solid #1f2937;
+  padding: 3px 5px;
+  font-size: 8.3pt;
+  line-height: 1.35;
+  vertical-align: middle;
+  min-width: 0;
+}
+.doc-form th { background-color: rgb(241, 245, 249); font-weight: 700; }
+.doc-form .pf-control {
+  height: 1.55em;
+  border: none;
+  border-bottom: 1px solid #94a3b8;
+  border-radius: 0;
+  padding: 0 3px;
+  background: rgba(241, 245, 249, 0.7);
+  font-size: inherit;
+  line-height: 1.4;
+  color: #0f172a;
+  vertical-align: middle;
+}
+.doc-form .pf-select { padding: 0 1px; font-size: inherit; }
+.doc-form .pf-checkbox { display: inline-flex; align-items: center; gap: 3px; font-size: 8.2pt; }
+.doc-form .pf-checkbox-input { width: 10px; height: 10px; margin: 0; accent-color: #1e3a8a; }
+.doc-form .doc-seal-line { font-size: 8.6pt; letter-spacing: 0.02em; }
+.doc-form .doc-seal-mark { font-weight: 700; color: #b91c1c; }
+.doc-form .doc-article { margin: 0 0 3px; font-size: 8.2pt; line-height: 1.42; text-align: justify; }
+.doc-contract .doc-title { color: #7f1d1d; }
+.doc-inspection .doc-title { color: #0f766e; }
+.doc-contract h3.doc-section, .doc-inspection h3.doc-section { color: #334155; }
+/* 도장(직인) 오버레이 · 배경 워터마크 — 화면과 인쇄가 같은 좌표계(180mm × 267mm) */
+.doc-watermark-layer,
+.doc-stamp-layer {
+  position: absolute;
+  top: var(--doc-inset, 15mm);
+  left: var(--doc-inset, 15mm);
+  width: 180mm;
+  height: 267mm;
+  pointer-events: none;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.doc-watermark-layer { z-index: -1; overflow: hidden; }
+.doc-stamp-layer { z-index: 20; }
+.doc-watermark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.doc-watermark__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 44.5mm;
+  width: 100%;
+  height: 100%;
+}
+.doc-watermark__grid > span { display: flex; align-items: center; justify-content: center; }
+.doc-watermark__text {
+  display: block;
+  font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.doc-stamp { position: absolute; aspect-ratio: 1 / 1; color: #c8102e; line-height: 0; }
+.doc-stamp__svg, .doc-stamp__img { display: block; width: 100%; height: 100%; }
+.doc-stamp__img { object-fit: contain; }
+.doc-stamp__svg text {
+  font-family: 'Noto Serif KR', 'Nanum Myeongjo', Batang, serif;
+  font-weight: 800;
+  fill: currentColor;
+}
 @media print {
   @page { size: A4; margin: 15mm; }
   html, body { background: #ffffff !important; }
-  .report-page { width: auto; min-height: auto; margin: 0; padding: 0; box-shadow: none; }
+  .report-page {
+    --doc-inset: 0mm;
+    width: auto;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .doc-stamp__handle { display: none !important; }
+  .doc-stamp { outline: none !important; }
   .report-content .pf-control { background: transparent !important; border-bottom-color: #334155; }
   .report-content .pf-select { appearance: none; -webkit-appearance: none; }
   .doc-withholding .pf-select { appearance: none; -webkit-appearance: none; }

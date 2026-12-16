@@ -1,4 +1,5 @@
 import { EXPORT_CSS } from './exportCss'
+import { buildOverlayLayersHtml } from './overlay'
 
 const VARIABLE_PATTERN = /\{\{\s*([^{}]+?)\s*\}\}/g
 
@@ -123,11 +124,15 @@ function detectTitle(html) {
   return text || '리포트 문서'
 }
 
-/** 다운로드/복사용 독립 실행형 HTML 문서를 만듭니다. */
-export function buildStandaloneHtml({ rawHtml, jsonData, fieldValues, docClass = '' }) {
+/**
+ * 다운로드/복사용 독립 실행형 HTML 문서를 만듭니다.
+ * `overlay`(도장 · 워터마크)를 넘기면 인쇄물과 똑같은 레이어가 함께 들어갑니다.
+ */
+export function buildStandaloneHtml({ rawHtml, jsonData, fieldValues, docClass = '', overlay = null }) {
   const content = renderReportHtml(rawHtml, { jsonData, fieldValues })
   const title = escapeHtml(detectTitle(content))
   const pageClass = ['report-page', 'report-content', docClass].filter(Boolean).join(' ')
+  const layers = overlay ? buildOverlayLayersHtml(overlay) : ''
   return `<!doctype html>
 <html lang="ko">
 <head>
@@ -139,6 +144,7 @@ export function buildStandaloneHtml({ rawHtml, jsonData, fieldValues, docClass =
 <body>
 <main class="${pageClass}">
 ${content}
+${layers}
 </main>
 </body>
 </html>

@@ -12,6 +12,7 @@
  * - data/dataText : {{변수}}에 연결되는 샘플 JSON
  * - fieldDefaults : 폼 컴포넌트에 미리 채워 둘 값
  * - cssClass      : 문서 전용 스타일 클래스 (style.css / exportCss.js 의 같은 이름 규칙)
+ * - overlay       : 이 서식을 열 때 함께 얹히는 도장(직인) · 배경 워터마크 기본값
  */
 import { SAMPLE_TEMPLATE_HTML, SAMPLE_DATA, SAMPLE_DATA_TEXT } from './sampleTemplate'
 import {
@@ -20,6 +21,34 @@ import {
   WITHHOLDING_DATA_TEXT,
   WITHHOLDING_FIELD_DEFAULTS,
 } from './withholdingTemplate'
+import {
+  PURCHASE_ORDER_TEMPLATE_HTML,
+  PURCHASE_ORDER_DATA,
+  PURCHASE_ORDER_DATA_TEXT,
+  PURCHASE_ORDER_FIELD_DEFAULTS,
+  PURCHASE_ORDER_OVERLAY,
+} from './purchaseOrderTemplate'
+import {
+  EXPENSE_APPROVAL_TEMPLATE_HTML,
+  EXPENSE_APPROVAL_DATA,
+  EXPENSE_APPROVAL_DATA_TEXT,
+  EXPENSE_APPROVAL_FIELD_DEFAULTS,
+  EXPENSE_APPROVAL_OVERLAY,
+} from './expenseApprovalTemplate'
+import {
+  EMPLOYMENT_CONTRACT_TEMPLATE_HTML,
+  EMPLOYMENT_CONTRACT_DATA,
+  EMPLOYMENT_CONTRACT_DATA_TEXT,
+  EMPLOYMENT_CONTRACT_FIELD_DEFAULTS,
+  EMPLOYMENT_CONTRACT_OVERLAY,
+} from './employmentContractTemplate'
+import {
+  INSPECTION_REPORT_TEMPLATE_HTML,
+  INSPECTION_REPORT_DATA,
+  INSPECTION_REPORT_DATA_TEXT,
+  INSPECTION_REPORT_FIELD_DEFAULTS,
+  INSPECTION_REPORT_OVERLAY,
+} from './inspectionReportTemplate'
 
 export const BLANK_TEMPLATE_HTML = `
 <h1 style="text-align: center">새 문서</h1>
@@ -51,6 +80,58 @@ export const TEMPLATES = [
     data: WITHHOLDING_DATA,
     dataText: WITHHOLDING_DATA_TEXT,
     fieldDefaults: WITHHOLDING_FIELD_DEFAULTS,
+  },
+  {
+    id: 'purchase-order',
+    label: '발주서 · 거래명세서',
+    badge: '비즈니스',
+    description: '공급자/수주자 2단 정보 · 다중 품목표(규격·단위·수량·단가·세액) · 검수 확인 · 공급자 직인',
+    meta: 'A4 1쪽 · 품목 4행 · 직인 + 원본 워터마크',
+    cssClass: 'doc-form doc-purchase',
+    html: PURCHASE_ORDER_TEMPLATE_HTML,
+    data: PURCHASE_ORDER_DATA,
+    dataText: PURCHASE_ORDER_DATA_TEXT,
+    fieldDefaults: PURCHASE_ORDER_FIELD_DEFAULTS,
+    overlay: PURCHASE_ORDER_OVERLAY,
+  },
+  {
+    id: 'expense-approval',
+    label: '지출결의서 · 품의서',
+    badge: '비즈니스',
+    description: '5단 결재선 · 예산 대비 집행 비교 · 지출 내역 · 증빙 체크리스트 · 지급 확인 직인',
+    meta: 'A4 1쪽 · 결재선 5단 · 대외비 워터마크',
+    cssClass: 'doc-form doc-expense',
+    html: EXPENSE_APPROVAL_TEMPLATE_HTML,
+    data: EXPENSE_APPROVAL_DATA,
+    dataText: EXPENSE_APPROVAL_DATA_TEXT,
+    fieldDefaults: EXPENSE_APPROVAL_FIELD_DEFAULTS,
+    overlay: EXPENSE_APPROVAL_OVERLAY,
+  },
+  {
+    id: 'employment-contract',
+    label: '표준 근로계약서',
+    badge: '인사 서식',
+    description: '인적사항 · 근로조건 · 임금 구성항목 상세 · 4대보험 · 제1~8조 · 사업주 직인',
+    meta: 'A4 1쪽 · 조항 8개 · 사본 워터마크',
+    cssClass: 'doc-form doc-contract',
+    html: EMPLOYMENT_CONTRACT_TEMPLATE_HTML,
+    data: EMPLOYMENT_CONTRACT_DATA,
+    dataText: EMPLOYMENT_CONTRACT_DATA_TEXT,
+    fieldDefaults: EMPLOYMENT_CONTRACT_FIELD_DEFAULTS,
+    overlay: EMPLOYMENT_CONTRACT_OVERLAY,
+  },
+  {
+    id: 'inspection-report',
+    label: '프로젝트 검수확인서',
+    badge: '프로젝트',
+    description: '프로젝트 개요 · 단계별 산출물 검수 매트릭스 · 이슈/리스크 · 종합 판정 · 검수기관 직인',
+    meta: 'A4 1쪽 · 검수 5단계 · 검수용 워터마크',
+    cssClass: 'doc-form doc-inspection',
+    html: INSPECTION_REPORT_TEMPLATE_HTML,
+    data: INSPECTION_REPORT_DATA,
+    dataText: INSPECTION_REPORT_DATA_TEXT,
+    fieldDefaults: INSPECTION_REPORT_FIELD_DEFAULTS,
+    overlay: INSPECTION_REPORT_OVERLAY,
   },
   {
     id: 'blank',

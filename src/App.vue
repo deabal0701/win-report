@@ -14,6 +14,7 @@ import TableRow from '@tiptap/extension-table-row'
 import EditorToolbar from './components/EditorToolbar.vue'
 import ComponentPalette from './components/ComponentPalette.vue'
 import DataPanel from './components/DataPanel.vue'
+import OverlayPanel from './components/OverlayPanel.vue'
 import { CustomTableCell, CustomTableHeader } from './extensions/CustomTableCell'
 import { FORM_EXTENSIONS } from './extensions/FormFieldNodes'
 import { TEMPLATES, DEFAULT_TEMPLATE_ID, getTemplate } from './data/templates'
@@ -24,6 +25,17 @@ import {
   defaultFieldValue,
 } from './data/componentTypes'
 import { parseJsonData, renderReportHtml, buildStandaloneHtml } from './utils/reportHtml'
+import {
+  createStamp,
+  normalizeWatermark,
+  buildStampLayerHtml,
+  buildWatermarkLayerHtml,
+  buildOverlayLayersHtml,
+  DEFAULT_WATERMARK,
+  OVERLAY_BOX,
+  STAMP_MIN_SIZE,
+  STAMP_MAX_SIZE,
+} from './utils/overlay'
 import {
   collectFormNodes,
   usedFieldNames,
@@ -91,6 +103,36 @@ const jsonText = ref(startTemplate.dataText)
 const jsonData = ref({ ...startTemplate.data })
 const jsonError = ref('')
 
+/* --------------------------- 도장(직인) · 워터마크 --------------------------- */
+
+/**
+ * A4 시트 위의 도장 좌표 · 배경 워터마크 상태.
+ * 템플릿마다 자기 기본값(`template.overlay`)을 갖고 있어서, 복합 서식을 열면
+ * 바로 직인 겹침과 워터마크가 보입니다.
+ */
+const overlayState = reactive({
+  showStamp: false,
+  showWatermark: false,
+  stamps: [],
+  watermark: normalizeWatermark(DEFAULT_WATERMARK),
+})
+const selectedStampId = ref('')
+/** A4 시트 위의 도장 레이어 (끌어 옮기기 기준 상자) */
+const stampLayerEl = ref(null)
+/** 오른쪽 패널 탭 — 'data' (입력 컴포넌트·JSON) | 'overlay' (도장·워터마크) */
+const rightTab = ref('data')
+
+function applyOverlayPreset(tpl) {
+  const preset = tpl?.overlay || {}
+  overlayState.showStamp = Boolean(preset.showStamp)
+  overlayState.showWatermark = Boolean(preset.showWatermark)
+  overlayState.stamps = (preset.stamps || []).map((item) => createStamp(item))
+  overlayState.watermark = normalizeWatermark(preset.watermark || DEFAULT_WATERMARK)
+  selectedStampId.value = overlayState.stamps[0]?.id || ''
+}
+
+applyOverlayPreset(startTemplate)
+
 /** 폼 컴포넌트에 채워진 값들 (field 이름 → 값) */
 const fieldValues = reactive({})
 
@@ -135,6 +177,7 @@ function applyTemplate(tpl) {
   ed.commands.setContent(tpl.html, false)
   syncFieldValuesFromDoc(ed.state.doc)
   applyFieldDefaults(tpl)
+  applyOverlayPreset(tpl)
 
   loadedTemplateId.value = tpl.id
   dirty.value = false
@@ -397,6 +440,153 @@ function setFieldValue(field, value) {
   dirty.value = true
 }
 
+/* --------------------------- 도장 · 워터마크 조작 --------------------------- */
+
+function clampValue(value, min, max, fallback) {
+  const number = typeof value === 'number' ? value : Number.parseFloat(value)
+  if (!Number.isFinite(number)) return fallback
+  return Math.min(max, Math.max(min, number))
+}
+
+const stampLayerHtml = computed(() =>
+  buildStampLayerHtml(overlayState, {
+    editable: mode.value === 'edit',
+    selectedId: selectedStampId.value,
+  }),
+)
+
+const watermarkLayerHtml = computed(() =>
+  overlayState.showWatermark ? buildWatermarkLayerHtml(overlayState.watermark) : '',
+)
+
+/** 인쇄 헌 문서 · 독립 실행형 HTML — 화면과 같은 레이어를 그대로 넣습니다. */
+const printLayersHtml = computed(() => buildOverlayLayersHtml(overlayState))
+
+function openOverlayPanel() {
+  rightTab.value = 'overlay'
+  showToast('도장·워터마크 패널을 열었습니다.')
+}
+
+function updateOverlay(patch) {
+  if (Object.prototype.hasOwnProperty.call(patch, 'showStamp')) {
+    overlayState.showStamp = Boolean(patch.showStamp)
+  }
+  if (Object.prototype.hasOwnProperty.call(patch, 'showWatermark')) {
+    overlayState.showWatermark = Boolean(patch.showWatermark)
+  }
+  dirty.value = true
+}
+
+function updateWatermark(patch) {
+  overlayState.watermark = normalizeWatermark({ ...overlayState.watermark, ...patch })
+  dirty.value = true
+}
+
+function updateStamp({ id, patch } = {}) {
+  const stamp = overlayState.stamps.find((item) => item.id === id)
+  if (!stamp) return
+  const next = { ...patch }
+  if ('size' in next) next.size = clampValue(next.size, STAMP_MIN_SIZE, STAMP_MAX_SIZE, stamp.size)
+  if ('opacity' in next) next.opacity = clampValue(next.opacity, 0.2, 1, stamp.opacity)
+  if ('rotation' in next) next.rotation = clampValue(next.rotation, -90, 90, stamp.rotation)
+  if ('x' in next) next.x = Math.round(clampValue(next.x, -5, 100, stamp.x) * 10) / 10
+  if ('y' in next) next.y = Math.round(clampValue(next.y, -5, 100, stamp.y) * 10) / 10
+  Object.assign(stamp, next)
+  dirty.value = true
+}
+
+function addStamp() {
+  const stamp = createStamp({ seal: 'corporate', x: 62, y: 74, size: 40, opacity: 0.92, rotation: -6 })
+  overlayState.stamps.push(stamp)
+  overlayState.showStamp = true
+  selectedStampId.value = stamp.id
+  rightTab.value = 'overlay'
+  dirty.value = true
+}
+
+function removeStamp(id) {
+  const index = overlayState.stamps.findIndex((item) => item.id === id)
+  if (index < 0) return
+  overlayState.stamps.splice(index, 1)
+  if (selectedStampId.value === id) selectedStampId.value = overlayState.stamps[0]?.id || ''
+  if (!overlayState.stamps.length) overlayState.showStamp = false
+  dirty.value = true
+}
+
+/** 도장을 템플릿이 정한 처음 위치·크기로 되돌립니다. */
+function resetStamp(id) {
+  const stamp = overlayState.stamps.find((item) => item.id === id)
+  if (!stamp) return
+  Object.assign(stamp, { ...stamp.home })
+  dirty.value = true
+  showToast('도장을 원래 위치로 되돌렸습니다.')
+}
+
+/* ---------------------- 도장 끌어 옮기기 (편집 모드) ---------------------- */
+
+let stampDrag = null
+
+function onStampPointerDown(event) {
+  if (mode.value !== 'edit' || !overlayState.showStamp) return
+  const target = event.target instanceof Element ? event.target.closest('.doc-stamp') : null
+  if (!target) return
+  const id = target.getAttribute('data-stamp-id') || ''
+  const stamp = overlayState.stamps.find((item) => item.id === id)
+  if (!stamp) return
+
+  event.preventDefault()
+  selectedStampId.value = id
+
+  const rect = stampLayerEl.value?.getBoundingClientRect?.()
+  stampDrag = {
+    id,
+    stamp,
+    boxWidth: rect && rect.width ? rect.width : 680,
+    boxHeight: rect && rect.height ? rect.height : 1009,
+    startX: event.clientX,
+    startY: event.clientY,
+    startLeft: stamp.x,
+    startTop: stamp.y,
+    next: { x: stamp.x, y: stamp.y },
+  }
+  window.addEventListener('pointermove', onStampPointerMove)
+  window.addEventListener('pointerup', onStampPointerUp)
+  window.addEventListener('pointercancel', onStampPointerUp)
+}
+
+function onStampPointerMove(event) {
+  if (!stampDrag) return
+  if (event.cancelable) event.preventDefault()
+
+  const { stamp, boxWidth, boxHeight, startX, startY, startLeft, startTop } = stampDrag
+  const widthPct = (stamp.size / OVERLAY_BOX.width) * 100
+  const heightPct = (stamp.size / OVERLAY_BOX.height) * 100
+  const x = clampValue(startLeft + ((event.clientX - startX) / boxWidth) * 100, 0, 100 - widthPct, startLeft)
+  const y = clampValue(startTop + ((event.clientY - startY) / boxHeight) * 100, -5, 100 - heightPct, startTop)
+  stampDrag.next = { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 }
+
+  const el = stampLayerEl.value?.querySelector?.(`[data-stamp-id="${stampDrag.id}"]`)
+  if (el) {
+    el.style.left = `${stampDrag.next.x}%`
+    el.style.top = `${stampDrag.next.y}%`
+  }
+}
+
+function onStampPointerUp() {
+  if (!stampDrag) return
+  window.removeEventListener('pointermove', onStampPointerMove)
+  window.removeEventListener('pointerup', onStampPointerUp)
+  window.removeEventListener('pointercancel', onStampPointerUp)
+
+  const { stamp, next, startLeft, startTop } = stampDrag
+  stampDrag = null
+  if (next.x !== startLeft || next.y !== startTop) {
+    stamp.x = next.x
+    stamp.y = next.y
+    dirty.value = true
+  }
+}
+
 /* ----------------------------- 미리보기 · 인쇄 ----------------------------- */
 
 /** 현재 편집기 내용을 최신 데이터로 항상 렌더링한 HTML (인쇄용으로 쓰임) */
@@ -447,6 +637,7 @@ function currentStandaloneHtml() {
     jsonData: jsonData.value,
     fieldValues,
     docClass: templateClass.value,
+    overlay: overlayState,
   })
 }
 
@@ -496,6 +687,9 @@ async function copyHtml() {
 
 onBeforeUnmount(() => {
   if (toastTimer) clearTimeout(toastTimer)
+  window.removeEventListener('pointermove', onStampPointerMove)
+  window.removeEventListener('pointerup', onStampPointerUp)
+  window.removeEventListener('pointercancel', onStampPointerUp)
   editor.value?.destroy()
 })
 </script>
@@ -595,6 +789,9 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
+        <button type="button" class="btn" title="도장(직인)·배경 워터마크 패널 열기" @click="openOverlayPanel">
+          도장 · 워터마크
+        </button>
         <button type="button" class="btn" title="브라우저 인쇄 대화상자 (PDF 저장 가능)" @click="printDocument">
           인쇄 / PDF
         </button>
@@ -617,13 +814,43 @@ onBeforeUnmount(() => {
         <EditorToolbar v-if="editor" :editor="editor" />
         <div class="sheet-scroll">
           <div class="a4-sheet">
+            <div class="doc-watermark-layer" v-html="watermarkLayerHtml"></div>
             <EditorContent :editor="editor" class="a4-content editor-host" :class="templateClass" />
+            <div
+              ref="stampLayerEl"
+              class="doc-stamp-layer"
+              :class="{ 'is-editable': mode === 'edit' }"
+              v-html="stampLayerHtml"
+              @pointerdown="onStampPointerDown"
+            ></div>
           </div>
         </div>
       </main>
 
       <aside class="panel panel--right">
+        <div class="panel-tabs" role="tablist" aria-label="오른쪽 패널">
+          <button
+            type="button"
+            role="tab"
+            :aria-selected="rightTab === 'data'"
+            :class="{ 'is-active': rightTab === 'data' }"
+            @click="rightTab = 'data'"
+          >
+            데이터
+          </button>
+          <button
+            type="button"
+            role="tab"
+            :aria-selected="rightTab === 'overlay'"
+            :class="{ 'is-active': rightTab === 'overlay' }"
+            @click="rightTab = 'overlay'"
+          >
+            도장 · 워터마크
+          </button>
+        </div>
+
         <DataPanel
+          v-if="rightTab === 'data'"
           :selected="selectedNode"
           :json-text="jsonText"
           :json-error="jsonError"
@@ -634,6 +861,18 @@ onBeforeUnmount(() => {
           @update-field-value="setFieldValue"
           @update-selected="updateSelectedAttrs"
           @delete-selected="deleteSelectedComponent"
+        />
+        <OverlayPanel
+          v-else
+          :overlay="overlayState"
+          :selected-stamp-id="selectedStampId"
+          @update-overlay="updateOverlay"
+          @update-watermark="updateWatermark"
+          @update-stamp="updateStamp"
+          @add-stamp="addStamp"
+          @remove-stamp="removeStamp"
+          @reset-stamp="resetStamp"
+          @select-stamp="selectedStampId = $event"
         />
       </aside>
     </div>
@@ -650,6 +889,7 @@ onBeforeUnmount(() => {
         </div>
         <div class="sheet-scroll">
           <div class="a4-sheet">
+            <div class="doc-watermark-layer" v-html="watermarkLayerHtml"></div>
             <div
               class="a4-content report-content preview-content"
               :class="templateClass"
@@ -657,6 +897,7 @@ onBeforeUnmount(() => {
               @change="onPreviewInput"
               v-html="previewHtml"
             ></div>
+            <div class="doc-stamp-layer" v-html="stampLayerHtml"></div>
           </div>
         </div>
       </main>
@@ -667,5 +908,8 @@ onBeforeUnmount(() => {
   </div>
 
   <!-- 인쇄 전용 문서: 화면에서는 숨겨지고 인쇄(@media print)에서만 보입니다 -->
-  <div class="print-only print-doc report-content" :class="templateClass" v-html="renderedNow"></div>
+  <div class="print-only print-doc report-content" :class="templateClass">
+    <div v-html="renderedNow"></div>
+    <div v-html="printLayersHtml"></div>
+  </div>
 </template>
