@@ -38,7 +38,7 @@ import {
   createStamp,
   normalizeWatermark,
 } from '../../utils/overlay'
-import { putFile } from '../../utils/docFileStore'
+import { getFile, putFile } from '../../utils/docFileStore'
 import { createFileBox, fileMeta, normalizeBox } from '../../utils/fileLayout'
 
 const props = defineProps({
@@ -866,11 +866,27 @@ function onBeforeUnload(event) {
   event.returnValue = ''
 }
 
+/** 저장된 [파일 불러오기] 양식을 다시 열면 보관해 둔 PDF 를 배경으로 되살립니다. */
+async function restoreBackgroundFile() {
+  if (draft.editorType !== 'file' || !props.docId) return
+  if (blobUrl.value || typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') return
+  try {
+    const record = await getFile(props.docId)
+    if (record?.blob && !blobUrl.value) {
+      blobUrl.value = URL.createObjectURL(record.blob)
+      if (!draft.file) draft.file = { background: record.meta || null, fields: [], fixed: [] }
+    }
+  } catch {
+    // PDF 를 되살리지 못해도 칸 배치는 그대로 편집할 수 있습니다.
+  }
+}
+
 onMounted(() => {
   if (typeof window !== 'undefined') {
     window.addEventListener('keydown', onKeydown)
     window.addEventListener('beforeunload', onBeforeUnload)
   }
+  restoreBackgroundFile()
 })
 
 onBeforeUnmount(() => {

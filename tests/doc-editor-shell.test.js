@@ -2,7 +2,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { createApp, h, nextTick } from 'vue'
 import DocEditorModal from '../src/pages/doc-mng/DocEditorModal.vue'
-import { clearStore, getDoc, listDocs } from '../src/data/docMngStore'
+import { clearStore, createDraft, getDoc, listDocs, saveDoc } from '../src/data/docMngStore'
+import { putFile } from '../src/utils/docFileStore'
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -224,6 +225,31 @@ describe('전체화면 편집기 틀', () => {
     await nextTick()
     await sleep(20)
     expect(root.querySelectorAll('.ProseMirror table').length).toBe(before + 1)
+
+    app.unmount()
+  })
+
+  it('저장한 파일 불러오기 양식을 다시 열면 PDF 배경을 되살린다', async () => {
+    const draft = createDraft({ kind: 'contract', name: '파일 양식' })
+    const saved = saveDoc({
+      ...draft,
+      editorType: 'file',
+      file: { background: { name: '계약서.pdf', size: 12, type: 'application/pdf' }, fields: [], fixed: [] },
+    })
+    await putFile(saved.id, new Blob(['%PDF-1.4'], { type: 'application/pdf' }), saved.file.background)
+    // jsdom 의 Blob URL 구현은 동작하지 않으므로 바꿔 끼웁니다.
+    URL.createObjectURL = () => 'blob:test-pdf'
+    URL.revokeObjectURL = () => {}
+
+    const { root, app } = await mountEditor({ mode: 'edit', docId: saved.id, kind: 'contract' })
+    await nextTick()
+    await sleep(40)
+    await nextTick()
+
+    expect(root.querySelector('[data-testid="editor-title"]').textContent).toBe('편집')
+    expect(root.querySelector('.file-page__pdf')).toBeTruthy()
+    expect(root.querySelector('.file-editor__name').textContent).toBe('계약서.pdf')
+    expect(root.querySelector('[data-testid="switch-to-direct"]')).toBeTruthy()
 
     app.unmount()
   })
