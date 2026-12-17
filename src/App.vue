@@ -1,22 +1,14 @@
 <script setup>
-import { ref, reactive, computed, onBeforeUnmount } from 'vue'
+import { ref, reactive, computed, onBeforeUnmount, onMounted } from 'vue'
 import { useEditor, EditorContent } from '@tiptap/vue-3'
 import { NodeSelection } from '@tiptap/pm/state'
-import StarterKit from '@tiptap/starter-kit'
-import Underline from '@tiptap/extension-underline'
-import TextStyle from '@tiptap/extension-text-style'
-import Color from '@tiptap/extension-color'
-import Highlight from '@tiptap/extension-highlight'
-import TextAlign from '@tiptap/extension-text-align'
-import { CustomTable } from './extensions/CustomTable'
-import TableRow from '@tiptap/extension-table-row'
 
 import EditorToolbar from './components/EditorToolbar.vue'
 import ComponentPalette from './components/ComponentPalette.vue'
 import DataPanel from './components/DataPanel.vue'
 import OverlayPanel from './components/OverlayPanel.vue'
-import { CustomTableCell, CustomTableHeader } from './extensions/CustomTableCell'
-import { FORM_EXTENSIONS } from './extensions/FormFieldNodes'
+import DocMngPage from './pages/doc-mng/DocMngPage.vue'
+import { createEditorExtensions } from './editor/createEditorExtensions'
 import { TEMPLATES, DEFAULT_TEMPLATE_ID, getTemplate } from './data/templates'
 import {
   COMPONENT_META,
@@ -42,6 +34,18 @@ import {
   buildFormAttrs,
   placeFormNode,
 } from './utils/editorComponents'
+import { DOC_MNG_PATH, navigate, onRouteChange, parseRoute } from './utils/appRoute'
+
+/* ---------------------------------- 라우팅 ---------------------------------- */
+
+/** 주소(pathname)로 화면을 나눕니다. /ela/doc-mng 이면 문서 양식 관리 화면입니다. */
+const route = ref(parseRoute())
+const isDocMng = computed(() => route.value.name === 'doc-mng')
+let stopRouteListener = null
+
+function goDocMng() {
+  navigate(DOC_MNG_PATH)
+}
 
 /* ---------------------------------- 상태 ---------------------------------- */
 
@@ -250,21 +254,7 @@ function onJsonTextInput(text) {
 
 const editor = useEditor({
   content: startTemplate.html,
-  extensions: [
-    StarterKit.configure({
-      heading: { levels: [1, 2, 3] },
-    }),
-    Underline,
-    TextStyle,
-    Color,
-    Highlight.configure({ multicolor: true }),
-    TextAlign.configure({ types: ['heading', 'paragraph'] }),
-    CustomTable.configure({ resizable: false }),
-    TableRow,
-    CustomTableHeader,
-    CustomTableCell,
-    ...FORM_EXTENSIONS,
-  ],
+  extensions: createEditorExtensions(),
   editorProps: {
     attributes: {
       class: 'report-content editor-body',
@@ -685,7 +675,25 @@ async function copyHtml() {
   showToast(copied ? 'HTML을 클립보드에 복사했습니다.' : '복사에 실패했습니다.')
 }
 
+onMounted(() => {
+  stopRouteListener = onRouteChange((next) => {
+    route.value = next
+    if (next.name === 'reports' && next.templateId && next.templateId !== templateId.value) {
+      const tpl = getTemplate(next.templateId)
+      if (tpl) {
+        templateId.value = tpl.id
+        if (tpl.id !== loadedTemplateId.value) applyTemplate(tpl)
+        view.value = 'editor'
+      }
+    }
+    if (next.name === 'reports' && !next.templateId && view.value === 'editor') {
+      view.value = 'list'
+    }
+  })
+})
+
 onBeforeUnmount(() => {
+  if (stopRouteListener) stopRouteListener()
   if (toastTimer) clearTimeout(toastTimer)
   window.removeEventListener('pointermove', onStampPointerMove)
   window.removeEventListener('pointerup', onStampPointerUp)
@@ -696,8 +704,11 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="screen-app">
+    <!-- ====================== 문서 양식 관리 (/ela/doc-mng) ====================== -->
+    <DocMngPage v-if="isDocMng" :route="route" />
+
     <!-- ============================ 리포트 목록 (메인) ============================ -->
-    <template v-if="view === 'list'">
+    <template v-else-if="view === 'list'">
       <header class="app-header app-header--list">
         <div class="brand">
           <span class="brand__mark" aria-hidden="true">R</span>
@@ -706,6 +717,7 @@ onBeforeUnmount(() => {
             <span>A4 문서·보고서 편집</span>
           </div>
         </div>
+        <a class="app-header__link" :href="DOC_MNG_PATH" @click.prevent="goDocMng">문서 양식 관리 →</a>
       </header>
 
       <main class="report-list">
@@ -908,7 +920,7 @@ onBeforeUnmount(() => {
   </div>
 
   <!-- 인쇄 전용 문서: 화면에서는 숨겨지고 인쇄(@media print)에서만 보입니다 -->
-  <div class="print-only print-doc report-content" :class="templateClass">
+  <div v-if="!isDocMng" class="print-only print-doc report-content" :class="templateClass">
     <div v-html="renderedNow"></div>
     <div v-html="printLayersHtml"></div>
   </div>

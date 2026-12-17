@@ -58,6 +58,23 @@ body {
 .report-content .pf-select { padding-right: 2px; }
 .report-content .pf-checkbox { display: inline-flex; align-items: center; gap: 5px; vertical-align: baseline; }
 .report-content .pf-checkbox-input { width: 1em; height: 1em; margin: 0; accent-color: #1d4ed8; }
+/* 문서 양식 입력 칸 6종 — 화면(DocEditorModal)과 같은 값 */
+.report-content .pf-signature { display: inline-flex; align-items: center; gap: 6px; padding: 2px 6px; border: 1px dashed #94a3b8; border-radius: 2px; vertical-align: middle; background: rgba(241, 245, 249, 0.5); box-sizing: border-box; }
+.report-content .pf-signature__box { flex: 1; display: flex; align-items: center; justify-content: center; height: 100%; min-height: 1.4em; overflow: hidden; }
+.report-content .pf-signature__img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.report-content .pf-signature__label { color: #64748b; font-size: 0.85em; white-space: nowrap; }
+.report-content .pf-radio-group { display: inline-flex; gap: 8px; vertical-align: middle; }
+.report-content .pf-radio-group[data-pf-direction='vertical'] { flex-direction: column; gap: 2px; }
+.report-content .pf-radio { display: inline-flex; align-items: center; gap: 3px; }
+.report-content .pf-radio__input { width: 1em; height: 1em; margin: 0; accent-color: #1d4ed8; }
+.report-content .pf-textarea { display: inline-block; min-height: 2.4em; padding: 2px 4px; border: none; border-bottom: 1px solid #64748b; background: rgba(241, 245, 249, 0.75); font: inherit; color: #111827; vertical-align: top; resize: vertical; }
+.report-content .pf-attachment { display: inline-flex; align-items: center; gap: 6px; padding: 2px 6px; border: 1px dashed #64748b; border-radius: 3px; vertical-align: middle; }
+.report-content .pf-attachment__input { display: none; }
+.report-content .pf-attachment__button { padding: 0 6px; border-radius: 2px; background: #e2e8f0; font-size: 0.9em; font-weight: 600; }
+.report-content .pf-attachment__name { color: #475569; font-size: 0.9em; }
+.report-content .pf-fixed { display: inline; }
+.report-content .doc-divider { border: none; border-top: 1px solid #94a3b8; margin: 10px 0; }
+.report-content .doc-page-break { break-after: page; height: 0; border: 0; margin: 0; }
 /* 근로소득 원천징수영수증 (국세청 [별지 제24호서식(1)] 1쪽) — 화면과 같은 값 */
 .doc-withholding { font-size: 7.6pt; line-height: 1.25; letter-spacing: -0.01em; color: #111827; }
 .doc-withholding p { margin: 0; }

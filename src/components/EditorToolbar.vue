@@ -4,6 +4,7 @@ import { toHex } from '../utils/color'
 
 const props = defineProps({
   editor: { type: Object, required: true },
+  showHistory: { type: Boolean, default: true },
 })
 
 const rows = ref(3)
@@ -80,7 +81,7 @@ function runTableCommand(command) {
 <template>
   <div class="toolbar" role="toolbar" aria-label="편집 도구 모음">
     <!-- 실행 취소 / 다시 실행 -->
-    <div class="tb-group">
+    <div v-if="showHistory" class="tb-group">
       <button
         type="button"
         class="tb-btn"

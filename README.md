@@ -135,6 +135,29 @@ A4 용지 그대로 편집하고, **텍스트·숫자·콤보박스 같은 입�
   (번호 22.3px)은 25px로 올리고 같은 만큼 옆 칸에서 덜어냈습니다. 샘플은 2026년 12월 지급분 일용근로자 3명
   (홍길동 8일 1,600,000 · 김철수 15일 3,000,000 · 박영희 5일 1,050,000 → 과세소득 5,650,000 · 소득세 39,150 · 지방소득세 3,910)입니다.
 
+### 9. 문서 양식 관리 (`/ela/doc-mng`) — insait 재현 화면
+insait 사이트의 **환경설정 > 양식만들기 > 문서 양식 관리**를 win-report 안에 재현한 화면입니다.
+목록에서 [등록]을 누르면 win-report(Tiptap) 방식의 **전체화면 편집기 모달**이 열립니다.
+설계는 `docs/insait-doc-mng-design.md`(추천안 Q1~Q5)를 따랐습니다.
+
+| 주소 | 화면 |
+| --- | --- |
+| `/` | 기존 리포트 목록(템플릿 13개). 헤더의 “문서 양식 관리 →”로 이동 |
+| `/?template=<id>` | 기존 템플릿 편집기 바로 열기(그대로 유지) |
+| `/ela/doc-mng` | 문서 양식 관리 목록 — 탭(전체·서식·증명서·계약서) · 검색 · 카드 그리드 · [등록]/[편집] |
+| `/ela/doc-mng/register?kind=form` | 전체화면 편집기 모달(작성) |
+| `/ela/doc-mng/edit/<docId>` | 저장된 양식 편집 |
+
+- **문서 종류별 규칙** — 첨부파일 칸은 계약서만, 발급 번호 칸은 증명서·계약서만, 입력 담당(회사/받는 사람) 고르기는 계약서만. 쓸 수 없는 항목은 왼쪽 목록에서 숨기지 않고 흐리게 두고 사유를 보여 줍니다.
+- **전체 탭의 [등록]** 은 종류를 먼저 고르게 하고, 서식·증명서·계약서 탭에서는 그 종류로 바로 작성합니다.
+- **편집기 틀** — 뒤로가기 · 작성/편집 제목 · 양식 이름 · [임시저장] [저장 후 완료] [미리보기] [더보기](HTML 내려받기·복사·인쇄·도장/워터마크·삭제). 저장하지 않은 변경이 있으면 닫기 전에 확인합니다.
+- **3단 본문** — 왼쪽 요소 목록(기본 항목 → 인사잇 데이터 항목 → 문서 요소 → 샘플 문서), 가운데 A4 캔버스(실행 취소/다시 실행 · 편집 점선 · 특수문자 · 확대 50~150%), 오른쪽 [속성]/[필드 목록].
+- **입력 칸 11종** — 기존 5종(`formText`·`formNumber`·`formSelect`·`formDate`·`formCheckbox`) + 신규 6종(`formSignature`·`formRadio`·`formTextarea`·`formLink`·`formAttachment`·`fixedText`). 모든 칸은 `required`(필수) · `owner`(입력 담당) 속성을 가집니다. 문서 요소용 블록 노드 `docPageBreak`(쪽 나누기) · `docDivider`(가로 구분선)도 있습니다.
+- **인사잇 데이터 항목 10종** — 성명·회사명·대표자·회사 주소·부서·직위·입사일·퇴직일·발급일자·발급 번호를 `{{변수}}`로 넣고 JSON 샘플 데이터로 자동 채움(읽기 전용). 회사 직인은 도장 오버레이로 찍습니다.
+- **[파일 불러오기] ↔ [직접 작성으로]** — 올린 PDF(iframe 배경) 위에 입력 칸·고정 문구를 % 좌표로 배치합니다. 전환해도 양식 이름과 작성/편집 제목은 그대로입니다. 파일 모드에는 표·쪽 나누기·샘플 문서가 없고 「고정 문구」 묶음이 있습니다. 외부 라이브러리 없이 PDF 배경을 인쇄물에 넣을 수 없어, 파일 모드의 인쇄·HTML 내보내기는 비활성 안내입니다(설계서 Q5 (a)).
+- **저장** — 양식 HTML·필드 값·상태는 `localStorage`(`win-report.docMng.v1`), PDF 원본 Blob은 `IndexedDB`(`win-report-doc-mng`)에 보관합니다. 첫 실행에 데모 양식 4개(견적서·지출결의서·재직증명서·표준 근로계약서)를 시드합니다. 서버가 없으므로 기기·브라우저별로만 보관됩니다.
+- **화면 토큰** — insait 공개 CSS의 `--in-*` 값을 `src/styles/tokens.css`에 옮겨 목록·모달·패널에 적용했습니다(브랜드 `#0d9bdb`, 본문 글자 `#444444`). A4 종이 안 문서 스타일은 기존 국세청 서식 값을 그대로 유지합니다.
+
 ## 실행 방법
 
 ```bash
@@ -142,7 +165,7 @@ npm install
 npm run dev       # 개발 서버 (기본 http://localhost:5173)
 npm run build     # 프로덕션 빌드 (dist/)
 npm run preview   # 빌드 결과 미리보기
-npm test          # Vitest + jsdom 테스트 (66개)
+npm test          # Vitest + jsdom 테스트 (152개)
 ```
 
 ### 브라우저 인쇄 / PDF 저장 팁
@@ -169,7 +192,22 @@ vue-report-editor/
 ├── src/
 │   ├── main.js
 │   ├── style.css                       # 앱 레이아웃, A4 시트, 문서 본문, 인쇄 CSS
-│   ├── App.vue                         # 편집/미리보기 모드, 드래그&드롭 처리, 내보내기
+│   ├── styles/
+│   │   ├── tokens.css                  # insait --in-* 디자인 토큰
+│   │   └── doc-mng.css                 # 문서 양식 관리 목록 · 편집기 모달 · 파일 모드 CSS
+│   ├── editor/
+│   │   └── createEditorExtensions.js   # 루트/문서 양식 편집기가 함께 쓰는 Tiptap 확장 목록
+│   ├── pages/doc-mng/                  # 문서 양식 관리 화면
+│   │   ├── DocMngPage.vue              # 목록(탭·검색·그리드) + [등록]/[편집] 연결
+│   │   ├── DocMngTabs.vue / DocMngSearchBar.vue / DocMngGrid.vue / DocMngCard.vue
+│   │   ├── KindPickerDialog.vue        # 전체 탭 [등록] 종류 선택
+│   │   ├── DocEditorModal.vue          # 전체화면 편집기 모달(초안·저장·이탈 확인)
+│   │   ├── DocEditorTopbar.vue / CanvasToolbar.vue / EditorCanvas.vue
+│   │   ├── ElementPalette.vue          # 왼쪽 4묶음 + 사용 불가 사유 + 배치 대기
+│   │   ├── PropertiesPanel.vue / FieldListPanel.vue # 오른쪽 [속성]/[필드 목록]
+│   │   ├── FileUploadEditor.vue        # PDF 배경 + % 좌표 칸 레이어
+│   │   ├── PreviewModal.vue / ConfirmLeaveDialog.vue
+│   ├── App.vue                         # 편집/미리보기 모드, 드래그&드롭 처리, 내보내기, 경로 분기
 │   ├── components/
 │   │   ├── EditorToolbar.vue           # 워드 스타일 툴바 + 표/셀 서식
 │   │   ├── ComponentPalette.vue        # 드래그 가능한 컴포넌트 팔레트 + 변수 삽입
@@ -179,15 +217,26 @@ vue-report-editor/
 │   ├── extensions/
 │   │   ├── CustomTable.js              # 표에 data-variant(구역 이름) 속성 추가
 │   │   ├── CustomTableCell.js          # td/th 배경색·테두리·테두리없음 커스텀 속성
-│   │   └── FormFieldNodes.js           # formText / formNumber / formSelect / formDate / formCheckbox
+│   │   └── FormFieldNodes.js           # 기존 5종 + 신규 6종(서명·라디오·여러 줄·링크·첨부파일·고정 문구)
+│   │   └── DocBlockNodes.js            # docPageBreak · docDivider 블록 노드
 │   ├── utils/
 │   │   ├── editorComponents.js         # 컴포넌트 삽입 위치 계산(posAtCoords 보정), 이름 생성
+│   │   ├── appRoute.js                 # vue-router 없이 경로 해석·동기화(/ela/doc-mng)
+│   │   ├── docValidation.js            # 양식 저장 검증(이름·종류 규칙·필드)
+│   │   ├── docFileStore.js             # PDF Blob IndexedDB 보관
+│   │   ├── fileLayout.js               # 파일 모드 칸 좌표(%)
 │   │   ├── overlay.js                  # 도장(직인)·워터마크 HTML 생성 (편집/미리보기/인쇄/내보내기 공용)
 │   │   ├── reportHtml.js               # {{변수}} 치환, 폼 값 반영, 독립 HTML 생성
 │   │   ├── exportCss.js                # 내보내기용 인라인 CSS (A4 인쇄 포함)
 │   │   └── color.js                    # rgb → hex 변환
 │   └── data/
-│       ├── componentTypes.js           # 컴포넌트 메타데이터 (아이콘, 기본값, 접두어)
+│       ├── componentTypes.js           # 루트 팔레트 5종 메타데이터 (아이콘, 기본값, 접두어)
+│       ├── docFieldMeta.js             # 신규 6종 메타 + ALL_FIELD_META
+│       ├── docKinds.js                 # 서식/증명서/계약서 규칙 매트릭스 + 사유 문구
+│       ├── insaitDataItems.js          # 인사잇 데이터 항목 10종 + 샘플 데이터
+│       ├── elementCatalog.js           # 왼쪽 요소 목록 묶음·가용성 판정
+│       ├── docElements.js              # 문서 요소 프리셋 + 샘플 문서 3종
+│       ├── docMngStore.js              # localStorage CRUD + 첫 실행 시드 4개
 │       ├── templates.js                # 템플릿 목록 (견적서 / 원천징수영수증 / 복합 4종 / 새 빈 문서)
 │       ├── templateKit.js              # 복합 서식 공통 조각 (칸·표·폼 컴포넌트 헬퍼)
 │       ├── sampleTemplate.js           # 기본 견적서 샘플 HTML + 샘플 JSON
@@ -212,7 +261,17 @@ vue-report-editor/
     ├── daily-labor-withholding.test.js # 일용근로소득 지급명세서 구조 · 겹침 0 · 값 칸 · 직인 테스트
     ├── daily-labor-submit.test.js      # 일용근로소득 지급명세서(지급자제출용) 구조 · 겹침 0 · 값 칸 · 직인 테스트
     ├── overlay-templates.test.js       # 복합 서식 4종 표 구조 · 도장/워터마크 · 드래그 · 내보내기 테스트
-    └── app.smoke.test.js               # 앱 마운트·삽입·드래그&드롭·미리보기 스모크 테스트
+    ├── app.smoke.test.js               # 앱 마운트·삽입·드래그&드롭·미리보기 스모크 테스트
+    ├── app-route.test.js               # 경로 해석(/ela/doc-mng) · 주소 동기화
+    ├── doc-kinds.test.js               # 문서 종류 규칙 · 인사잇 항목 · 왼쪽 목록 가용성
+    ├── doc-store.test.js               # 시드 1회 · CRUD · 검색 · 손상 JSON 복구
+    ├── doc-validation.test.js          # 이름·본문·종류 규칙·필드 검증
+    ├── doc-fields.test.js              # 신규 6종 직렬화 왕복 · 값 반영
+    ├── doc-elements.test.js            # 프리셋·샘플 문서 삽입 구조
+    ├── doc-mng-page.test.js            # 목록 화면 탭·검색·[등록]/[편집]
+    ├── doc-editor-shell.test.js        # 편집기 틀·배치·저장·이탈 확인·미리보기
+    ├── doc-kind-rules.test.js          # 속성/필드 목록/왼쪽 목록의 종류 규칙
+    └── file-upload.test.js             # 파일 모드 좌표 계산(경계·최소 크기)
 ```
 
 ## 데이터 모델 메모

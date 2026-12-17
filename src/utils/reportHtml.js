@@ -69,7 +69,10 @@ export function substituteVariables(root, data) {
   return substituted
 }
 
-/** 폼 컴포넌트 컨트롤(input/select/checkbox)에 현재 fieldValues 값을 반영합니다. */
+/**
+ * 폼 컴포넌트 컨트롤(input/select/textarea/라디오/서명/첨부파일)에
+ * 현재 fieldValues 값을 반영합니다.
+ */
 export function applyFieldValues(root, fieldValues = {}) {
   root.querySelectorAll('[data-pf-field]').forEach((element) => {
     const tag = element.tagName
@@ -77,9 +80,14 @@ export function applyFieldValues(root, fieldValues = {}) {
     if (element.type === 'checkbox') return
 
     const field = element.getAttribute('data-pf-field')
-    const value = element.type === 'number' ? formatValue(fieldValues[field] ?? '') : formatValue(fieldValues[field] ?? '')
+    const value = formatValue(fieldValues[field] ?? '')
 
     if (tag === 'INPUT') {
+      if (element.type === 'radio') {
+        if (value && element.getAttribute('value') === value) element.setAttribute('checked', '')
+        else element.removeAttribute('checked')
+        return
+      }
       element.setAttribute('value', value)
     } else if (tag === 'TEXTAREA') {
       element.textContent = value
@@ -95,6 +103,32 @@ export function applyFieldValues(root, fieldValues = {}) {
     const field = input.getAttribute('data-pf-check')
     if (fieldValues[field]) input.setAttribute('checked', '')
     else input.removeAttribute('checked')
+  })
+
+  // 서명 — 값(서명 PNG dataURL)이 있으면 상자 안에 이미지를 넣습니다.
+  root.querySelectorAll('[data-pf-node="formSignature"]').forEach((element) => {
+    const field = element.getAttribute('data-pf-field')
+    const value = formatValue(fieldValues[field] ?? '')
+    const box = element.querySelector('.pf-signature__box') || element
+    if (/^data:image\//.test(value)) {
+      box.innerHTML = `<img class="pf-signature__img" src="${value}" alt="서명">`
+    } else if (value) {
+      box.textContent = value
+    }
+  })
+
+  // 첨부파일 — 파일 내용이 아니라 고른 파일 이름만 보여 줍니다.
+  root.querySelectorAll('[data-pf-node="formAttachment"]').forEach((element) => {
+    const field = element.getAttribute('data-pf-field')
+    const value = fieldValues[field]
+    const nameEl = element.querySelector('.pf-attachment__name')
+    if (!nameEl) return
+    const names = Array.isArray(value)
+      ? value.map((item) => (typeof item === 'string' ? item : item?.name)).filter(Boolean)
+      : value
+        ? [String(value)]
+        : []
+    nameEl.textContent = names.length ? names.join(', ') : '선택된 파일 없음'
   })
 }
 
