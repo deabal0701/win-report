@@ -165,7 +165,7 @@ npm install
 npm run dev       # 개발 서버 (기본 http://localhost:5173)
 npm run build     # 프로덕션 빌드 (dist/)
 npm run preview   # 빌드 결과 미리보기
-npm test          # Vitest + jsdom 테스트 (152개)
+npm test          # Vitest + jsdom 테스트 (153개)
 ```
 
 ### 브라우저 인쇄 / PDF 저장 팁
